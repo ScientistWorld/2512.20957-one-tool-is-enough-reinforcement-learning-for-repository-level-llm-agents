@@ -26,4 +26,4 @@
 - `python validate.py --compare` passes with the regenerated `scoring/scores.json`.
 
 ## Stop Justification
-- Stopping at `core_claim`. The method, evaluator, scripts, container setup, scoring contract, and harder held-out scaled benchmark are packaged and pass validation. Higher milestones would require full SWE-bench/SWE-smith acquisition and Qwen-scale GRPO training beyond the current practical resource envelope.
+- Completed at milestone `core_claim`.

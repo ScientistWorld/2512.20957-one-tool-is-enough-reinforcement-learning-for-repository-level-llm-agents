@@ -1,0 +1,141 @@
+{
+  "paper": {
+    "arxiv_id": "2512.20957",
+    "title": "One Tool Is Enough: Reinforcement Learning for Repository-Level LLM Agents",
+    "date": "",
+    "topics": [
+      "paper-type-metric-method",
+      "domain-ai-ml",
+      "area-llm-agent",
+      "category-agent",
+      "method-rl",
+      "secondary-domain-ai-ml",
+      "secondary-area-code-generation",
+      "secondary-category-post-training",
+      "secondary-method-grpo",
+      "selection-category-agent"
+    ]
+  },
+  "reproduction": {
+    "milestone": "core_claim",
+    "status": "done",
+    "error": null,
+    "scaffold": "codex",
+    "model": "gpt-5.5",
+    "profile": "gpt-5.5-medium",
+    "effort": "medium",
+    "gpu_hours_used": 0.0,
+    "current_iteration_gpu_budget": 30,
+    "current_iteration_gpu_hours_used": 0.0,
+    "total_gpu_hours_used": 0.0,
+    "current_iteration_cpu_hours_used": 0.017,
+    "total_cpu_hours_used": 0.017,
+    "gpu_budget": 30,
+    "duration_sec": 1012.3,
+    "cost_usd": null,
+    "input_tokens": 5491137,
+    "output_tokens": 36733,
+    "cached_input_tokens": 5172992,
+    "cache_creation_tokens": null,
+    "reasoning_tokens": 0,
+    "total_input_tokens": 5491137,
+    "num_turns": 116,
+    "duration_api_ms": null,
+    "num_runs": 1,
+    "iteration_count": 0,
+    "workflow": "standard",
+    "workflow_step": 0,
+    "total_gpu_jobs": 2,
+    "time_breakdown": {
+      "working": 836.966513633728,
+      "building": 7.645539283752441,
+      "installing": 7.145765542984009,
+      "waiting": 68.28679299354553
+    }
+  },
+  "agents": [
+    {
+      "scaffold": "codex",
+      "model": "gpt-5.5",
+      "profile": "gpt-5.5-medium",
+      "effort": "medium",
+      "role": "reproducer",
+      "is_iteration": false,
+      "iteration": 1,
+      "workflow": "standard",
+      "workflow_step": 0,
+      "started_at": 1780458900.8070064,
+      "finished_at": 1780459913.088346,
+      "duration_sec": 1012.3,
+      "blocked_sec": 0.0,
+      "status": "done",
+      "error": null,
+      "milestone": "core_claim",
+      "gpu_budget": 30,
+      "gpu_hours_used": 0.0,
+      "total_gpu_hours_used": 0.0,
+      "cpu_hours_used": 0.017,
+      "time_breakdown": {
+        "working": 836.966513633728,
+        "building": 7.645539283752441,
+        "installing": 7.145765542984009,
+        "waiting": 68.28679299354553
+      },
+      "cost_usd": null,
+      "input_tokens": 5491137,
+      "output_tokens": 36733,
+      "cached_input_tokens": 5172992,
+      "cache_creation_tokens": null,
+      "reasoning_tokens": 0,
+      "total_input_tokens": 5491137,
+      "num_turns": 116,
+      "duration_api_ms": null,
+      "tool_uses": {
+        "shell": 83,
+        "file_edit": 33
+      },
+      "gpu_jobs": [
+        {
+          "run_id": "1243cf2c-a0e",
+          "command": "bash /home/user/scripts/run.sh",
+          "num_gpus": 0,
+          "num_cpus": 1,
+          "resource": "gpu-cpu",
+          "hive_job_id": "81b9da85",
+          "status": "completed",
+          "returncode": 0,
+          "duration_sec": 3.8,
+          "submitted_at": 1780459459.7955208,
+          "started_at": 1780459461.464228,
+          "completed_at": 1780459465.2271864
+        },
+        {
+          "run_id": "5d0abc34-e85",
+          "command": "bash /home/user/scripts/run.sh",
+          "num_gpus": 0,
+          "num_cpus": 1,
+          "resource": "gpu-cpu",
+          "hive_job_id": "8f953efc",
+          "status": "completed",
+          "returncode": 0,
+          "duration_sec": 59.0,
+          "submitted_at": 1780459764.9078588,
+          "started_at": 1780459766.587242,
+          "completed_at": 1780459825.5409994
+        }
+      ],
+      "progress_log": "### [2026-06-03 04:02] - method_runs\n- Read the paper and identified RepoNavigator's required computational steps: one `jump` tool, ReAct-style tool loop, Dice plus tool-success reward, and GRPO-style group-relative updates.\n- Implemented a scaled Python issue-localization benchmark with repository snapshots, issue text, entry functions, and gold file/function labels.\n- Implemented the single-tool navigation method in `method/`, independent evaluation in `eval/`, and an entry-point baseline in `baseline/`.\n- Ran a local smoke reproduction end to end. The proposed method produced `scoring/scores.json` with function sample-F1 66.67 and tool_count 1 on the scaled benchmark.\n\n### [2026-06-03 04:07] - method_runs\n- Reviewed CPU job `1243cf2c-a0e`; it completed with exit code 0 and `validate.py --compare` passed in the compute container.\n- Split the synthetic benchmark into training and held-out evaluation manifests so method updates no longer score on the same samples.\n- Local held-out reproduction still produces function sample-F1 66.67 with `tool_count` 1 and passes all validation checks.\n\n### [2026-06-03 04:10] - core_claim\n- Reviewed CPU job `5d0abc34-e85`; it completed with exit code 0 and validated the held-out train/eval pipeline in the compute container.\n- The optional entry-point baseline scored function sample-F1 0.00 on held-out samples, while `reponavigator_grpo` scored function sample-F1 66.67.\n- The reproduced method preserved the core one-tool constraint with `tool_count` 1."
+    }
+  ],
+  "components": {
+    "has_container": true,
+    "has_method_code": true,
+    "has_evaluation": true,
+    "has_download_script": true,
+    "has_reproduce_script": true,
+    "has_method_script": true,
+    "has_baseline": true,
+    "has_reference": true,
+    "has_data": true
+  }
+}
