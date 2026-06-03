@@ -9,8 +9,9 @@
   - Dice plus tool-success reward accounting,
   - GRPO-style group baseline advantage updates for rollouts.
 - Added and GPU-validated a Qwen2.5-1.5B-backed training-free RepoNavigator path that scores valid next-symbol jump actions with an LLM while preserving the one-tool repository-access constraint.
+- Added a pending Qwen2.5-1.5B LoRA GRPO path that samples jump-tool actions, executes the one-tool environment, computes Dice plus tool-success rewards, and updates the LLM policy with group-relative advantages.
 - `eval/` computes function-level and file-level recall, precision, sample-F1, and IoU from prediction artifacts without importing `method/`.
-- `scripts/reproduce.sh` runs the local benchmark and writes `scoring/scores.json`.
+- `scripts/reproduce.sh` runs the local benchmark and writes `scoring/scores.json`; `scripts/run.sh` now additionally runs the Qwen training-free and Qwen GRPO paths when the local Qwen model is available.
 - The packaged CPU job `1243cf2c-a0e` completed successfully in the compute container with `validate.py --compare` passing.
 - The synthetic benchmark now has explicit train and held-out evaluation manifests. GRPO-style updates use `manifest_train.json`; scoring uses `manifest_eval.json`.
 - The packaged CPU job `5d0abc34-e85` completed successfully and verified the held-out pipeline, optional baseline smoke score, reproduced method score, and package validation inside the compute container.
@@ -30,8 +31,9 @@
 
 ## Remaining
 
-- `core_claim` is reached for the scaled reproduction after GPU validation of the Qwen-backed one-tool policy path.
-- Optional higher milestones: add SWE-bench data acquisition, run a Qwen LoRA/GRPO update at the largest feasible scale, and reproduce the tool-set ablation.
+- Run the newly added Qwen LoRA GRPO job and replace the current symbolic-policy `reponavigator_grpo` score with an RL-updated LLM score.
+- Claim `core_claim` only if the Qwen GRPO run completes and supports the central one-tool RL localization claim on the held-out benchmark while preserving `tool_count = 1`.
+- Optional higher milestones after that: add SWE-bench data acquisition, scale the Qwen GRPO update, and reproduce the tool-set ablation.
 
 ## Issues
 

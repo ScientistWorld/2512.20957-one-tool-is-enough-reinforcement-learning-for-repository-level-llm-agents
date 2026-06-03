@@ -18,4 +18,7 @@ bash scripts/reproduce.sh
 if [ "${RUN_QWEN_LLM:-1}" = "1" ]; then
   bash scripts/method_llm.sh
 fi
+if [ "${RUN_QWEN_GRPO:-1}" = "1" ]; then
+  bash scripts/method_qwen_grpo.sh
+fi
 python validate.py --compare
