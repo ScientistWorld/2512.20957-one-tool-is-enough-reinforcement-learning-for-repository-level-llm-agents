@@ -12,6 +12,7 @@
 - `scripts/reproduce.sh` runs the local benchmark and writes `scoring/scores.json`.
 - The packaged CPU job `1243cf2c-a0e` completed successfully in the compute container with `validate.py --compare` passing.
 - The synthetic benchmark now has explicit train and held-out evaluation manifests. GRPO-style updates use `manifest_train.json`; scoring uses `manifest_eval.json`.
+- The packaged CPU job `5d0abc34-e85` completed successfully and verified the held-out pipeline, optional baseline smoke score, reproduced method score, and package validation inside the compute container.
 
 ## Results
 
@@ -19,13 +20,14 @@
   - `reponavigator_grpo`: function recall 100.00, function precision 50.00, function sample-F1 66.67, function IoU 50.00.
   - File-level metrics match the same pattern: recall 100.00, precision 50.00, sample-F1 66.67, IoU 50.00.
   - `tool_count`: 1.
+- Optional local baseline smoke check:
+  - `entry_baseline`: function sample-F1 0.00 and file sample-F1 0.00 on the same held-out samples.
 - Paper reference target for the main Qwen2.5-7B SWE-bench Verified setting is function sample-F1 27.49 and function IoU 26.43. The local numbers are not directly comparable because this run uses a small synthetic benchmark.
 
 ## Remaining
 
-- Verify the held-out split in a submitted compute job.
-- After the held-out job completes, decide whether the scaled benchmark result is sufficient for `core_claim` or whether to add a larger public SWE-style data slice before claiming it.
-- Optional higher milestones: add SWE-bench data acquisition, run an actual small Qwen LoRA/GRPO experiment, and reproduce the tool-set ablation.
+- `core_claim` is reached for the scaled reproduction.
+- Optional higher milestones: add SWE-bench data acquisition, run an actual Qwen LoRA/GRPO experiment at the largest feasible scale, and reproduce the tool-set ablation.
 
 ## Issues
 

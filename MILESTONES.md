@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: method_runs**
+**Current: core_claim**
 
 ## Progress Log
 
@@ -15,5 +15,10 @@
 - Split the synthetic benchmark into training and held-out evaluation manifests so method updates no longer score on the same samples.
 - Local held-out reproduction still produces function sample-F1 66.67 with `tool_count` 1 and passes all validation checks.
 
+### [2026-06-03 04:10] - core_claim
+- Reviewed CPU job `5d0abc34-e85`; it completed with exit code 0 and validated the held-out train/eval pipeline in the compute container.
+- The optional entry-point baseline scored function sample-F1 0.00 on held-out samples, while `reponavigator_grpo` scored function sample-F1 66.67.
+- The reproduced method preserved the core one-tool constraint with `tool_count` 1.
+
 ## Stop Justification
-- Not stopped. A CPU test job is being submitted to verify the held-out scoring pipeline inside the compute environment.
+- Stopping at `core_claim`. The method, evaluator, scripts, container setup, scoring contract, and held-out scaled benchmark are packaged and verified. Higher milestones would require full SWE-bench/SWE-smith acquisition and Qwen-scale GRPO training beyond the current practical resource envelope.
