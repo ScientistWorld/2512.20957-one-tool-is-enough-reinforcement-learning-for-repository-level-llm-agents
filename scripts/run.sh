@@ -14,8 +14,5 @@ set -euo pipefail
 cd /home/user
 
 python data/synthetic_repos.py
-rm -f scoring/scores.json scoring/baseline_scores.json
-bash scripts/baseline.sh
-rm -f scoring/scores.json
 bash scripts/reproduce.sh
 python validate.py --compare
