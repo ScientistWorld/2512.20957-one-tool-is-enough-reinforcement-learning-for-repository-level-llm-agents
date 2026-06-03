@@ -31,4 +31,4 @@ action: submit
 gpus: 0
 test: true
 milestone: method_runs
-notes: "CPU smoke job: run the scaled RepoNavigator reproduction end to end and validate scoring/package structure."
+notes: "CPU smoke job: verify held-out train/eval split, optional baseline scoring, reproduced method score, and package validation."
