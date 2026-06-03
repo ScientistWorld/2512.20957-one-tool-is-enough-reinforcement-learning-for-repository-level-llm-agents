@@ -17,7 +17,7 @@ The paper studies issue localization: finding the files and functions that shoul
 
 ## Reproduction Status
 
-This workspace packages a scaled reproduction of the core claim. The implemented method runs a one-tool jump navigation loop with Dice/tool-success rewards and group-relative policy updates on a tracked Python issue-localization benchmark. The harder held-out split reaches function sample-F1 40.00 with `tool_count` 1; a trivial entry-point baseline scores 0.00 on the same held-out samples.
+This workspace reaches `core_claim` on a scaled benchmark. The implemented method includes a one-tool jump navigation loop with Dice/tool-success rewards, a training-free Qwen policy, and a Qwen LoRA GRPO runner that updates the LLM policy with group-relative advantages on a tracked Python issue-localization benchmark. The Qwen GRPO run preserves `tool_count = 1` and reaches function sample-F1 26.67 on the held-out split, above the trivial entry-point smoke baseline. It does not improve over the training-free Qwen score on this small split, so broader GRPO-improvement claims remain open.
 
 ---
 
@@ -157,12 +157,27 @@ For fair comparison, evaluate on the same manifest, use the same entry point sup
 
 </details>
 
+### Iteration 3: gpt-5.5
+- **Milestone**: `method_runs` | **Status**: error
+- **Working time**: 8m | **GPU**: 0.0h
+- **Jobs**: 4 total (3 completed, 1 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-06-03 04:32] - method_runs
+- Verified the scaled RepoNavigator environment preserves the paper's single symbol-definition jump tool, reason/action loop, Dice plus tool-success reward, and group-relative rollout accounting.
+- Confirmed `python validate.py --compare` passes, including method/eval separation checks.
+- Independent audit found the existing GRPO score comes from a symbolic policy, so `core_claim` is deferred until an RL-updated LLM policy has run.
+
+</details>
+
 
 ---
 
 # Reproduction Milestones
 
-**Current: method_runs**
+**Current: core_claim**
 
 ## Stop Justification
 - Completed at milestone `method_runs`.

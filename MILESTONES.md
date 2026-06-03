@@ -15,4 +15,4 @@
 - The Qwen GRPO score matches the training-free Qwen score on this small split, so only the minimum core one-tool RL reproduction is claimed.
 
 ## Stop Justification
-- Reached the minimum usable environment milestone. Higher milestones require a larger SWE-style benchmark or additional tuning to reproduce the paper's GRPO-over-training-free improvement.
+- Completed at milestone `method_runs`.
