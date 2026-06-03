@@ -35,7 +35,7 @@ class QwenCandidatePolicy:
         dtype = torch.float16 if torch.cuda.is_available() else torch.float32
         self.model = AutoModelForCausalLM.from_pretrained(
             model_path,
-            torch_dtype=dtype,
+            dtype=dtype,
             device_map=device,
             local_files_only=True,
         )

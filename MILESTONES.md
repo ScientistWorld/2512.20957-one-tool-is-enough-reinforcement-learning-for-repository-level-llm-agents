@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: method_runs**
+**Current: core_claim**
 
 ## Progress Log
 
@@ -20,5 +20,10 @@
 - Found that the existing trainable policy was symbolic rather than LLM-backed, so added a Qwen2.5-1.5B training-free RepoNavigator path that scores one-tool jump actions with an LLM.
 - Submitting a GPU test job to validate the new LLM path before restoring `core_claim`.
 
+### [2026-06-03 04:30] - core_claim
+- GPU job `38ffa6a2-040` completed successfully in the compute container.
+- Validated the Qwen-backed training-free one-tool path and the scaled GRPO path through the same artifact-based evaluator.
+- Reproduced scores now include `reponavigator_training_free` at 26.67 function sample-F1 and `reponavigator_grpo` at 40.00 function sample-F1, both with `tool_count` 1.
+
 ## Stop Justification
-- Not stopped: the current turn submits a GPU validation job for the added Qwen-backed policy path.
+- Completed a defensible scaled `core_claim` reproduction. Higher milestones would require much larger SWE-smith/SWE-bench data acquisition and multi-GPU Qwen GRPO training beyond the available 2-GPU, 15 GPU-hour budget.
