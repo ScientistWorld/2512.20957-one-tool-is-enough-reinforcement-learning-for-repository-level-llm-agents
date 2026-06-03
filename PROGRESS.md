@@ -8,6 +8,7 @@
   - ReAct-style parsing of `<tool_call>` JSON and final `\boxed{}` answers,
   - Dice plus tool-success reward accounting,
   - GRPO-style group baseline advantage updates for rollouts.
+- Added a Qwen2.5-1.5B-backed training-free RepoNavigator path that scores valid next-symbol jump actions with an LLM while preserving the one-tool repository-access constraint.
 - `eval/` computes function-level and file-level recall, precision, sample-F1, and IoU from prediction artifacts without importing `method/`.
 - `scripts/reproduce.sh` runs the local benchmark and writes `scoring/scores.json`.
 - The packaged CPU job `1243cf2c-a0e` completed successfully in the compute container with `validate.py --compare` passing.
@@ -22,12 +23,14 @@
   - `tool_count`: 1.
 - Optional local baseline smoke check:
   - `entry_baseline`: function sample-F1 0.00 and file sample-F1 0.00 on the same held-out samples.
+- Pending GPU test:
+  - `scripts/method_llm.sh` evaluates the Qwen-backed training-free RepoNavigator path as `reponavigator_training_free`.
 - Paper reference target for the main Qwen2.5-7B SWE-bench Verified setting is function sample-F1 27.49 and function IoU 26.43. The local numbers are on a similar metric scale after adding harder held-out distractor cases, but they are not directly comparable because this run uses a small synthetic benchmark.
 
 ## Remaining
 
 - `core_claim` is reached for the scaled reproduction.
-- Optional higher milestones: add SWE-bench data acquisition, run an actual Qwen LoRA/GRPO experiment at the largest feasible scale, and reproduce the tool-set ablation.
+- Optional higher milestones: add SWE-bench data acquisition, run a Qwen LoRA/GRPO update at the largest feasible scale, and reproduce the tool-set ablation.
 
 ## Issues
 
@@ -37,5 +40,5 @@
 ## Deviations from Paper
 
 - Data scale: the paper trains on filtered SWE-smith and evaluates on SWE-bench Verified / SWE-bench Pro. This first implementation uses a tracked synthetic Python issue-localization benchmark to make the environment runnable without massive repository downloads.
-- Model scale: the paper uses Qwen2.5-Instruct 7B/14B/32B with GRPO. This first implementation uses a tiny symbolic policy so the one-tool loop, reward, and group-relative updates can run in a CPU smoke test. The scripts and environment include dependencies for future Qwen-based scaling.
+- Model scale: the paper uses Qwen2.5-Instruct 7B/14B/32B with GRPO. This implementation keeps a tiny symbolic GRPO policy for CPU smoke tests and adds a Qwen2.5-1.5B-backed training-free policy for GPU validation. The Qwen model is smaller than the paper's smallest reported 7B setting to fit the available budget.
 - Tool implementation: the paper uses a Python language server such as Pyright. This implementation uses Python AST indexing for the same symbol-definition `jump` operation.

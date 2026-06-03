@@ -16,4 +16,4 @@
 
 set -e
 
-uv pip install --system huggingface_hub
+uv pip install --system huggingface_hub torch transformers accelerate safetensors

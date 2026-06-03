@@ -15,4 +15,7 @@ cd /home/user
 
 python data/synthetic_repos.py
 bash scripts/reproduce.sh
+if [ "${RUN_QWEN_LLM:-1}" = "1" ]; then
+  bash scripts/method_llm.sh
+fi
 python validate.py --compare
