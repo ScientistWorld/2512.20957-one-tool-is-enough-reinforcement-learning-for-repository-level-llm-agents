@@ -26,4 +26,4 @@
 - Reproduced scores now include `reponavigator_training_free` at 26.67 function sample-F1 and `reponavigator_grpo` at 40.00 function sample-F1, both with `tool_count` 1.
 
 ## Stop Justification
-- Completed a defensible scaled `core_claim` reproduction. Higher milestones would require much larger SWE-smith/SWE-bench data acquisition and multi-GPU Qwen GRPO training beyond the available 2-GPU, 15 GPU-hour budget.
+- Completed at milestone `core_claim`.
