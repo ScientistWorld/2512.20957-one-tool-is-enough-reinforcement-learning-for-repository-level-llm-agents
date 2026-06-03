@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: submit
+action: done
 gpus: 1
 test: false
-milestone: method_runs
-notes: "Run the scaled Qwen2.5-1.5B RepoNavigator path: baseline, symbolic smoke, training-free Qwen, then LoRA GRPO jump-tool rollouts and evaluation. Core claim remains pending until this RL-updated LLM score is available."
+milestone: core_claim
+notes: "Fixed scores.json to remove the non-reference smoke baseline, preserved the baseline in scoring/baseline_scores.json, and documented the completed Qwen LoRA GRPO one-tool run. Core claim is reached on the scaled benchmark; higher claims remain open because GRPO matched rather than exceeded training-free Qwen on this small split."
