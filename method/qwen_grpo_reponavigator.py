@@ -35,8 +35,12 @@ from .reponavigator import (
 
 @dataclass
 class ActionRecord:
-    logprob: torch.Tensor
-    old_logprob: torch.Tensor
+    issue: str
+    current_file: str
+    current_code: str
+    candidates: list[str]
+    choice: int
+    old_logprob: float
     symbol: str
     tool_success: bool
 
@@ -165,9 +169,10 @@ def sample_trace(
         candidates = [c for c in candidate_symbols(current_code) if c not in symbols]
         if not candidates:
             break
-        logprobs = policy.candidate_logprobs(
-            sample["issue"], current_file, current_code, candidates
-        )
+        with torch.no_grad():
+            logprobs = policy.candidate_logprobs(
+                sample["issue"], current_file, current_code, candidates
+            )
         probs = F.softmax(logprobs.detach() / max(temperature, 1e-6), dim=0)
         if torch.isnan(probs).any():
             choice = rng.randrange(len(candidates))
@@ -179,8 +184,12 @@ def sample_trace(
         ok = bool(result.ok and result.definition_file and result.code)
         actions.append(
             ActionRecord(
-                logprob=logprobs[choice],
-                old_logprob=logprobs[choice].detach(),
+                issue=sample["issue"],
+                current_file=current_file,
+                current_code=current_code,
+                candidates=list(candidates),
+                choice=choice,
+                old_logprob=float(logprobs[choice].detach().cpu()),
                 symbol=symbol,
                 tool_success=ok,
             )
@@ -197,9 +206,13 @@ def sample_trace(
     return LLMTrace(predictions, actions, len(symbols), successful, symbols)
 
 
-def grpo_loss(
-    traces: list[LLMTrace], targets: set[Location], clip: float, beta: float
-) -> torch.Tensor:
+def grpo_backward(
+    policy: QwenLoRAPolicy,
+    traces: list[LLMTrace],
+    targets: set[Location],
+    clip: float,
+    beta: float,
+) -> float:
     rollouts = [
         Rollout(
             prediction=trace.predictions,
@@ -212,22 +225,31 @@ def grpo_loss(
         for trace in traces
     ]
     compute_group_advantages(rollouts)
-    terms: list[torch.Tensor] = []
+    total_actions = sum(len(trace.actions) for trace in traces)
+    if total_actions == 0:
+        return 0.0
+    loss_sum = 0.0
     for trace, rollout in zip(traces, rollouts, strict=True):
         if not trace.actions:
             continue
-        advantage = torch.tensor(
-            rollout.advantage, device=trace.actions[0].logprob.device
-        )
         for action in trace.actions:
-            ratio = torch.exp(action.logprob - action.old_logprob)
+            logprobs = policy.candidate_logprobs(
+                action.issue, action.current_file, action.current_code, action.candidates
+            )
+            new_logprob = logprobs[action.choice]
+            old_logprob = torch.tensor(action.old_logprob, device=new_logprob.device)
+            advantage = torch.tensor(rollout.advantage, device=new_logprob.device)
+            ratio = torch.exp(new_logprob - old_logprob)
             clipped = torch.clamp(ratio, 1.0 - clip, 1.0 + clip)
             policy_term = torch.minimum(ratio * advantage, clipped * advantage)
-            approx_kl = action.old_logprob - action.logprob
-            terms.append(-(policy_term - beta * approx_kl))
-    if not terms:
-        return torch.zeros((), requires_grad=True)
-    return torch.stack(terms).mean()
+            approx_kl = old_logprob - new_logprob
+            loss = -(policy_term - beta * approx_kl) / total_actions
+            loss.backward()
+            loss_sum += float(loss.detach().cpu())
+            del logprobs, new_logprob, old_logprob, advantage, ratio, clipped, loss
+            if torch.cuda.is_available():
+                torch.cuda.empty_cache()
+    return loss_sum
 
 
 def train(
@@ -250,9 +272,10 @@ def train(
             sample_trace(sample, repo_root, policy, max_turns, temperature, rng)
             for _ in range(group_size)
         ]
-        loss = grpo_loss(traces, gold_locations(sample), clip=clip, beta=beta)
         policy.optimizer.zero_grad(set_to_none=True)
-        loss.backward()
+        loss_value = grpo_backward(
+            policy, traces, gold_locations(sample), clip=clip, beta=beta
+        )
         torch.nn.utils.clip_grad_norm_(
             [p for p in policy.model.parameters() if p.requires_grad], 1.0
         )
@@ -283,7 +306,7 @@ def train(
                 {
                     "step": step,
                     "sample": sample["id"],
-                    "loss": float(loss.detach().cpu()),
+                    "loss": loss_value,
                     "mean_reward": sum(rewards) / max(len(rewards), 1),
                 },
                 sort_keys=True,

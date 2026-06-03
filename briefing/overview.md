@@ -17,4 +17,4 @@ The paper studies issue localization: finding the files and functions that shoul
 
 ## Reproduction Status
 
-This workspace packages a scaled reproduction of the core claim. The implemented method runs a one-tool jump navigation loop with Dice/tool-success rewards and group-relative policy updates on a tracked Python issue-localization benchmark. The harder held-out split reaches function sample-F1 40.00 with `tool_count` 1; a trivial entry-point baseline scores 0.00 on the same held-out samples.
+This workspace currently reaches `method_runs` and is set up to validate the scaled core claim. The implemented method includes a one-tool jump navigation loop with Dice/tool-success rewards, a training-free Qwen policy, and a pending Qwen LoRA GRPO runner that updates the LLM policy with group-relative advantages on a tracked Python issue-localization benchmark. The current `reponavigator_grpo` score was produced by the symbolic smoke-test policy and should be replaced by the Qwen GRPO job before claiming `core_claim`.
