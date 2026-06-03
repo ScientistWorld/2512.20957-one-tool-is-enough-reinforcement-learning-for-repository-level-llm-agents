@@ -12,6 +12,17 @@
           "function_recall": 60.0,
           "function_sample_f1": 40.0,
           "tool_count": 1.0
+        },
+        "reponavigator_training_free": {
+          "file_iou": 20.0,
+          "file_precision": 20.0,
+          "file_recall": 40.0,
+          "file_sample_f1": 26.666666666666668,
+          "function_iou": 20.0,
+          "function_precision": 20.0,
+          "function_recall": 40.0,
+          "function_sample_f1": 26.666666666666668,
+          "tool_count": 1.0
         }
       }
     }
