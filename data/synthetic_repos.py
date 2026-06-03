@@ -10,6 +10,7 @@ and gold locations at file/function granularity.
 from __future__ import annotations
 
 import json
+import os
 import shutil
 from pathlib import Path
 
@@ -18,11 +19,14 @@ ROOT = Path(__file__).resolve().parents[1]
 BENCHMARK_DIR = ROOT / "data" / "repo_nav_synth"
 REPOS_DIR = BENCHMARK_DIR / "repos"
 MANIFEST = BENCHMARK_DIR / "manifest.json"
+TRAIN_MANIFEST = BENCHMARK_DIR / "manifest_train.json"
+EVAL_MANIFEST = BENCHMARK_DIR / "manifest_eval.json"
 
 
 SAMPLES = [
     {
         "id": "cart_discount_rounding",
+        "split": "train",
         "issue": (
             "A checkout test reports that percentage discounts are rounded "
             "before tax, causing one-cent errors on fractional discounts."
@@ -66,6 +70,7 @@ def apply_tax(cents, rate):
     },
     {
         "id": "scheduler_timezone",
+        "split": "train",
         "issue": (
             "Recurring jobs scheduled around daylight-saving transitions run "
             "one hour late because local times are normalized incorrectly."
@@ -104,6 +109,7 @@ def parse_iso(value):
     },
     {
         "id": "invoice_refund_cap",
+        "split": "eval",
         "issue": (
             "Refunded invoices may produce negative payable balances when the "
             "refund exceeds the original invoice total."
@@ -140,6 +146,7 @@ def normalize_cents(value):
     },
     {
         "id": "metrics_weighted_average",
+        "split": "eval",
         "issue": (
             "Dashboard averages are too low when records have weights; the "
             "weight field is read but not applied in aggregation."
@@ -174,13 +181,15 @@ def weighted_average(rows):
 
 
 def materialize() -> None:
-    if BENCHMARK_DIR.exists():
-        shutil.rmtree(BENCHMARK_DIR)
-    REPOS_DIR.mkdir(parents=True, exist_ok=True)
+    tmp_dir = BENCHMARK_DIR.with_name(f".{BENCHMARK_DIR.name}.tmp.{os.getpid()}")
+    tmp_repos = tmp_dir / "repos"
+    if tmp_dir.exists():
+        shutil.rmtree(tmp_dir)
+    tmp_repos.mkdir(parents=True, exist_ok=True)
 
     manifest = []
     for sample in SAMPLES:
-        repo_dir = REPOS_DIR / sample["id"]
+        repo_dir = tmp_repos / sample["id"]
         for rel_path, source in sample["files"].items():
             path = repo_dir / rel_path
             path.parent.mkdir(parents=True, exist_ok=True)
@@ -188,7 +197,8 @@ def materialize() -> None:
         manifest.append(
             {
                 "id": sample["id"],
-                "repo_dir": str(repo_dir.relative_to(ROOT)),
+                "split": sample["split"],
+                "repo_dir": str((REPOS_DIR / sample["id"]).relative_to(ROOT)),
                 "issue": sample["issue"],
                 "entry_file": sample["entry_file"],
                 "entry_function": sample["entry_function"],
@@ -196,7 +206,19 @@ def materialize() -> None:
             }
         )
 
-    MANIFEST.write_text(json.dumps({"samples": manifest}, indent=2) + "\n", encoding="utf-8")
+    (tmp_dir / "manifest.json").write_text(json.dumps({"samples": manifest}, indent=2) + "\n", encoding="utf-8")
+    (tmp_dir / "manifest_train.json").write_text(
+        json.dumps({"samples": [sample for sample in manifest if sample["split"] == "train"]}, indent=2) + "\n",
+        encoding="utf-8",
+    )
+    (tmp_dir / "manifest_eval.json").write_text(
+        json.dumps({"samples": [sample for sample in manifest if sample["split"] == "eval"]}, indent=2) + "\n",
+        encoding="utf-8",
+    )
+
+    if BENCHMARK_DIR.exists():
+        shutil.rmtree(BENCHMARK_DIR)
+    tmp_dir.rename(BENCHMARK_DIR)
 
 
 if __name__ == "__main__":

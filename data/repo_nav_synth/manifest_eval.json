@@ -1,0 +1,26 @@
+{
+  "samples": [
+    {
+      "id": "invoice_refund_cap",
+      "split": "eval",
+      "repo_dir": "data/repo_nav_synth/repos/invoice_refund_cap",
+      "issue": "Refunded invoices may produce negative payable balances when the refund exceeds the original invoice total.",
+      "entry_file": "tests/test_invoice.py",
+      "entry_function": "test_refund_is_capped",
+      "gold": [
+        "billing/refunds.py::apply_refund"
+      ]
+    },
+    {
+      "id": "metrics_weighted_average",
+      "split": "eval",
+      "repo_dir": "data/repo_nav_synth/repos/metrics_weighted_average",
+      "issue": "Dashboard averages are too low when records have weights; the weight field is read but not applied in aggregation.",
+      "entry_file": "tests/test_metrics.py",
+      "entry_function": "test_weighted_average",
+      "gold": [
+        "analytics/aggregate.py::weighted_average"
+      ]
+    }
+  ]
+}

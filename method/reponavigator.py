@@ -13,6 +13,7 @@ import argparse
 import ast
 import json
 import random
+import re
 from collections import defaultdict
 from dataclasses import dataclass
 from pathlib import Path
@@ -41,10 +42,11 @@ class SymbolPolicy:
         self.rng = rng
         self.weights: dict[str, float] = defaultdict(float)
 
-    def choose(self, candidates: list[str], temperature: float = 1.0) -> str:
+    def choose(self, candidates: list[str], issue: str, temperature: float = 1.0) -> str:
         if not candidates:
             raise ValueError("no candidates")
-        scored = [(self.weights[c], c) for c in candidates]
+        issue_terms = token_set(issue)
+        scored = [(self.weights[c] + 0.75 * lexical_overlap(c, issue_terms), c) for c in candidates]
         if self.rng.random() < max(0.05, min(0.6, temperature * 0.25)):
             return self.rng.choice(candidates)
         max_score = max(score for score, _ in scored)
@@ -61,6 +63,21 @@ class SymbolPolicy:
 
 def load_manifest(path: Path) -> list[dict]:
     return json.loads(path.read_text(encoding="utf-8"))["samples"]
+
+
+def token_set(text: str) -> set[str]:
+    return {token for token in re.findall(r"[a-zA-Z][a-zA-Z0-9_]+", text.lower()) if len(token) > 2}
+
+
+def symbol_terms(symbol: str) -> set[str]:
+    return {token for token in re.split(r"[^a-zA-Z0-9]+|_", symbol.lower()) if len(token) > 2}
+
+
+def lexical_overlap(symbol: str, issue_terms: set[str]) -> float:
+    terms = symbol_terms(symbol)
+    if not terms:
+        return 0.0
+    return len(terms & issue_terms) / len(terms)
 
 
 def gold_locations(sample: dict) -> set[Location]:
@@ -127,7 +144,7 @@ def run_trace(sample: dict, repo_root: Path, policy: SymbolPolicy, max_turns: in
         candidates = [c for c in candidates if c not in symbols]
         if not candidates:
             break
-        symbol = policy.choose(candidates, temperature=temperature)
+        symbol = policy.choose(candidates, sample["issue"], temperature=temperature)
         symbols.append(symbol)
         result = tool.jump(current_file, symbol)
         if not result.ok or not result.definition_file or not result.code:
@@ -204,6 +221,7 @@ def validate_agent_parser() -> None:
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--manifest", required=True)
+    parser.add_argument("--train-manifest")
     parser.add_argument("--output", required=True)
     parser.add_argument("--checkpoint", required=True)
     parser.add_argument("--train-steps", type=int, default=12)
@@ -213,14 +231,15 @@ def main() -> None:
     args = parser.parse_args()
 
     root = Path.cwd()
-    samples = load_manifest(Path(args.manifest))
+    eval_samples = load_manifest(Path(args.manifest))
+    train_samples = load_manifest(Path(args.train_manifest)) if args.train_manifest else eval_samples
     policy = SymbolPolicy(random.Random(args.seed))
-    train(samples, root, policy, args.train_steps, args.rollouts, args.max_turns)
+    train(train_samples, root, policy, args.train_steps, args.rollouts, args.max_turns)
     validate_agent_parser()
     checkpoint = Path(args.checkpoint)
     checkpoint.parent.mkdir(parents=True, exist_ok=True)
     checkpoint.write_text(json.dumps({"weights": policy.to_json()}, indent=2) + "\n", encoding="utf-8")
-    write_predictions(samples, root, policy, Path(args.output), args.max_turns)
+    write_predictions(eval_samples, root, policy, Path(args.output), args.max_turns)
 
 
 if __name__ == "__main__":

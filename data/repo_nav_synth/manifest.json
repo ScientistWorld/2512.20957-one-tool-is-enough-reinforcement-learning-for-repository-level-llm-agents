@@ -2,6 +2,7 @@
   "samples": [
     {
       "id": "cart_discount_rounding",
+      "split": "train",
       "repo_dir": "data/repo_nav_synth/repos/cart_discount_rounding",
       "issue": "A checkout test reports that percentage discounts are rounded before tax, causing one-cent errors on fractional discounts.",
       "entry_file": "tests/test_checkout.py",
@@ -12,6 +13,7 @@
     },
     {
       "id": "scheduler_timezone",
+      "split": "train",
       "repo_dir": "data/repo_nav_synth/repos/scheduler_timezone",
       "issue": "Recurring jobs scheduled around daylight-saving transitions run one hour late because local times are normalized incorrectly.",
       "entry_file": "tests/test_scheduler.py",
@@ -22,6 +24,7 @@
     },
     {
       "id": "invoice_refund_cap",
+      "split": "eval",
       "repo_dir": "data/repo_nav_synth/repos/invoice_refund_cap",
       "issue": "Refunded invoices may produce negative payable balances when the refund exceeds the original invoice total.",
       "entry_file": "tests/test_invoice.py",
@@ -32,6 +35,7 @@
     },
     {
       "id": "metrics_weighted_average",
+      "split": "eval",
       "repo_dir": "data/repo_nav_synth/repos/metrics_weighted_average",
       "issue": "Dashboard averages are too low when records have weights; the weight field is read but not applied in aggregation.",
       "entry_file": "tests/test_metrics.py",

@@ -229,5 +229,6 @@ environment/overlay.img
 jobs/
 tmp/
 protocol.md
+scoring/baseline_scores.json
 *.egg-info
 core.[0-9]*

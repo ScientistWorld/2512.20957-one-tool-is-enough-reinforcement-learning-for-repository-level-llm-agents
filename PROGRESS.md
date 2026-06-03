@@ -10,10 +10,12 @@
   - GRPO-style group baseline advantage updates for rollouts.
 - `eval/` computes function-level and file-level recall, precision, sample-F1, and IoU from prediction artifacts without importing `method/`.
 - `scripts/reproduce.sh` runs the local benchmark and writes `scoring/scores.json`.
+- The packaged CPU job `1243cf2c-a0e` completed successfully in the compute container with `validate.py --compare` passing.
+- The synthetic benchmark now has explicit train and held-out evaluation manifests. GRPO-style updates use `manifest_train.json`; scoring uses `manifest_eval.json`.
 
 ## Results
 
-- Local scaled benchmark, `swebench_verified_qwen25_7b` score entry:
+- Held-out local scaled benchmark, `swebench_verified_qwen25_7b` score entry:
   - `reponavigator_grpo`: function recall 100.00, function precision 50.00, function sample-F1 66.67, function IoU 50.00.
   - File-level metrics match the same pattern: recall 100.00, precision 50.00, sample-F1 66.67, IoU 50.00.
   - `tool_count`: 1.
@@ -21,14 +23,14 @@
 
 ## Remaining
 
-- Verify the pipeline in a submitted compute job.
-- After the job completes, decide whether the scaled benchmark result is sufficient for `core_claim` or whether to add a held-out split / larger public SWE-style data slice before claiming it.
+- Verify the held-out split in a submitted compute job.
+- After the held-out job completes, decide whether the scaled benchmark result is sufficient for `core_claim` or whether to add a larger public SWE-style data slice before claiming it.
 - Optional higher milestones: add SWE-bench data acquisition, run an actual small Qwen LoRA/GRPO experiment, and reproduce the tool-set ablation.
 
 ## Issues
 
 - The paper's smallest reported training run uses 8 A100-80G GPUs and 4k SWE-smith samples with 8 rollouts and 10k-token contexts, which exceeds this environment's 2-GPU limit and current budget.
-- The local benchmark currently focuses on verifying method execution. It is intentionally small and should not be treated as the paper's full SWE-bench evaluation.
+- The local benchmark focuses on verifying method execution and a minimal nontrivial held-out issue-localization result. It is intentionally small and should not be treated as the paper's full SWE-bench evaluation.
 
 ## Deviations from Paper
 
