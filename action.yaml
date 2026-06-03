@@ -27,8 +27,6 @@
 #   milestone: core_claim
 #   notes: "Reproduced the core claim. Environment packaged."
 
-action: submit
-gpus: 0
-test: true
-milestone: method_runs
-notes: "CPU smoke job: verify held-out train/eval split, optional baseline scoring, reproduced method score, and package validation."
+action: done
+milestone: core_claim
+notes: "Verified scaled RepoNavigator core claim on a harder held-out synthetic repository-localization split: method sample-F1 40.00 with one-tool constraint, baseline smoke 0.00, python validate.py passes."

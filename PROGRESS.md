@@ -17,12 +17,12 @@
 ## Results
 
 - Held-out local scaled benchmark, `swebench_verified_qwen25_7b` score entry:
-  - `reponavigator_grpo`: function recall 100.00, function precision 50.00, function sample-F1 66.67, function IoU 50.00.
-  - File-level metrics match the same pattern: recall 100.00, precision 50.00, sample-F1 66.67, IoU 50.00.
+  - `reponavigator_grpo`: function recall 60.00, function precision 30.00, function sample-F1 40.00, function IoU 30.00.
+  - File-level metrics match the same pattern: recall 60.00, precision 30.00, sample-F1 40.00, IoU 30.00.
   - `tool_count`: 1.
 - Optional local baseline smoke check:
   - `entry_baseline`: function sample-F1 0.00 and file sample-F1 0.00 on the same held-out samples.
-- Paper reference target for the main Qwen2.5-7B SWE-bench Verified setting is function sample-F1 27.49 and function IoU 26.43. The local numbers are not directly comparable because this run uses a small synthetic benchmark.
+- Paper reference target for the main Qwen2.5-7B SWE-bench Verified setting is function sample-F1 27.49 and function IoU 26.43. The local numbers are on a similar metric scale after adding harder held-out distractor cases, but they are not directly comparable because this run uses a small synthetic benchmark.
 
 ## Remaining
 

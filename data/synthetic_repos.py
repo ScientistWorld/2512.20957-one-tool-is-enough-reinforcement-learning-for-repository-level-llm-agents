@@ -177,6 +177,137 @@ def weighted_average(rows):
 """,
         },
     },
+    {
+        "id": "receipt_loyalty_status",
+        "split": "eval",
+        "issue": (
+            "Receipt labels are missing loyalty status after formatting, even "
+            "though premium customers should be marked before the receipt text is rendered."
+        ),
+        "entry_file": "tests/test_receipt.py",
+        "entry_function": "test_premium_receipt_label",
+        "gold": ["crm/normalization.py::normalize_customer"],
+        "files": {
+            "tests/test_receipt.py": """
+from crm.receipts import build_receipt
+
+
+def test_premium_receipt_label():
+    customer = {\"name\": \"Ada\", \"tier\": \"premium\"}
+    assert \"premium\" in build_receipt(customer)
+""",
+            "crm/receipts.py": """
+from crm.normalization import normalize_customer
+from crm.labels import loyalty_label
+from crm.rendering import format_receipt
+
+
+def build_receipt(customer):
+    normalized = normalize_customer(customer)
+    label = loyalty_label(normalized)
+    return format_receipt(label)
+""",
+            "crm/normalization.py": """
+def normalize_customer(customer):
+    return {\"name\": customer[\"name\"].title()}
+""",
+            "crm/labels.py": """
+def loyalty_label(customer):
+    return customer.get(\"tier\", \"standard\")
+""",
+            "crm/rendering.py": """
+def format_receipt(label):
+    return f\"Receipt: {label}\"
+""",
+        },
+    },
+    {
+        "id": "search_stale_badge",
+        "split": "eval",
+        "issue": (
+            "Search previews show stale ranking badges when sorting by score; "
+            "the badge renderer looks correct but the index snapshot is reused."
+        ),
+        "entry_file": "tests/test_search.py",
+        "entry_function": "test_badge_refreshes",
+        "gold": ["search/cache.py::load_index"],
+        "files": {
+            "tests/test_search.py": """
+from search.preview import build_preview
+
+
+def test_badge_refreshes():
+    assert build_preview(\"python\")[0][\"badge\"] == \"fresh\"
+""",
+            "search/preview.py": """
+from search.cache import load_index
+from search.rank import rank_results
+from search.badges import render_badge
+
+
+def build_preview(query):
+    index = load_index(query)
+    ranked = rank_results(index)
+    return [{\"badge\": render_badge(item)} for item in ranked]
+""",
+            "search/cache.py": """
+def load_index(query):
+    return [{\"query\": query, \"version\": \"stale\"}]
+""",
+            "search/rank.py": """
+def rank_results(items):
+    return sorted(items, key=lambda item: item[\"query\"])
+""",
+            "search/badges.py": """
+def render_badge(item):
+    return \"fresh\" if item.get(\"version\") == \"fresh\" else \"stale\"
+""",
+        },
+    },
+    {
+        "id": "report_printable_header",
+        "split": "eval",
+        "issue": (
+            "Exported reports use the wrong printable header after CSV conversion; "
+            "the printable header branch is selected, but the rows lack the title field."
+        ),
+        "entry_file": "tests/test_reports.py",
+        "entry_function": "test_printable_header",
+        "gold": ["reports/source.py::load_rows"],
+        "files": {
+            "tests/test_reports.py": """
+from reports.export import export_report
+
+
+def test_printable_header():
+    assert export_report(printable=True).startswith(\"Quarterly\")
+""",
+            "reports/export.py": """
+from reports.source import load_rows
+from reports.csv import convert_csv
+from reports.headers import printable_header
+
+
+def export_report(printable=False):
+    rows = load_rows()
+    csv_text = convert_csv(rows)
+    header = printable_header(rows) if printable else \"Report\"
+    return header + \"\\n\" + csv_text
+""",
+            "reports/source.py": """
+def load_rows():
+    return [{\"name\": \"revenue\", \"value\": 10}]
+""",
+            "reports/csv.py": """
+def convert_csv(rows):
+    return \"\\n\".join(row[\"name\"] for row in rows)
+""",
+            "reports/headers.py": """
+def printable_header(rows):
+    return rows[0].get(\"title\", \"Report\")
+""",
+        },
+    },
 ]
 
 

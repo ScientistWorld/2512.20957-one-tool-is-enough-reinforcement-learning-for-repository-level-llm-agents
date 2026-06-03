@@ -3,14 +3,14 @@
     "swebench_verified_qwen25_7b": {
       "results": {
         "reponavigator_grpo": {
-          "file_iou": 50.0,
-          "file_precision": 50.0,
-          "file_recall": 100.0,
-          "file_sample_f1": 66.66666666666666,
-          "function_iou": 50.0,
-          "function_precision": 50.0,
-          "function_recall": 100.0,
-          "function_sample_f1": 66.66666666666666,
+          "file_iou": 30.0,
+          "file_precision": 30.0,
+          "file_recall": 60.0,
+          "file_sample_f1": 40.0,
+          "function_iou": 30.0,
+          "function_precision": 30.0,
+          "function_recall": 60.0,
+          "function_sample_f1": 40.0,
           "tool_count": 1.0
         }
       }

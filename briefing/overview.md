@@ -17,4 +17,4 @@ The paper studies issue localization: finding the files and functions that shoul
 
 ## Reproduction Status
 
-This workspace packages a scaled reproduction of the core claim. The implemented method runs a one-tool jump navigation loop with Dice/tool-success rewards and group-relative policy updates on a tracked Python issue-localization benchmark. A held-out CPU job reached function sample-F1 66.67 with `tool_count` 1; a trivial entry-point baseline scored 0.00 on the same held-out samples.
+This workspace packages a scaled reproduction of the core claim. The implemented method runs a one-tool jump navigation loop with Dice/tool-success rewards and group-relative policy updates on a tracked Python issue-localization benchmark. The harder held-out split reaches function sample-F1 40.00 with `tool_count` 1; a trivial entry-point baseline scores 0.00 on the same held-out samples.
