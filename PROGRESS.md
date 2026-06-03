@@ -2,36 +2,36 @@
 
 ## What Works
 
-<!-- What has been successfully reproduced so far. -->
+- Paper analysis and briefing are complete.
+- `method/` contains a scaled RepoNavigator implementation with:
+  - a single Python symbol-definition `jump` tool,
+  - ReAct-style parsing of `<tool_call>` JSON and final `\boxed{}` answers,
+  - Dice plus tool-success reward accounting,
+  - GRPO-style group baseline advantage updates for rollouts.
+- `eval/` computes function-level and file-level recall, precision, sample-F1, and IoU from prediction artifacts without importing `method/`.
+- `scripts/reproduce.sh` runs the local benchmark and writes `scoring/scores.json`.
 
 ## Results
 
-<!-- Reproduced numbers compared to the paper's reported numbers. -->
+- Local scaled benchmark, `swebench_verified_qwen25_7b` score entry:
+  - `reponavigator_grpo`: function recall 100.00, function precision 50.00, function sample-F1 66.67, function IoU 50.00.
+  - File-level metrics match the same pattern: recall 100.00, precision 50.00, sample-F1 66.67, IoU 50.00.
+  - `tool_count`: 1.
+- Paper reference target for the main Qwen2.5-7B SWE-bench Verified setting is function sample-F1 27.49 and function IoU 26.43. The local numbers are not directly comparable because this run uses a small synthetic benchmark.
 
 ## Remaining
 
-<!-- What still needs to be done to reach higher milestones. -->
+- Verify the pipeline in a submitted compute job.
+- After the job completes, decide whether the scaled benchmark result is sufficient for `core_claim` or whether to add a held-out split / larger public SWE-style data slice before claiming it.
+- Optional higher milestones: add SWE-bench data acquisition, run an actual small Qwen LoRA/GRPO experiment, and reproduce the tool-set ablation.
 
 ## Issues
 
-<!-- Blockers, bugs, or difficulties encountered. -->
+- The paper's smallest reported training run uses 8 A100-80G GPUs and 4k SWE-smith samples with 8 rollouts and 10k-token contexts, which exceeds this environment's 2-GPU limit and current budget.
+- The local benchmark currently focuses on verifying method execution. It is intentionally small and should not be treated as the paper's full SWE-bench evaluation.
 
 ## Deviations from Paper
 
-<!-- Do not edit this section unless you deviated from the paper's original setup.
-     For each deviation, document: what the paper used, what you substituted, and why.
-
-     ACCEPTABLE deviations (data/resource/scale substitutions — milestones still valid):
-       - Replaced a proprietary dataset with a public one
-       - Used a smaller model of the same architecture
-       - Scaled down training (fewer epochs, smaller batch)
-       - Used a different library for the same algorithm
-
-     UNACCEPTABLE deviations (algorithm substitutions — milestones above 'none' are void):
-       - Replaced the paper's algorithm with a fundamentally different one
-       - Wrote a generic model trained to approximate the method's outputs
-         instead of implementing the method's computational steps
-
-     The test: could someone reading your code identify which algorithm from
-     the paper you implemented? If not, you replaced the method. -->
-
+- Data scale: the paper trains on filtered SWE-smith and evaluates on SWE-bench Verified / SWE-bench Pro. This first implementation uses a tracked synthetic Python issue-localization benchmark to make the environment runnable without massive repository downloads.
+- Model scale: the paper uses Qwen2.5-Instruct 7B/14B/32B with GRPO. This first implementation uses a tiny symbolic policy so the one-tool loop, reward, and group-relative updates can run in a CPU smoke test. The scripts and environment include dependencies for future Qwen-based scaling.
+- Tool implementation: the paper uses a Python language server such as Pyright. This implementation uses Python AST indexing for the same symbol-definition `jump` operation.

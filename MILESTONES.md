@@ -1,21 +1,14 @@
 # Reproduction Milestones
 
-**Current: none**
-
-<!-- Milestone levels (update "Current" above as you progress):
-  none             — just started, no meaningful progress yet
-  method_runs      — the paper's method executes end-to-end without errors
-  core_claim       — minimum experiment supports the paper's central claim
-  core_claim_plus  — core claim reproduced on additional settings
-  secondary_claims — secondary results or contributions reproduced
-  majority         — more than half of reported results reproduced
-  near_complete    — most results reproduced, only minor gaps remain
-  full             — all reported results reproduced
--->
+**Current: method_runs**
 
 ## Progress Log
 
-<!-- Write your progress here -->
+### [2026-06-03 04:02] - method_runs
+- Read the paper and identified RepoNavigator's required computational steps: one `jump` tool, ReAct-style tool loop, Dice plus tool-success reward, and GRPO-style group-relative updates.
+- Implemented a scaled Python issue-localization benchmark with repository snapshots, issue text, entry functions, and gold file/function labels.
+- Implemented the single-tool navigation method in `method/`, independent evaluation in `eval/`, and an entry-point baseline in `baseline/`.
+- Ran a local smoke reproduction end to end. The proposed method produced `scoring/scores.json` with function sample-F1 66.67 and tool_count 1 on the scaled benchmark.
 
 ## Stop Justification
-- Completed at milestone `none`.
+- Not stopped. A CPU test job is being submitted to verify the packaged pipeline inside the compute environment.

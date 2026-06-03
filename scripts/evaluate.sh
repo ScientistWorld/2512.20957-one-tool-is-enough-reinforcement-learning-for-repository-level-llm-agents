@@ -20,11 +20,20 @@
 #
 # Called from run.sh after training, or independently.
 
-set -e
+set -euo pipefail
 
 cd /home/user
 
 mkdir -p scoring
 
-# TODO: implement evaluation using code in eval/
-# Must write scoring/scores.json at the end
+PREDICTIONS="${1:-outputs/reponavigator_predictions.jsonl}"
+METHOD_NAME="${2:-reponavigator_grpo}"
+EXPERIMENT="${3:-swebench_verified_qwen25_7b}"
+MANIFEST="${4:-data/repo_nav_synth/manifest.json}"
+
+python -m eval.evaluate \
+  --manifest "$MANIFEST" \
+  --predictions "$PREDICTIONS" \
+  --method-name "$METHOD_NAME" \
+  --experiment "$EXPERIMENT" \
+  --scores scoring/scores.json

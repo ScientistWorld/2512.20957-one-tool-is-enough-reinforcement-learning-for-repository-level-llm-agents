@@ -9,22 +9,24 @@
 #
 # Update the storage estimate below as you add downloads.
 #
-# Estimated total download size: TODO GB
-# Estimated disk usage after extraction: TODO GB
+# Estimated total download size: 0 GB for the default synthetic benchmark.
+# Optional model downloads for scaled GPU experiments are about 3 GB.
+# Estimated disk usage after extraction: 0 GB by default; about 3 GB with Qwen2.5-1.5B-Instruct.
 #
-# During reproduction, prefer downloading to shared directories
-# (shared/datasets/, shared/models/) so other papers can reuse them.
-# You do not need to run this script during reproduction — it exists
-# for future portability. Write it to download to workspace-local
-# paths (data/, checkpoints/) instead of the shared directories
-# so a future user with just the workspace can run this script and get everything they need.
+# This script writes only to workspace-local paths so a future user with just
+# this repository can reproduce the environment.
 
-set -e
+set -euo pipefail
 
-cd "$(dirname "$0")"
+cd /home/user
 
-# TODO: implement downloads
-# Examples:
-#   wget -nc https://example.com/dataset.tar.gz -P data/
-#   python -c "from huggingface_hub import snapshot_download; snapshot_download('model/name', local_dir='checkpoints/')"
-#   huggingface-cli download Qwen/Qwen3-1.7B --local-dir /checkpoints/Qwen3-1.7B
+mkdir -p data/downloads
+
+python data/synthetic_repos.py
+
+if [ "${DOWNLOAD_QWEN_SMALL:-0}" = "1" ]; then
+  if [ ! -e data/downloads/Qwen2.5-1.5B-Instruct ]; then
+    huggingface-cli download Qwen/Qwen2.5-1.5B-Instruct \
+      --local-dir data/downloads/Qwen2.5-1.5B-Instruct
+  fi
+fi

@@ -13,8 +13,18 @@
 # Usage:
 #   bash scripts/baseline.sh <name>
 
-set -e
+set -euo pipefail
 
 cd /home/user
 
-# TODO: run baseline
+python data/synthetic_repos.py
+mkdir -p outputs
+python -m baseline.entry_baseline \
+  --manifest data/repo_nav_synth/manifest.json \
+  --output outputs/baseline_predictions.jsonl
+
+bash scripts/evaluate.sh \
+  outputs/baseline_predictions.jsonl \
+  reposearcher_training_free \
+  swebench_verified_qwen25_7b \
+  data/repo_nav_synth/manifest.json

@@ -6,9 +6,24 @@
 # Usage:
 #   bash scripts/method.sh
 
-set -e
+set -euo pipefail
 
 cd /home/user
 
-# TODO: run the paper's method
-# TODO: call scripts/evaluate.sh to score
+python data/synthetic_repos.py
+mkdir -p outputs checkpoints
+
+python -m method.reponavigator \
+  --manifest data/repo_nav_synth/manifest.json \
+  --output outputs/reponavigator_predictions.jsonl \
+  --checkpoint checkpoints/reponavigator_policy.json \
+  --train-steps "${REPO_NAV_TRAIN_STEPS:-12}" \
+  --rollouts "${REPO_NAV_ROLLOUTS:-6}" \
+  --max-turns "${REPO_NAV_MAX_TURNS:-6}" \
+  --seed 7
+
+bash scripts/evaluate.sh \
+  outputs/reponavigator_predictions.jsonl \
+  reponavigator_grpo \
+  swebench_verified_qwen25_7b \
+  data/repo_nav_synth/manifest.json
