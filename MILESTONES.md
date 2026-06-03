@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: method_runs**
 
 ## Progress Log
 
@@ -15,5 +15,10 @@
 - Verified a held-out scaled reproduction where `reponavigator_grpo` improves over the entry-point baseline while preserving the one-tool constraint.
 - Packaged reusable scripts so `scripts/reproduce.sh` generates predictions and `scripts/evaluate.sh` scores artifacts without importing `method/`.
 
+### [2026-06-03 04:18] - method_runs
+- Continuation audit reset the milestone one level below the previous claim.
+- Found that the existing trainable policy was symbolic rather than LLM-backed, so added a Qwen2.5-1.5B training-free RepoNavigator path that scores one-tool jump actions with an LLM.
+- Submitting a GPU test job to validate the new LLM path before restoring `core_claim`.
+
 ## Stop Justification
-- Not stopped: the current turn submits one more package-validation job after script and milestone cleanup.
+- Not stopped: the current turn submits a GPU validation job for the added Qwen-backed policy path.
