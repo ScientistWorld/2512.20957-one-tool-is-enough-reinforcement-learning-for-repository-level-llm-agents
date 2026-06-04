@@ -1,8 +1,9 @@
-# IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
-# Do NOT sleep, poll, or wait for jobs. The system reads this file
-# only after your turn ends. Sleeping blocks the entire pipeline.
-action: done
-gpus: 1
+# This iteration writes files only — do NOT submit compute jobs.
+# Once you set action to 'done', STOP immediately.
+# Do NOT sleep, poll, or wait. The system reads this file
+# only after your turn ends.
+action: pending
+gpus: 0
 test: false
 milestone: core_claim
-notes: "Corrected Qwen ReAct GRPO job 62cabef0-5e0 passed: GRPO sample-F1 26.67 vs training-free 13.33 and entry baseline 0.00 with tool_count=1. Validation passed."
+notes: ""
