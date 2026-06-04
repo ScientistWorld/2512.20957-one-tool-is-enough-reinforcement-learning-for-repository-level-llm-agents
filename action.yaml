@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: done
+action: submit
 gpus: 1
-test: false
+test: true
 milestone: core_claim
-notes: "Fixed scores.json to remove the non-reference smoke baseline, preserved the baseline in scoring/baseline_scores.json, and documented the completed Qwen LoRA GRPO one-tool run. Core claim is reached on the scaled benchmark; higher claims remain open because GRPO matched rather than exceeded training-free Qwen on this small split."
+notes: "Run a targeted Qwen2.5-1.5B LoRA GRPO retry with four jump turns, larger rollout groups, and rank-8 LoRA. The job also verifies the new label-free eval manifest path and scores against labels passed only to eval/."

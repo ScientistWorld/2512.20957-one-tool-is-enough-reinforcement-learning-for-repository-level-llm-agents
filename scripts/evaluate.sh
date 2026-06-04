@@ -31,10 +31,17 @@ METHOD_NAME="${2:-reponavigator_grpo}"
 EXPERIMENT="${3:-swebench_verified_qwen25_7b}"
 MANIFEST="${4:-data/repo_nav_synth/manifest.json}"
 SCORES="${5:-scoring/scores.json}"
+LABELS="${6:-}"
+
+LABEL_ARGS=()
+if [ -n "$LABELS" ]; then
+  LABEL_ARGS=(--labels "$LABELS")
+fi
 
 python -m eval.evaluate \
   --manifest "$MANIFEST" \
   --predictions "$PREDICTIONS" \
   --method-name "$METHOD_NAME" \
   --experiment "$EXPERIMENT" \
-  --scores "$SCORES"
+  --scores "$SCORES" \
+  "${LABEL_ARGS[@]}"

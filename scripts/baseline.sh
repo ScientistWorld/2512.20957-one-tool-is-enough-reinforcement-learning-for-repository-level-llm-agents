@@ -21,12 +21,13 @@ python data/synthetic_repos.py
 mkdir -p outputs
 SCORES="${BASELINE_SCORES:-scoring/baseline_scores.json}"
 python -m baseline.entry_baseline \
-  --manifest data/repo_nav_synth/manifest_eval.json \
+  --manifest data/repo_nav_synth/manifest_eval_public.json \
   --output outputs/baseline_predictions.jsonl
 
 bash scripts/evaluate.sh \
   outputs/baseline_predictions.jsonl \
   entry_baseline \
   swebench_verified_qwen25_7b \
-  data/repo_nav_synth/manifest_eval.json \
-  "$SCORES"
+  data/repo_nav_synth/manifest_eval_public.json \
+  "$SCORES" \
+  data/repo_nav_synth/labels_eval.json

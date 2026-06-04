@@ -33,6 +33,8 @@
 ## Remaining
 
 - Optional higher milestones: add SWE-bench data acquisition, scale the Qwen GRPO update, tune the local benchmark/training regime until GRPO improves over training-free Qwen, and reproduce the tool-set ablation.
+- Current iteration: submitting a targeted Qwen LoRA GRPO retry with the same four-turn jump budget used by the training-free Qwen comparison, larger rollout groups, and rank-8 LoRA. This keeps the paper's one-tool GRPO procedure and only changes scale/hyperparameters within the reduced local benchmark.
+- Tightened the benchmark packaging so method scripts read `manifest_eval_public.json` without gold labels, while `scripts/evaluate.sh` passes `labels_eval.json` only to `eval/`. The evaluator now fails on missing or extra prediction IDs instead of silently treating them as empty predictions.
 
 ## Issues
 

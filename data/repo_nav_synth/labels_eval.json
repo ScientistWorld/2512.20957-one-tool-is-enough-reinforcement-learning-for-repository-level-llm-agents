@@ -1,0 +1,19 @@
+{
+  "labels": {
+    "invoice_refund_cap": [
+      "billing/refunds.py::apply_refund"
+    ],
+    "metrics_weighted_average": [
+      "analytics/aggregate.py::weighted_average"
+    ],
+    "receipt_loyalty_status": [
+      "crm/normalization.py::normalize_customer"
+    ],
+    "report_printable_header": [
+      "reports/source.py::load_rows"
+    ],
+    "search_stale_badge": [
+      "search/cache.py::load_index"
+    ]
+  }
+}

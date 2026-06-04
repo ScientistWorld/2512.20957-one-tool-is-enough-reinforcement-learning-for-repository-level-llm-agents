@@ -21,6 +21,8 @@ REPOS_DIR = BENCHMARK_DIR / "repos"
 MANIFEST = BENCHMARK_DIR / "manifest.json"
 TRAIN_MANIFEST = BENCHMARK_DIR / "manifest_train.json"
 EVAL_MANIFEST = BENCHMARK_DIR / "manifest_eval.json"
+EVAL_PUBLIC_MANIFEST = BENCHMARK_DIR / "manifest_eval_public.json"
+EVAL_LABELS = BENCHMARK_DIR / "labels_eval.json"
 
 
 SAMPLES = [
@@ -319,23 +321,25 @@ def materialize() -> None:
     tmp_repos.mkdir(parents=True, exist_ok=True)
 
     manifest = []
+    eval_labels = {}
     for sample in SAMPLES:
         repo_dir = tmp_repos / sample["id"]
         for rel_path, source in sample["files"].items():
             path = repo_dir / rel_path
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(source.strip() + "\n", encoding="utf-8")
-        manifest.append(
-            {
-                "id": sample["id"],
-                "split": sample["split"],
-                "repo_dir": str((REPOS_DIR / sample["id"]).relative_to(ROOT)),
-                "issue": sample["issue"],
-                "entry_file": sample["entry_file"],
-                "entry_function": sample["entry_function"],
-                "gold": sample["gold"],
-            }
-        )
+        item = {
+            "id": sample["id"],
+            "split": sample["split"],
+            "repo_dir": str((REPOS_DIR / sample["id"]).relative_to(ROOT)),
+            "issue": sample["issue"],
+            "entry_file": sample["entry_file"],
+            "entry_function": sample["entry_function"],
+            "gold": sample["gold"],
+        }
+        manifest.append(item)
+        if sample["split"] == "eval":
+            eval_labels[sample["id"]] = sample["gold"]
 
     (tmp_dir / "manifest.json").write_text(json.dumps({"samples": manifest}, indent=2) + "\n", encoding="utf-8")
     (tmp_dir / "manifest_train.json").write_text(
@@ -344,6 +348,21 @@ def materialize() -> None:
     )
     (tmp_dir / "manifest_eval.json").write_text(
         json.dumps({"samples": [sample for sample in manifest if sample["split"] == "eval"]}, indent=2) + "\n",
+        encoding="utf-8",
+    )
+    public_eval = []
+    for sample in manifest:
+        if sample["split"] != "eval":
+            continue
+        item = dict(sample)
+        item.pop("gold", None)
+        public_eval.append(item)
+    (tmp_dir / "manifest_eval_public.json").write_text(
+        json.dumps({"samples": public_eval}, indent=2) + "\n",
+        encoding="utf-8",
+    )
+    (tmp_dir / "labels_eval.json").write_text(
+        json.dumps({"labels": eval_labels}, indent=2, sort_keys=True) + "\n",
         encoding="utf-8",
     )
 
