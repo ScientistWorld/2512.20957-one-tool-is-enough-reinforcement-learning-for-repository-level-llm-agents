@@ -4,5 +4,5 @@
 action: submit
 gpus: 1
 test: true
-milestone: core_claim
-notes: "Run a targeted Qwen2.5-1.5B LoRA GRPO retry with four jump turns, larger rollout groups, and rank-8 LoRA. The job also verifies the new label-free eval manifest path and scores against labels passed only to eval/."
+milestone: method_runs
+notes: "Run the corrected Qwen2.5-1.5B ReAct LoRA GRPO path: full JSON <tool_call> actions are scored/trained, parsed through the single jump tool, evaluated on held-out labels, and compared against the training-free Qwen ReAct path."

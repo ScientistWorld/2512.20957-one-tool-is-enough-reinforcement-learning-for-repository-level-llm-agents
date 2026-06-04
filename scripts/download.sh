@@ -9,9 +9,8 @@
 #
 # Update the storage estimate below as you add downloads.
 #
-# Estimated total download size: 0 GB for the default synthetic benchmark.
-# Optional model downloads for scaled GPU experiments are about 3 GB.
-# Estimated disk usage after extraction: 0 GB by default; about 3 GB with Qwen2.5-1.5B-Instruct.
+# Estimated total download size: about 3 GB.
+# Estimated disk usage after extraction: about 3 GB.
 #
 # This script writes only to workspace-local paths so a future user with just
 # this repository can reproduce the environment.
@@ -24,9 +23,7 @@ mkdir -p data/downloads
 
 python data/synthetic_repos.py
 
-if [ "${DOWNLOAD_QWEN_SMALL:-0}" = "1" ]; then
-  if [ ! -e data/downloads/Qwen2.5-1.5B-Instruct ]; then
-    huggingface-cli download Qwen/Qwen2.5-1.5B-Instruct \
-      --local-dir data/downloads/Qwen2.5-1.5B-Instruct
-  fi
+if [ ! -e data/downloads/Qwen2.5-1.5B-Instruct ]; then
+  huggingface-cli download Qwen/Qwen2.5-1.5B-Instruct \
+    --local-dir data/downloads/Qwen2.5-1.5B-Instruct
 fi

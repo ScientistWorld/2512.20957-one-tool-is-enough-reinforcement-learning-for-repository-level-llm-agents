@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: method_runs**
 
 ## Progress Log
 
@@ -14,5 +14,10 @@
 - The RL-updated Qwen path produced held-out predictions with `tool_count = 1` and function sample-F1 26.67 on the local scaled benchmark, above the trivial smoke baseline's 0.00.
 - The Qwen GRPO score matches the training-free Qwen score on this small split, so only the minimum core one-tool RL reproduction is claimed.
 
+### [2026-06-04 00:00] - method_runs
+- Continuation audit found that the default scored method still used a symbolic smoke policy and that the Qwen paths scored bare candidate symbols rather than full ReAct JSON tool-call messages.
+- Updated the canonical method path so Qwen policies score complete `<tool_call>{"name":"jump",...}</tool_call>` assistant messages, parse those messages with the ReAct tool-call parser, execute the single `jump` tool, and train LoRA parameters with group-relative rewards over those generated tool-call strings.
+- Kept the milestone at `method_runs` until the revised Qwen ReAct GRPO path completes a GPU job and writes new scores.
+
 ## Stop Justification
-- Completed at milestone `core_claim`.
+- Not stopped. A GPU validation job is being submitted to re-establish `core_claim` with the corrected Qwen ReAct GRPO path.

@@ -1,10 +1,15 @@
 #!/usr/bin/env python3
-"""Qwen-backed RepoNavigator inference.
+"""Qwen-backed ReAct RepoNavigator inference.
 
-This is the scaled LLM policy path for the paper's training-free setting.  It
-keeps repository access restricted to the single jump tool: the model only sees
-the issue, the current code snippet, and candidate symbols from that snippet,
-then scores which JSON jump action should be taken next.
+This is the scaled LLM policy path for the paper's training-free setting. It
+keeps repository access restricted to one tool and scores complete assistant
+messages of the paper's form:
+
+    <tool_call>{"name":"jump","arguments":{"file_path":"...","symbol":"..."}}</tool_call>
+
+The candidate set only constrains the tool schema to valid symbols in the
+current observation; the model still scores the actual JSON tool-call text that
+drives the navigation loop.
 """
 
 from __future__ import annotations
@@ -16,6 +21,7 @@ from pathlib import Path
 import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
+from .agent import parse_tool_call
 from .jump import PythonJumpTool
 from .reponavigator import (
     Location,
@@ -27,7 +33,7 @@ from .reponavigator import (
 )
 
 
-class QwenCandidatePolicy:
+class QwenReactPolicy:
     def __init__(self, model_path: Path, device: str = "auto") -> None:
         self.tokenizer = AutoTokenizer.from_pretrained(model_path, local_files_only=True)
         if self.tokenizer.pad_token_id is None:
@@ -42,12 +48,19 @@ class QwenCandidatePolicy:
         self.model.eval()
 
     @torch.inference_mode()
-    def choose(self, issue: str, current_file: str, current_code: str, candidates: list[str]) -> str:
+    def choose(
+        self, issue: str, current_file: str, current_code: str, candidates: list[str]
+    ) -> tuple[str, str]:
         if not candidates:
             raise ValueError("no candidates")
         prompt = build_action_prompt(issue, current_file, current_code, candidates)
-        scores = [(self._completion_logprob(prompt, candidate), candidate) for candidate in candidates]
-        return max(scores, key=lambda item: (item[0], item[1]))[1]
+        actions = [build_tool_call_text(current_file, candidate) for candidate in candidates]
+        scores = [
+            (self._completion_logprob(prompt, action_text), symbol, action_text)
+            for symbol, action_text in zip(candidates, actions, strict=True)
+        ]
+        _, symbol, action_text = max(scores, key=lambda item: (item[0], item[1]))
+        return symbol, action_text
 
     def _completion_logprob(self, prompt: str, completion: str) -> float:
         prompt_ids = self.tokenizer(prompt, return_tensors="pt", add_special_tokens=False).input_ids
@@ -74,12 +87,22 @@ def build_action_prompt(issue: str, current_file: str, current_code: str, candid
         "```python\n"
         f"{current_code}\n"
         "```\n"
-        f"Candidate symbols: {candidate_text}\n"
-        "Choose the single best next symbol to inspect. Symbol: "
+        f"Candidate symbols in the current code: {candidate_text}\n"
+        "Return exactly one JSON jump call inside <tool_call></tool_call>. "
+        "The file_path argument must be the current file where the symbol is used.\n"
+        "Assistant: "
     )
 
 
-def run_trace(sample: dict, repo_root: Path, policy: QwenCandidatePolicy, max_turns: int) -> Trace:
+def build_tool_call_text(file_path: str, symbol: str) -> str:
+    payload = {
+        "name": "jump",
+        "arguments": {"file_path": file_path, "symbol": symbol},
+    }
+    return f"<tool_call>{json.dumps(payload, separators=(',', ':'), sort_keys=True)}</tool_call>"
+
+
+def run_trace(sample: dict, repo_root: Path, policy: QwenReactPolicy, max_turns: int) -> Trace:
     tool = PythonJumpTool(repo_root)
     current_file = sample["entry_file"]
     current_code = function_code(repo_root, current_file, sample["entry_function"])
@@ -91,9 +114,13 @@ def run_trace(sample: dict, repo_root: Path, policy: QwenCandidatePolicy, max_tu
         candidates = [c for c in candidate_symbols(current_code) if c not in symbols]
         if not candidates:
             break
-        symbol = policy.choose(sample["issue"], current_file, current_code, candidates)
+        symbol, action_text = policy.choose(sample["issue"], current_file, current_code, candidates)
+        call = parse_tool_call(action_text)
+        if call is None:
+            break
+        symbol = call.arguments["symbol"]
         symbols.append(symbol)
-        result = tool.jump(current_file, symbol)
+        result = tool.jump(call.arguments["file_path"], symbol)
         if not result.ok or not result.definition_file or not result.code:
             continue
         successful += 1
@@ -117,7 +144,7 @@ def run_trace(sample: dict, repo_root: Path, policy: QwenCandidatePolicy, max_tu
 def write_predictions(
     samples: list[dict],
     root: Path,
-    policy: QwenCandidatePolicy,
+    policy: QwenReactPolicy,
     output: Path,
     max_turns: int,
 ) -> None:
@@ -152,7 +179,7 @@ def main() -> None:
 
     root = Path.cwd()
     samples = load_manifest(Path(args.manifest))
-    policy = QwenCandidatePolicy(Path(args.model_path))
+    policy = QwenReactPolicy(Path(args.model_path))
     write_predictions(samples, root, policy, Path(args.output), args.max_turns)
 
 

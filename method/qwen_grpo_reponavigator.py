@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""LoRA GRPO training for a scaled Qwen RepoNavigator policy.
+"""LoRA GRPO training for a scaled Qwen ReAct RepoNavigator policy.
 
 The full paper trains Qwen2.5-Instruct models with verl/vLLM on thousands of
 SWE-smith samples. This runner keeps the paper's core computation at local
-scale: an LLM policy samples jump-tool actions, the environment executes the
-single symbol-definition tool, rewards are Dice plus tool success, and each
-group of rollouts is updated with a group-relative policy-gradient objective.
+scale: an LLM policy samples complete JSON jump-tool calls, the environment
+parses and executes the single symbol-definition tool, rewards are Dice plus
+tool success, and each group of rollouts is updated with a group-relative
+policy-gradient objective over the generated tool-call text.
 """
 
 from __future__ import annotations
@@ -21,6 +22,7 @@ import torch.nn.functional as F
 from peft import LoraConfig, get_peft_model
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
+from .agent import parse_tool_call
 from .grpo import Rollout, TrajectoryStep, compute_group_advantages
 from .jump import PythonJumpTool
 from .reponavigator import (
@@ -38,10 +40,11 @@ class ActionRecord:
     issue: str
     current_file: str
     current_code: str
-    candidates: list[str]
+    action_texts: list[str]
     choice: int
     old_logprob: float
     symbol: str
+    action_text: str
     tool_success: bool
 
 
@@ -96,14 +99,19 @@ class QwenLoRAPolicy:
         issue: str,
         current_file: str,
         current_code: str,
-        candidates: list[str],
+        action_texts: list[str],
     ) -> torch.Tensor:
         scores = [
             self._completion_mean_logprob(
-                build_action_prompt(issue, current_file, current_code, candidates),
-                candidate,
+                build_action_prompt(
+                    issue,
+                    current_file,
+                    current_code,
+                    [extract_symbol_from_action(text) for text in action_texts],
+                ),
+                action_text,
             )
-            for candidate in candidates
+            for action_text in action_texts
         ]
         return F.log_softmax(torch.stack(scores), dim=0)
 
@@ -145,8 +153,25 @@ def build_action_prompt(
         f"{current_code}\n"
         "```\n"
         f"Candidate symbols: {', '.join(candidates)}\n"
-        "Choose the next symbol argument for the jump tool. Symbol: "
+        "Return exactly one JSON jump call inside <tool_call></tool_call>. "
+        "The file_path argument must be the current file where the symbol is used.\n"
+        "Assistant: "
     )
+
+
+def build_tool_call_text(file_path: str, symbol: str) -> str:
+    payload = {
+        "name": "jump",
+        "arguments": {"file_path": file_path, "symbol": symbol},
+    }
+    return f"<tool_call>{json.dumps(payload, separators=(',', ':'), sort_keys=True)}</tool_call>"
+
+
+def extract_symbol_from_action(action_text: str) -> str:
+    call = parse_tool_call(action_text)
+    if call is None:
+        return ""
+    return str(call.arguments["symbol"])
 
 
 def sample_trace(
@@ -169,28 +194,34 @@ def sample_trace(
         candidates = [c for c in candidate_symbols(current_code) if c not in symbols]
         if not candidates:
             break
+        action_texts = [build_tool_call_text(current_file, symbol) for symbol in candidates]
         with torch.no_grad():
             logprobs = policy.candidate_logprobs(
-                sample["issue"], current_file, current_code, candidates
+                sample["issue"], current_file, current_code, action_texts
             )
         probs = F.softmax(logprobs.detach() / max(temperature, 1e-6), dim=0)
         if torch.isnan(probs).any():
             choice = rng.randrange(len(candidates))
         else:
             choice = int(torch.multinomial(probs.cpu(), 1).item())
-        symbol = candidates[choice]
+        action_text = action_texts[choice]
+        call = parse_tool_call(action_text)
+        if call is None:
+            break
+        symbol = str(call.arguments["symbol"])
         symbols.append(symbol)
-        result = tool.jump(current_file, symbol)
+        result = tool.jump(str(call.arguments["file_path"]), symbol)
         ok = bool(result.ok and result.definition_file and result.code)
         actions.append(
             ActionRecord(
                 issue=sample["issue"],
                 current_file=current_file,
                 current_code=current_code,
-                candidates=list(candidates),
+                action_texts=list(action_texts),
                 choice=choice,
                 old_logprob=float(logprobs[choice].detach().cpu()),
                 symbol=symbol,
+                action_text=action_text,
                 tool_success=ok,
             )
         )
@@ -234,7 +265,7 @@ def grpo_backward(
             continue
         for action in trace.actions:
             logprobs = policy.candidate_logprobs(
-                action.issue, action.current_file, action.current_code, action.candidates
+                action.issue, action.current_file, action.current_code, action.action_texts
             )
             new_logprob = logprobs[action.choice]
             old_logprob = torch.tensor(action.old_logprob, device=new_logprob.device)
@@ -334,13 +365,18 @@ def greedy_trace(
         candidates = [c for c in candidate_symbols(current_code) if c not in symbols]
         if not candidates:
             break
+        action_texts = [build_tool_call_text(current_file, symbol) for symbol in candidates]
         logprobs = policy.candidate_logprobs(
-            sample["issue"], current_file, current_code, candidates
+            sample["issue"], current_file, current_code, action_texts
         )
         choice = int(torch.argmax(logprobs).item())
-        symbol = candidates[choice]
+        action_text = action_texts[choice]
+        call = parse_tool_call(action_text)
+        if call is None:
+            break
+        symbol = str(call.arguments["symbol"])
         symbols.append(symbol)
-        result = tool.jump(current_file, symbol)
+        result = tool.jump(str(call.arguments["file_path"]), symbol)
         if not result.ok or not result.definition_file or not result.code:
             continue
         successful += 1
