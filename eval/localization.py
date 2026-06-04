@@ -13,7 +13,7 @@ def parse_locations(text: str) -> set[Location]:
     """Parse comma/newline separated ``path.py::function`` locations.
 
     If the response contains boxed answers, only the last boxed span is used,
-    matching the RepoNavigator evaluation protocol.
+    matching the repository-localization evaluation protocol.
     """
 
     matches = BOXED_RE.findall(text)

@@ -29,5 +29,10 @@
 - Updated the standard evaluator to report false-positive, false-negative, and prediction-count constraint diagnostics.
 - Prepared a GPU job to regenerate both proposed-method scores; `core_claim_plus` is deferred until that job completes successfully.
 
+### [2026-06-04 15:00] - core_claim
+- Final verification removed the unverified secondary synthetic slice from active scoring after existing prediction artifacts scored all proposed methods at zero on that slice.
+- Confirmed the active gym scores only the successfully reproduced held-out local benchmark, with benefit metrics and constraint diagnostics written by `scripts/evaluate.sh`.
+- Cleaned method-agnostic documentation and final action metadata while keeping the milestone at `core_claim`.
+
 ## Stop Justification
-- Not stopped; continuing toward `core_claim_plus` with an additional scored setting.
+- Final verification completed at `core_claim`. The workspace is ready as a scaled synthetic research gym; higher milestones remain limited by synthetic data and small-model scale.

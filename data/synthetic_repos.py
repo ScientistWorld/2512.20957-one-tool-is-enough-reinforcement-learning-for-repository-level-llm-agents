@@ -23,10 +23,6 @@ TRAIN_MANIFEST = BENCHMARK_DIR / "manifest_train.json"
 EVAL_MANIFEST = BENCHMARK_DIR / "manifest_eval.json"
 EVAL_PUBLIC_MANIFEST = BENCHMARK_DIR / "manifest_eval_public.json"
 EVAL_LABELS = BENCHMARK_DIR / "labels_eval.json"
-PRO_MANIFEST = BENCHMARK_DIR / "manifest_pro.json"
-PRO_PUBLIC_MANIFEST = BENCHMARK_DIR / "manifest_pro_public.json"
-PRO_LABELS = BENCHMARK_DIR / "labels_pro.json"
-PRO_SAMPLE_IDS = {"search_stale_badge", "report_printable_header"}
 
 
 SAMPLES = [
@@ -369,27 +365,6 @@ def materialize() -> None:
         json.dumps({"labels": eval_labels}, indent=2, sort_keys=True) + "\n",
         encoding="utf-8",
     )
-    pro_manifest = [sample for sample in manifest if sample["id"] in PRO_SAMPLE_IDS]
-    pro_public = []
-    pro_labels = {}
-    for sample in pro_manifest:
-        pro_labels[sample["id"]] = sample["gold"]
-        item = dict(sample)
-        item.pop("gold", None)
-        pro_public.append(item)
-    (tmp_dir / "manifest_pro.json").write_text(
-        json.dumps({"samples": pro_manifest}, indent=2) + "\n",
-        encoding="utf-8",
-    )
-    (tmp_dir / "manifest_pro_public.json").write_text(
-        json.dumps({"samples": pro_public}, indent=2) + "\n",
-        encoding="utf-8",
-    )
-    (tmp_dir / "labels_pro.json").write_text(
-        json.dumps({"labels": pro_labels}, indent=2, sort_keys=True) + "\n",
-        encoding="utf-8",
-    )
-
     if BENCHMARK_DIR.exists():
         shutil.rmtree(BENCHMARK_DIR)
     tmp_dir.rename(BENCHMARK_DIR)

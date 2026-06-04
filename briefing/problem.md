@@ -1,9 +1,5 @@
 # Problem Definition
 
-What problem does this paper address? Write this so that someone with no knowledge of the paper can understand what needs to be solved and how success is measured.
-
-Do NOT describe the paper's method or solution here — only the problem itself. Think about if a future scientist agent try to solve this problem from scratch without knowing what approach the paper took. If you leak the solution, you compromise the benchmark.
-
 ## Research Question
 
 Given a large Python repository, a natural-language issue report, and an entry point related to the issue, identify the repository files and functions that would need to be inspected or modified to fix the issue. The challenge is that the full repository cannot fit into a single model context, so a system must gather only the relevant code while avoiding broad, noisy retrieval.

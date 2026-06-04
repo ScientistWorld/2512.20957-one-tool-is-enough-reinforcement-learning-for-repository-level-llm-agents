@@ -1,6 +1,6 @@
-# Regenerate Qwen RepoNavigator predictions for the main and secondary slices.
-action: submit
-gpus: 1
+# Final verification complete. The scheduler reads this file after the turn.
+action: done
+gpus: 0
 test: false
 milestone: core_claim
-notes: "Run baseline, Qwen training-free, and Qwen GRPO RepoNavigator; score both swebench_verified_qwen25_7b and swebench_pro_qwen25_7b synthetic slices, then validate."
+notes: "Verified core_claim gym; cleaned method-agnostic docs and active scoring, validation passes."

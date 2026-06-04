@@ -1,6 +1,6 @@
 #!/bin/bash
-# Regenerate the proposed RepoNavigator artifacts and score the main held-out
-# slice plus the additional synthetic generalization slice.
+# Regenerate the baseline and proposed RepoNavigator artifacts, score the main
+# held-out slice, and validate the packaged gym.
 
 set -euo pipefail
 

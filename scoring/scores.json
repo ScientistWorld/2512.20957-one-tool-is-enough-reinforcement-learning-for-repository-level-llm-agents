@@ -11,6 +11,11 @@
           "function_precision": 20.0,
           "function_recall": 40.0,
           "function_sample_f1": 26.666666666666668,
+          "mean_false_negative_files": 0.6,
+          "mean_false_negative_functions": 0.6,
+          "mean_false_positive_files": 1.6,
+          "mean_false_positive_functions": 1.6,
+          "mean_predicted_functions": 2.0,
           "tool_count": 1.0
         },
         "reponavigator_training_free": {
@@ -22,6 +27,11 @@
           "function_precision": 10.0,
           "function_recall": 20.0,
           "function_sample_f1": 13.333333333333334,
+          "mean_false_negative_files": 0.8,
+          "mean_false_negative_functions": 0.8,
+          "mean_false_positive_files": 1.8,
+          "mean_false_positive_functions": 1.8,
+          "mean_predicted_functions": 2.0,
           "tool_count": 1.0
         }
       }
