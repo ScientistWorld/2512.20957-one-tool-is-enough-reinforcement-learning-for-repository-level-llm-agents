@@ -35,4 +35,4 @@
 - Cleaned method-agnostic documentation and final action metadata while keeping the milestone at `core_claim`.
 
 ## Stop Justification
-- Final verification completed at `core_claim`. The workspace is ready as a scaled synthetic research gym; higher milestones remain limited by synthetic data and small-model scale.
+- Completed at milestone `core_claim`.
