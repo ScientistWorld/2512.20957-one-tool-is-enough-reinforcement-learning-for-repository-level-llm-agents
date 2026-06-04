@@ -1,0 +1,74 @@
+{
+  "experiments": {
+    "swebench_verified_qwen25_7b": {
+      "results": {
+        "baseline": {
+          "empty_prediction_rate": 0.0,
+          "file_exact_match": 0.0,
+          "file_iou": 0.0,
+          "file_precision": 0.0,
+          "file_recall": 0.0,
+          "file_sample_f1": 0.0,
+          "function_exact_match": 0.0,
+          "function_iou": 0.0,
+          "function_precision": 0.0,
+          "function_recall": 0.0,
+          "function_sample_f1": 0.0,
+          "mean_predicted_functions": 1.0,
+          "overprediction_rate": 0.0,
+          "tool_count": 1.0
+        },
+        "qwen_reponavigator": {
+          "empty_prediction_rate": 0.0,
+          "file_exact_match": 0.0,
+          "file_iou": 25.0,
+          "file_precision": 25.0,
+          "file_recall": 50.0,
+          "file_sample_f1": 33.33333333333333,
+          "function_exact_match": 0.0,
+          "function_iou": 25.0,
+          "function_precision": 25.0,
+          "function_recall": 50.0,
+          "function_sample_f1": 33.33333333333333,
+          "mean_predicted_functions": 2.0,
+          "overprediction_rate": 100.0,
+          "tool_count": 1.0
+        },
+        "reponavigator_grpo": {
+          "empty_prediction_rate": 0.0,
+          "file_exact_match": 0.0,
+          "file_iou": 25.0,
+          "file_precision": 25.0,
+          "file_recall": 50.0,
+          "file_sample_f1": 33.33333333333333,
+          "function_exact_match": 0.0,
+          "function_iou": 25.0,
+          "function_precision": 25.0,
+          "function_recall": 50.0,
+          "function_sample_f1": 33.33333333333333,
+          "mean_predicted_functions": 2.0,
+          "overprediction_rate": 100.0,
+          "tool_count": 1.0
+        },
+        "reponavigator_training_free": {
+          "empty_prediction_rate": 0.0,
+          "file_exact_match": 0.0,
+          "file_iou": 50.0,
+          "file_precision": 50.0,
+          "file_recall": 100.0,
+          "file_sample_f1": 66.66666666666666,
+          "function_exact_match": 0.0,
+          "function_iou": 50.0,
+          "function_precision": 50.0,
+          "function_recall": 100.0,
+          "function_sample_f1": 66.66666666666666,
+          "mean_predicted_functions": 2.0,
+          "overprediction_rate": 100.0,
+          "tool_count": 1.0
+        }
+      },
+      "slice": "test"
+    }
+  },
+  "slice": "test"
+}
