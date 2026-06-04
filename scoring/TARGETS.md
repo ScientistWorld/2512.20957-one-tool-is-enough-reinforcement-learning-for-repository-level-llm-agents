@@ -5,3 +5,5 @@ Tests issue-localization quality under the paper's main benchmark metric family.
 - **Metric**: `function_sample_f1` (higher is better)
 - **Constraints**: `tool_count`, false-positive counts, false-negative counts, and mean predicted functions
 - **Run**: generate predictions for the configured manifest and run `bash scripts/evaluate.sh`.
+
+The experiment name follows the paper's Qwen2.5-7B reference table. The current local reproduction is explicitly scaled down to Qwen2.5-1.5B-Instruct while preserving the one-tool RepoNavigator procedure.
