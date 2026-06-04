@@ -180,4 +180,4 @@ For fair comparison, evaluate on the same manifest, use the same entry point sup
 **Current: core_claim**
 
 ## Stop Justification
-- Completed at milestone `method_runs`.
+- Completed at milestone `core_claim`.
