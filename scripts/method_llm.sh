@@ -7,7 +7,7 @@ cd /home/user
 
 MODEL_PATH="${QWEN_MODEL_PATH:-data/downloads/Qwen2.5-1.5B-Instruct}"
 if [ ! -e "$MODEL_PATH/config.json" ]; then
-  echo "Missing Qwen model at $MODEL_PATH. Run DOWNLOAD_QWEN_SMALL=1 bash scripts/download.sh before submitting." >&2
+  echo "Missing Qwen model at $MODEL_PATH. Run bash scripts/download.sh before submitting." >&2
   exit 1
 fi
 
