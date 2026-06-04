@@ -25,4 +25,4 @@
 - The trivial entry-point baseline scored 0.00 function sample-F1, and `python validate.py --compare` passed after the GPU run.
 
 ## Stop Justification
-- Completed the minimum trustworthy reproduction at `core_claim`. Higher milestones would require substantially larger SWE-bench/SWE-smith reproduction or additional tool-set ablations beyond the current budgeted local gym.
+- Completed at milestone `core_claim`.
