@@ -1,0 +1,20 @@
+{
+  "samples": [
+    {
+      "id": "search_stale_badge",
+      "split": "eval",
+      "repo_dir": "data/repo_nav_synth/repos/search_stale_badge",
+      "issue": "Search previews show stale ranking badges when sorting by score; the badge renderer looks correct but the index snapshot is reused.",
+      "entry_file": "tests/test_search.py",
+      "entry_function": "test_badge_refreshes"
+    },
+    {
+      "id": "report_printable_header",
+      "split": "eval",
+      "repo_dir": "data/repo_nav_synth/repos/report_printable_header",
+      "issue": "Exported reports use the wrong printable header after CSV conversion; the printable header branch is selected, but the rows lack the title field.",
+      "entry_file": "tests/test_reports.py",
+      "entry_function": "test_printable_header"
+    }
+  ]
+}

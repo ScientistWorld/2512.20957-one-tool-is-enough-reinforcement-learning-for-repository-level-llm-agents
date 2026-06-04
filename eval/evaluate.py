@@ -44,7 +44,11 @@ def load_predictions(path: Path) -> dict[str, dict]:
     return predictions
 
 
-def flatten(summary: dict[str, dict[str, float]], tool_count: int) -> dict[str, float]:
+def flatten(
+    summary: dict[str, dict[str, float]],
+    tool_count: int,
+    diagnostics: dict[str, float],
+) -> dict[str, float]:
     return {
         "function_recall": 100.0 * summary["function"]["recall"],
         "function_precision": 100.0 * summary["function"]["precision"],
@@ -55,6 +59,11 @@ def flatten(summary: dict[str, dict[str, float]], tool_count: int) -> dict[str, 
         "file_sample_f1": 100.0 * summary["file"]["sample_f1"],
         "file_iou": 100.0 * summary["file"]["iou"],
         "tool_count": float(tool_count),
+        "mean_false_positive_functions": diagnostics["mean_false_positive_functions"],
+        "mean_false_negative_functions": diagnostics["mean_false_negative_functions"],
+        "mean_false_positive_files": diagnostics["mean_false_positive_files"],
+        "mean_false_negative_files": diagnostics["mean_false_negative_files"],
+        "mean_predicted_functions": diagnostics["mean_predicted_functions"],
     }
 
 
@@ -95,6 +104,11 @@ def main() -> None:
     per_sample = []
     total_tool_calls = 0
     tool_count = 1
+    predicted_function_total = 0
+    false_positive_functions = 0
+    false_negative_functions = 0
+    false_positive_files = 0
+    false_negative_files = 0
 
     for sample_id, sample in manifest.items():
         item = predictions[sample_id]
@@ -104,12 +118,29 @@ def main() -> None:
         else:
             pred_locations = parse_locations(",".join(raw_predictions))
         gold_locations = parse_locations(",".join(labels[sample_id]))
+        pred_function_set = set(pred_locations)
+        gold_function_set = set(gold_locations)
+        pred_files = {file_path for file_path, _ in pred_locations}
+        gold_files = {file_path for file_path, _ in gold_locations}
         per_sample.append(localization_metrics(pred_locations, gold_locations))
+        predicted_function_total += len(pred_locations)
+        false_positive_functions += len(pred_function_set - gold_function_set)
+        false_negative_functions += len(gold_function_set - pred_function_set)
+        false_positive_files += len(pred_files - gold_files)
+        false_negative_files += len(gold_files - pred_files)
         total_tool_calls += int(item.get("tool_calls", 0))
         tool_count = max(tool_count, int(item.get("tool_count", tool_count)))
 
     summary = summarize_metrics(per_sample)
-    metrics = flatten(summary, tool_count)
+    sample_count = len(per_sample)
+    diagnostics = {
+        "mean_false_positive_functions": false_positive_functions / sample_count,
+        "mean_false_negative_functions": false_negative_functions / sample_count,
+        "mean_false_positive_files": false_positive_files / sample_count,
+        "mean_false_negative_files": false_negative_files / sample_count,
+        "mean_predicted_functions": predicted_function_total / sample_count,
+    }
+    metrics = flatten(summary, tool_count, diagnostics)
     merge_scores(Path(args.scores), args.experiment, args.method_name, metrics)
     print(json.dumps({args.method_name: metrics}, indent=2, sort_keys=True))
 

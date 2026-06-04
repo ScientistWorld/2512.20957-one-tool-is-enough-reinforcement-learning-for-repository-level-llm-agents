@@ -36,6 +36,7 @@
 
 - Optional higher milestones: add SWE-bench data acquisition, scale the Qwen GRPO update, tune the local benchmark/training regime further, and reproduce the tool-set ablation.
 - Tightened the benchmark packaging so method scripts read `manifest_eval_public.json` without gold labels, while `scripts/evaluate.sh` passes `labels_eval.json` only to `eval/`. The evaluator now fails on missing or extra prediction IDs instead of silently treating them as empty predictions.
+- Current iteration adds a second synthetic generalization slice under the paper's `swebench_pro_qwen25_7b` experiment key. The next GPU job must regenerate Qwen training-free and Qwen GRPO artifacts and write both experiment entries before any milestone above `core_claim` is claimed.
 
 ## Issues
 

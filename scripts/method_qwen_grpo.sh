@@ -20,6 +20,7 @@ python -m method.qwen_grpo_reponavigator \
   --train-manifest data/repo_nav_synth/manifest_train.json \
   --manifest data/repo_nav_synth/manifest_eval_public.json \
   --output outputs/qwen_grpo_predictions.jsonl \
+  --extra-eval data/repo_nav_synth/manifest_pro_public.json outputs/qwen_grpo_predictions_pro.jsonl \
   --checkpoint-dir checkpoints/qwen_grpo \
   --train-steps "${QWEN_GRPO_TRAIN_STEPS:-10}" \
   --group-size "${QWEN_GRPO_GROUP_SIZE:-4}" \
@@ -35,3 +36,11 @@ bash scripts/evaluate.sh \
   data/repo_nav_synth/manifest_eval_public.json \
   scoring/scores.json \
   data/repo_nav_synth/labels_eval.json
+
+bash scripts/evaluate.sh \
+  outputs/qwen_grpo_predictions_pro.jsonl \
+  reponavigator_grpo \
+  swebench_pro_qwen25_7b \
+  data/repo_nav_synth/manifest_pro_public.json \
+  scoring/scores.json \
+  data/repo_nav_synth/labels_pro.json

@@ -1,0 +1,10 @@
+{
+  "labels": {
+    "report_printable_header": [
+      "reports/source.py::load_rows"
+    ],
+    "search_stale_badge": [
+      "search/cache.py::load_index"
+    ]
+  }
+}

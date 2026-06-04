@@ -24,5 +24,10 @@
 - The corrected training-free Qwen ReAct path scored function sample-F1 13.33 on the held-out local benchmark, while the corrected Qwen ReAct GRPO path scored function sample-F1 26.67 with the same `tool_count = 1` constraint.
 - The trivial entry-point baseline scored 0.00 function sample-F1, and `python validate.py --compare` passed after the GPU run.
 
+### [2026-06-04 14:05] - core_claim
+- Added a second synthetic generalization manifest for the `swebench_pro_qwen25_7b` experiment key and wired the Qwen training-free and Qwen GRPO scripts to score it from prediction artifacts.
+- Updated the standard evaluator to report false-positive, false-negative, and prediction-count constraint diagnostics.
+- Prepared a GPU job to regenerate both proposed-method scores; `core_claim_plus` is deferred until that job completes successfully.
+
 ## Stop Justification
-- Completed at milestone `core_claim`.
+- Not stopped; continuing toward `core_claim_plus` with an additional scored setting.

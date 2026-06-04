@@ -1,12 +1,13 @@
 #!/bin/bash
-# Score the visible train and held-out test slices from existing prediction
-# artifacts. The split scripts enumerate every method JSONL under outputs/.
+# Regenerate the proposed RepoNavigator artifacts and score the main held-out
+# slice plus the additional synthetic generalization slice.
 
 set -euo pipefail
 
 cd /home/user
 
-rm -f scoring/scores_train.json scoring/scores_test.json
+rm -f scoring/scores.json scoring/baseline_scores.json
 
-bash scripts/evaluate_train.sh outputs
-bash scripts/evaluate_test.sh outputs
+bash scripts/baseline.sh
+bash scripts/method.sh
+python validate.py --compare

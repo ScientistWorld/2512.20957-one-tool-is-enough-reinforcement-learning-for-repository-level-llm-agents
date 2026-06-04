@@ -424,6 +424,14 @@ def main() -> None:
     parser.add_argument("--model-path", required=True)
     parser.add_argument("--train-manifest", required=True)
     parser.add_argument("--manifest", required=True)
+    parser.add_argument(
+        "--extra-eval",
+        action="append",
+        nargs=2,
+        metavar=("MANIFEST", "OUTPUT"),
+        default=[],
+        help="Additional manifest/output JSONL pair to score with the trained policy.",
+    )
     parser.add_argument("--output", required=True)
     parser.add_argument("--checkpoint-dir", required=True)
     parser.add_argument("--train-steps", type=int, default=4)
@@ -457,6 +465,9 @@ def main() -> None:
     )
     policy.save(Path(args.checkpoint_dir))
     write_predictions(eval_samples, root, policy, Path(args.output), args.max_turns)
+    for manifest_path, output_path in args.extra_eval:
+        extra_samples = load_manifest(Path(manifest_path))
+        write_predictions(extra_samples, root, policy, Path(output_path), args.max_turns)
 
 
 if __name__ == "__main__":
