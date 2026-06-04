@@ -1,6 +1,6 @@
-# Split evaluation is complete. The scheduler reads this file after the turn.
-action: done
-gpus: 0
+# Regenerate Qwen RepoNavigator predictions for the main and secondary slices.
+action: submit
+gpus: 1
 test: false
 milestone: core_claim
-notes: "Packaging audit passed; HF model fetch is executable and method scripts now point users to scripts/download.sh."
+notes: "Run baseline, Qwen training-free, and Qwen GRPO RepoNavigator; score both swebench_verified_qwen25_7b and swebench_pro_qwen25_7b synthetic slices, then validate."
