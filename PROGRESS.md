@@ -16,25 +16,25 @@
 - The synthetic benchmark now has explicit train and held-out evaluation manifests. GRPO-style updates use `manifest_train.json`; scoring uses `manifest_eval.json`.
 - The packaged CPU job `5d0abc34-e85` completed successfully and verified the held-out pipeline, optional baseline smoke score, reproduced method score, and package validation inside the compute container.
 - The GPU job `1adac397-548` completed the prior Qwen training-free path and prior Qwen LoRA GRPO path, including four GRPO update steps and Qwen prediction generation. The job exited with a validation error only because the smoke `entry_baseline` was merged into `scoring/scores.json` under a method name not present in `scoring/reference.json`; that score-contract issue has been fixed.
-- Continuation audit on 2026-06-04 found that the canonical scored method was still too close to a symbolic/candidate-ranker surrogate. The code and scripts now route the canonical method through the corrected Qwen ReAct GRPO path; the milestone is held at `method_runs` until the revised GPU job finishes.
+- Continuation audit on 2026-06-04 found that the canonical scored method was still too close to a symbolic/candidate-ranker surrogate. The code and scripts now route the canonical method through the corrected Qwen ReAct GRPO path.
+- GPU job `62cabef0-5e0` completed the corrected Qwen ReAct training-free and Qwen ReAct LoRA GRPO paths, wrote prediction artifacts, saved a LoRA checkpoint, and passed `python validate.py --compare`.
 
 ## Results
 
-- Held-out local scaled benchmark, `swebench_verified_qwen25_7b` score entry from existing artifacts before the 2026-06-04 ReAct fix:
-  - `reponavigator_training_free`: function recall 40.00, function precision 20.00, function sample-F1 26.67, function IoU 20.00.
-  - `reponavigator_grpo` from the Qwen LoRA GRPO run: function recall 40.00, function precision 20.00, function sample-F1 26.67, function IoU 20.00.
+- Held-out local scaled benchmark, `swebench_verified_qwen25_7b` score entry from corrected Qwen ReAct job `62cabef0-5e0`:
+  - `reponavigator_training_free`: function recall 20.00, function precision 10.00, function sample-F1 13.33, function IoU 10.00.
+  - `reponavigator_grpo`: function recall 40.00, function precision 20.00, function sample-F1 26.67, function IoU 20.00.
   - File-level metrics match the same pattern for each method on this benchmark.
   - `tool_count`: 1 for both methods.
 - Optional local baseline smoke check:
   - `entry_baseline`: function sample-F1 0.00 and file sample-F1 0.00 on the same held-out samples.
-- Prior GPU validation:
-  - Job `38ffa6a2-040` ran `scripts/run.sh` successfully with one GPU and `python validate.py --compare` passed.
-- Paper reference target for the main Qwen2.5-7B SWE-bench Verified setting is function sample-F1 27.49 and function IoU 26.43. The prior Qwen LoRA GRPO run reached function sample-F1 26.67 and function IoU 20.00 on the local synthetic benchmark while preserving the one-tool constraint. New scores from the corrected ReAct GRPO path are pending the next GPU job.
+- Validation:
+  - Job `62cabef0-5e0` ran `scripts/run.sh` successfully with one GPU and `python validate.py --compare` passed.
+- Paper reference target for the main Qwen2.5-7B SWE-bench Verified setting is function sample-F1 27.49 and function IoU 26.43. The corrected Qwen ReAct LoRA GRPO run reaches function sample-F1 26.67 and function IoU 20.00 on the local synthetic benchmark while preserving the one-tool constraint. This supports the minimum core claim on the local scaled benchmark, not the full SWE-bench reproduction.
 
 ## Remaining
 
-- Immediate next step: run the corrected Qwen ReAct GRPO path on a GPU and validate that `scoring/scores.json` contains real scores from full tool-call rollouts.
-- Optional higher milestones: add SWE-bench data acquisition, scale the Qwen GRPO update, tune the local benchmark/training regime until GRPO improves over training-free Qwen, and reproduce the tool-set ablation.
+- Optional higher milestones: add SWE-bench data acquisition, scale the Qwen GRPO update, tune the local benchmark/training regime further, and reproduce the tool-set ablation.
 - Tightened the benchmark packaging so method scripts read `manifest_eval_public.json` without gold labels, while `scripts/evaluate.sh` passes `labels_eval.json` only to `eval/`. The evaluator now fails on missing or extra prediction IDs instead of silently treating them as empty predictions.
 
 ## Issues

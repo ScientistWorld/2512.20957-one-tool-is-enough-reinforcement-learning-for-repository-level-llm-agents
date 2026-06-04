@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: method_runs**
+**Current: core_claim**
 
 ## Progress Log
 
@@ -19,5 +19,10 @@
 - Updated the canonical method path so Qwen policies score complete `<tool_call>{"name":"jump",...}</tool_call>` assistant messages, parse those messages with the ReAct tool-call parser, execute the single `jump` tool, and train LoRA parameters with group-relative rewards over those generated tool-call strings.
 - Kept the milestone at `method_runs` until the revised Qwen ReAct GRPO path completes a GPU job and writes new scores.
 
+### [2026-06-04 13:32] - core_claim
+- GPU job `62cabef0-5e0` completed the corrected Qwen2.5-1.5B ReAct LoRA GRPO path with full JSON `<tool_call>` actions, parsed single-tool `jump` execution, Dice plus tool-success rewards, and group-relative LoRA updates.
+- The corrected training-free Qwen ReAct path scored function sample-F1 13.33 on the held-out local benchmark, while the corrected Qwen ReAct GRPO path scored function sample-F1 26.67 with the same `tool_count = 1` constraint.
+- The trivial entry-point baseline scored 0.00 function sample-F1, and `python validate.py --compare` passed after the GPU run.
+
 ## Stop Justification
-- Not stopped. A GPU validation job is being submitted to re-establish `core_claim` with the corrected Qwen ReAct GRPO path.
+- Completed the minimum trustworthy reproduction at `core_claim`. Higher milestones would require substantially larger SWE-bench/SWE-smith reproduction or additional tool-set ablations beyond the current budgeted local gym.
