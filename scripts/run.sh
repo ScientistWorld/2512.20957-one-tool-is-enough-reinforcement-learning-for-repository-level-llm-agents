@@ -1,24 +1,12 @@
 #!/bin/bash
-# Example job script submitted via the end-of-turn YAML block.
-#
-# This runs inside the compute container with:
-#   - Your workspace mounted at /home/user
-#   - GPU(s) available
-#   - No internet access
-#
-# Make sure all data, code, and dependencies are already in the
-# workspace or baked into the container before submitting.
+# Score the visible train and held-out test slices from existing prediction
+# artifacts. The split scripts enumerate every method JSONL under outputs/.
 
 set -euo pipefail
 
 cd /home/user
 
-python data/synthetic_repos.py
-bash scripts/baseline.sh
-if [ "${RUN_QWEN_LLM:-1}" = "1" ]; then
-  bash scripts/method_llm.sh
-fi
-if [ "${RUN_QWEN_GRPO:-1}" = "1" ]; then
-  bash scripts/method.sh
-fi
-python validate.py --compare
+rm -f scoring/scores_train.json scoring/scores_test.json
+
+bash scripts/evaluate_train.sh outputs
+bash scripts/evaluate_test.sh outputs

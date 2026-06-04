@@ -1,9 +1,7 @@
-# This iteration writes files only — do NOT submit compute jobs.
-# Once you set action to 'done', STOP immediately.
-# Do NOT sleep, poll, or wait. The system reads this file
-# only after your turn ends.
-action: done
+# Run the split evaluation job. Once submitted, stop immediately so the
+# scheduler can execute scripts/run.sh and reactivate this workspace.
+action: submit
 gpus: 0
 test: false
 milestone: core_claim
-notes: "Improvements: public-manifest defaults, slice-local labels, stricter exact/empty/overprediction metrics, metric descriptions. Notes: data/repo_nav_synth/labels_eval.json still leaks all eval labels outside this iteration's edit scope."
+notes: "Run evaluate_train.sh and evaluate_test.sh over existing outputs/ prediction artifacts; populate split scores."
