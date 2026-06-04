@@ -69,24 +69,66 @@ def infer_method_name(path: Path) -> str:
     return aliases.get(name, name)
 
 
-def prediction_files(predictions: Path, method_name: str | None) -> list[tuple[str, Path]]:
+def load_method_list(path: Path | None, experiment: str) -> list[str] | None:
+    if path is None:
+        return None
+    data = json.loads(path.read_text(encoding="utf-8"))
+    if "experiments" in data:
+        experiments = data["experiments"]
+        if experiment not in experiments:
+            raise ValueError(f"experiment {experiment!r} not found in {path}")
+        exp_data = experiments[experiment]
+        if isinstance(exp_data, dict) and "methods" in exp_data:
+            raw_methods = exp_data["methods"]
+        elif isinstance(exp_data, dict) and "results" in exp_data:
+            raw_methods = list(exp_data["results"])
+        else:
+            raw_methods = list(exp_data)
+    else:
+        raw_methods = data.get("methods", data) if isinstance(data, dict) else data
+    if not isinstance(raw_methods, list) or not raw_methods:
+        raise ValueError(f"method list {path} must contain a non-empty list")
+    methods = [str(name) for name in raw_methods if not str(name).startswith("_")]
+    if not methods:
+        raise ValueError(f"method list {path} contains no scoreable methods")
+    return methods
+
+
+def prediction_index(predictions: Path) -> dict[str, Path]:
     if predictions.is_file():
-        return [(method_name or infer_method_name(predictions), predictions)]
+        return {infer_method_name(predictions): predictions}
     if not predictions.is_dir():
         raise FileNotFoundError(f"predictions path does not exist: {predictions}")
     files = sorted(predictions.glob("*.jsonl"))
     if not files:
         raise FileNotFoundError(f"no prediction JSONL files found under {predictions}")
+    return {infer_method_name(path): path for path in files}
+
+
+def prediction_files(
+    predictions: Path,
+    method_name: str | None,
+    method_names: list[str] | None,
+) -> list[tuple[str, Path]]:
+    if predictions.is_file():
+        inferred = method_name or infer_method_name(predictions)
+        if method_names is not None and inferred not in method_names:
+            raise ValueError(f"prediction file method {inferred!r} is not in the method list")
+        return [(inferred, predictions)]
+    index = prediction_index(predictions)
     if method_name:
-        candidates = [
-            predictions / f"{method_name}.jsonl",
-            predictions / f"{method_name}_predictions.jsonl",
-        ]
-        for candidate in candidates:
-            if candidate.exists():
-                return [(method_name, candidate)]
+        if method_names is not None and method_name not in method_names:
+            raise ValueError(f"method {method_name!r} is not in the method list")
+        candidate = index.get(method_name)
+        if candidate is not None:
+            return [(method_name, candidate)]
         raise FileNotFoundError(f"could not find predictions for method {method_name!r}")
-    return [(infer_method_name(path), path) for path in files]
+    if method_names is None:
+        return sorted(index.items())
+    missing = [name for name in method_names if name not in index]
+    if missing:
+        raise FileNotFoundError(f"missing prediction files for listed methods: {missing}")
+    return [(name, index[name]) for name in method_names]
 
 
 def flatten(
@@ -187,6 +229,7 @@ def main() -> None:
     parser.add_argument("--scores", default="scoring/scores_train.json")
     parser.add_argument("--labels")
     parser.add_argument("--split", default=str(DEFAULT_SPLIT))
+    parser.add_argument("--methods")
     args = parser.parse_args()
 
     manifest = load_manifest(Path(args.manifest))
@@ -199,8 +242,9 @@ def main() -> None:
     if missing_labels:
         raise ValueError(f"split IDs missing from labels: {missing_labels}")
 
+    method_names = load_method_list(Path(args.methods) if args.methods else None, args.experiment)
     results = {}
-    for method_name, path in prediction_files(Path(args.predictions), args.method_name):
+    for method_name, path in prediction_files(Path(args.predictions), args.method_name, method_names):
         results[method_name] = evaluate_one(manifest, labels, split_ids, path)
     merge_scores(Path(args.scores), args.experiment, results)
     print(json.dumps({SLICE: results}, indent=2, sort_keys=True))
