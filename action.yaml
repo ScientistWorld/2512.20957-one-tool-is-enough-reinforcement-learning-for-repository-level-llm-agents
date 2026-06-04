@@ -3,4 +3,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim
-notes: "Verified core_claim gym; cleaned method-agnostic docs and active scoring, validation passes."
+notes: "Verified core_claim gym after documentation clarification; Qwen ReAct LoRA GRPO scores validate with one-tool constraint."
