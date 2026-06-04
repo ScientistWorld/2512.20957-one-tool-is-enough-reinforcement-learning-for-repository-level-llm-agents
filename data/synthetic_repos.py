@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Small Python issue-localization benchmark for RepoNavigator.
+"""Small Python issue-localization benchmark.
 
 The real paper evaluates on SWE-bench Verified and SWE-bench Pro. This
 tracked benchmark is a resource-scaled substitute for smoke testing the same

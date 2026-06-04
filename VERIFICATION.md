@@ -10,7 +10,7 @@ The workspace also contained stale metadata for an attempted secondary synthetic
 
 - Critical: `action.yaml` still requested a new GPU submission for an unverified secondary slice. Leaving this active would make the final verifier submit work instead of closing the verified `core_claim` gym.
 - Critical: the active scoring/docs referenced the unverified secondary slice. Because the existing artifacts produced all-zero proposed scores on that slice, including it would distort the benchmark and overstate progress beyond `core_claim`.
-- Minor: some method-agnostic documentation still contained template text or method-specific phrasing that was unnecessary for from-scratch scientist agents.
+- Minor: some method-agnostic or high-level documentation still contained template text or method-specific phrasing that was unnecessary for from-scratch scientist agents.
 - Minor: active scores lacked some constraint diagnostics that help prevent trivial metric gaming.
 - Cosmetic: `scripts/run.sh` and parser comments had stale wording from the removed secondary-slice attempt.
 
@@ -22,6 +22,7 @@ The workspace also contained stale metadata for an attempted secondary synthetic
 - Cleaned method-agnostic and high-level gym documentation so `briefing/problem.md`, `briefing/evaluation.md`, `scoring/EXPERIMENTS.md`, `scoring/TARGETS.md`, `scoring/CONSTRAINTS.md`, and `scoring/DIRECTION.md` describe the task and constraints without exposing implementation details.
 - Updated `scripts/run.sh`, `MILESTONES.md`, `PROGRESS.md`, and `action.yaml` to reflect final verification at `core_claim`.
 - Verified the HuggingFace model URL used by `scripts/download.sh` resolves successfully and confirmed there are no committed `shared/` references in method, eval, baseline, scripts, data, environment, scoring, or briefing files.
+- During the final QA pass, removed residual solution-specific wording from `scoring/TARGETS.md` and the tracked data generator docstring, reran `python validate.py --compare`, and smoke-tested `scripts/evaluate.sh` standalone against the public eval manifest plus labels.
 
 ## Final Judgment
 
