@@ -1,7 +1,7 @@
 {
   "slice": "test",
   "description": "Held-out slice for detecting overfitting to the visible synthetic repository-localization evaluation.",
-  "source_manifest": "data/repo_nav_synth/manifest_eval.json",
+  "source_manifest": "data/repo_nav_synth/manifest_eval_public.json",
   "split_rule": "Deterministic alternating split over manifest order; test receives indexes 1 and 3.",
   "sample_ids": [
     "metrics_weighted_average",

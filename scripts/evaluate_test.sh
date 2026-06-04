@@ -11,9 +11,9 @@ mkdir -p scoring
 PREDICTIONS="${1:-outputs}"
 METHOD_NAME="${2:-}"
 EXPERIMENT="${3:-swebench_verified_qwen25_7b}"
-MANIFEST="${4:-data/repo_nav_synth/manifest_eval.json}"
+MANIFEST="${4:-data/repo_nav_synth/manifest_eval_public.json}"
 SCORES="${5:-scoring/scores_test.json}"
-LABELS="${6:-}"
+LABELS="${6:-eval/test/labels.json}"
 TRAIN_SCORES="${7:-scoring/scores_train.json}"
 
 METHOD_ARGS=()

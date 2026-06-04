@@ -1,7 +1,7 @@
 {
   "slice": "train",
   "description": "Visible development slice for the synthetic repository-localization evaluation.",
-  "source_manifest": "data/repo_nav_synth/manifest_eval.json",
+  "source_manifest": "data/repo_nav_synth/manifest_eval_public.json",
   "split_rule": "Deterministic alternating split over manifest order; train receives indexes 0, 2, and 4.",
   "sample_ids": [
     "invoice_refund_cap",

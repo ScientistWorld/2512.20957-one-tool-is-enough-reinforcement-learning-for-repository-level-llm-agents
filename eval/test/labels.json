@@ -1,0 +1,11 @@
+{
+  "slice": "test",
+  "labels": {
+    "metrics_weighted_average": [
+      "analytics/aggregate.py::weighted_average"
+    ],
+    "search_stale_badge": [
+      "search/cache.py::load_index"
+    ]
+  }
+}
