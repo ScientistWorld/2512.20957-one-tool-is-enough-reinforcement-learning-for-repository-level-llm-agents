@@ -30,6 +30,8 @@ The workspace is ready to serve as a scaled research gym for the core claim. Imp
 
 The main limitation is scale: the gym uses a small synthetic Python issue-localization benchmark and Qwen2.5-1.5B rather than the paper's full SWE-bench/SWE-bench Pro runs with 7B+ models. The benchmark is still nontrivial: the trivial baseline scores 0.00, the training-free Qwen path scores 13.33 function sample-F1, and the GRPO path scores 26.67 while respecting the same tool-count constraint.
 
+Infrastructure note: `README.md` and `manifest.json` appear modified in `git status` because this runtime mounts them as read-only character devices. They cannot be restored from inside the container, and the remaining gym code/docs are committed.
+
 - Milestone: core_claim
 - Ready for gym use: yes
 - Confidence: medium
