@@ -2,8 +2,8 @@
 # Once you set action to 'done', STOP immediately.
 # Do NOT sleep, poll, or wait. The system reads this file
 # only after your turn ends.
-action: pending
+action: done
 gpus: 0
 test: false
 milestone: core_claim
-notes: ""
+notes: "Improvements: public-manifest defaults, slice-local labels, stricter exact/empty/overprediction metrics, metric descriptions. Notes: data/repo_nav_synth/labels_eval.json still leaks all eval labels outside this iteration's edit scope."
