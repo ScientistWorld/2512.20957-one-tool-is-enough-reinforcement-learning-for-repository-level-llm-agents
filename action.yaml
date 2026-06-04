@@ -2,8 +2,8 @@
 # Once you set action to 'done', STOP immediately.
 # Do NOT sleep, poll, or wait. The system reads this file
 # only after your turn ends.
-action: done
+action: pending
 gpus: 0
 test: false
 milestone: core_claim
-notes: "Deterministic alternating held-out synthetic repo-localization split: train scores 3 visible samples, test scores 2 held-out samples with the same 9 localization/tool metrics; scripts written, scores produced later."
+notes: ""
