@@ -4,4 +4,4 @@ action: submit
 gpus: 0
 test: false
 milestone: core_claim
-notes: "Run evaluate_train.sh and evaluate_test.sh over existing outputs/ prediction artifacts; populate split scores."
+notes: "Rerun split scoring after replacing saturated exact/empty/overprediction diagnostics with false-positive/false-negative count metrics."

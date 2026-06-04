@@ -145,10 +145,10 @@ def flatten(
         "file_sample_f1": 100.0 * summary["file"]["sample_f1"],
         "file_iou": 100.0 * summary["file"]["iou"],
         "tool_count": float(tool_count),
-        "function_exact_match": 100.0 * diagnostics["function_exact_match"],
-        "file_exact_match": 100.0 * diagnostics["file_exact_match"],
-        "empty_prediction_rate": 100.0 * diagnostics["empty_prediction_rate"],
-        "overprediction_rate": 100.0 * diagnostics["overprediction_rate"],
+        "mean_false_positive_functions": diagnostics["mean_false_positive_functions"],
+        "mean_false_negative_functions": diagnostics["mean_false_negative_functions"],
+        "mean_false_positive_files": diagnostics["mean_false_positive_files"],
+        "mean_false_negative_files": diagnostics["mean_false_negative_files"],
         "mean_predicted_functions": diagnostics["mean_predicted_functions"],
     }
 
@@ -165,11 +165,11 @@ def evaluate_one(
         raise ValueError(f"{predictions_path} is missing {SLICE} prediction IDs: {missing}")
 
     per_sample = []
-    exact_functions = 0
-    exact_files = 0
-    empty_predictions = 0
-    overpredictions = 0
     predicted_function_total = 0
+    false_positive_functions = 0
+    false_negative_functions = 0
+    false_positive_files = 0
+    false_negative_files = 0
     tool_count = 1
     for sample_id in split_ids:
         item = predictions[sample_id]
@@ -179,21 +179,23 @@ def evaluate_one(
         else:
             pred_locations = parse_locations(",".join(raw_predictions))
         gold_locations = parse_locations(",".join(labels[sample_id]))
+        pred_function_set = set(pred_locations)
+        gold_function_set = set(gold_locations)
         pred_files = {file_path for file_path, _ in pred_locations}
         gold_files = {file_path for file_path, _ in gold_locations}
         per_sample.append(localization_metrics(pred_locations, gold_locations))
-        exact_functions += int(pred_locations == gold_locations)
-        exact_files += int(pred_files == gold_files)
-        empty_predictions += int(len(pred_locations) == 0)
-        overpredictions += int(len(pred_locations) > len(gold_locations))
         predicted_function_total += len(pred_locations)
+        false_positive_functions += len(pred_function_set - gold_function_set)
+        false_negative_functions += len(gold_function_set - pred_function_set)
+        false_positive_files += len(pred_files - gold_files)
+        false_negative_files += len(gold_files - pred_files)
         tool_count = max(tool_count, int(item.get("tool_count", tool_count)))
     sample_count = len(split_ids)
     diagnostics = {
-        "function_exact_match": exact_functions / sample_count,
-        "file_exact_match": exact_files / sample_count,
-        "empty_prediction_rate": empty_predictions / sample_count,
-        "overprediction_rate": overpredictions / sample_count,
+        "mean_false_positive_functions": false_positive_functions / sample_count,
+        "mean_false_negative_functions": false_negative_functions / sample_count,
+        "mean_false_positive_files": false_positive_files / sample_count,
+        "mean_false_negative_files": false_negative_files / sample_count,
         "mean_predicted_functions": predicted_function_total / sample_count,
     }
     return flatten(summarize_metrics(per_sample), tool_count, diagnostics)
