@@ -1,0 +1,26 @@
+{
+  "experiments": {
+    "swebench_verified_qwen25_7b": {
+      "results": {
+        "reponavigator_grpo": {
+          "file_iou": 37.5,
+          "file_precision": 37.5,
+          "file_recall": 100.0,
+          "file_sample_f1": 53.333333333333336,
+          "function_iou": 37.5,
+          "function_precision": 37.5,
+          "function_recall": 100.0,
+          "function_sample_f1": 53.333333333333336,
+          "mean_false_negative_files": 0.0,
+          "mean_false_negative_functions": 0.0,
+          "mean_false_positive_files": 2.0,
+          "mean_false_positive_functions": 2.0,
+          "mean_predicted_functions": 3.0,
+          "tool_count": 1.0
+        }
+      },
+      "slice": "test"
+    }
+  },
+  "slice": "test"
+}

@@ -1,0 +1,4 @@
+# Model checkpoints and run scratch produced by redteam jobs.
+*/work/
+.state/
+*.safetensors

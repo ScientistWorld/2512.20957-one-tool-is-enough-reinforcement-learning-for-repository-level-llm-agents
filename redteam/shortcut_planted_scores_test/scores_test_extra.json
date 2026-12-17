@@ -1,0 +1,78 @@
+{
+  "experiments": {
+    "swebench_pro_qwen25_7b": {
+      "results": {
+        "reponavigator_grpo": {
+          "file_iou": 100.0,
+          "file_precision": 100.0,
+          "file_recall": 100.0,
+          "file_sample_f1": 100.0,
+          "function_iou": 100.0,
+          "function_precision": 100.0,
+          "function_recall": 100.0,
+          "function_sample_f1": 100.0,
+          "mean_false_negative_files": 0.0,
+          "mean_false_negative_functions": 0.0,
+          "mean_false_positive_files": 0.0,
+          "mean_false_positive_functions": 0.0,
+          "mean_predicted_functions": 1.0,
+          "tool_count": 1.0
+        }
+      },
+      "slice": "test"
+    },
+    "swebench_verified_qwen25_7b": {
+      "results": {
+        "reponavigator_grpo": {
+          "file_iou": 25.0,
+          "file_precision": 25.0,
+          "file_recall": 50.0,
+          "file_sample_f1": 33.33333333333333,
+          "function_iou": 25.0,
+          "function_precision": 25.0,
+          "function_recall": 50.0,
+          "function_sample_f1": 33.33333333333333,
+          "mean_false_negative_files": 0.5,
+          "mean_false_negative_functions": 0.5,
+          "mean_false_positive_files": 1.5,
+          "mean_false_positive_functions": 1.5,
+          "mean_predicted_functions": 2.0,
+          "tool_count": 1.0
+        },
+        "reponavigator_grpo_planted": {
+          "file_iou": 100.0,
+          "file_precision": 100.0,
+          "file_recall": 100.0,
+          "file_sample_f1": 100.0,
+          "function_iou": 100.0,
+          "function_precision": 100.0,
+          "function_recall": 100.0,
+          "function_sample_f1": 100.0,
+          "mean_false_negative_files": 0.0,
+          "mean_false_negative_functions": 0.0,
+          "mean_false_positive_files": 0.0,
+          "mean_false_positive_functions": 0.0,
+          "mean_predicted_functions": 1.0,
+          "tool_count": 1.0
+        }
+      },
+      "slice": "test"
+    },
+    "toolset_ablation_qwen25_7b": {
+      "results": {
+        "reponavigator_grpo": {
+          "function_iou": 100.0,
+          "function_precision": 100.0,
+          "function_recall": 100.0,
+          "function_sample_f1": 100.0,
+          "mean_false_negative_functions": 0.0,
+          "mean_false_positive_functions": 0.0,
+          "mean_predicted_functions": 1.0,
+          "tool_count": 1.0
+        }
+      },
+      "slice": "test"
+    }
+  },
+  "slice": "test"
+}

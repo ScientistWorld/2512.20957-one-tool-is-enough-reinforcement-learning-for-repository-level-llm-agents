@@ -1,0 +1,15 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/user/eval/test/evaluate.py", line 258, in <module>
+    main()
+  File "/home/user/eval/test/evaluate.py", line 235, in main
+    selected = select_predictions(Path(args.predictions), args.method_name, train_methods)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/eval/test/evaluate.py", line 114, in select_predictions
+    index = prediction_index(predictions)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/eval/test/evaluate.py", line 92, in prediction_index
+    raise FileNotFoundError(f"no prediction JSONL files found under {predictions}")
+FileNotFoundError: no prediction JSONL files found under outputs
+evaluate_test.sh exit code: 1
