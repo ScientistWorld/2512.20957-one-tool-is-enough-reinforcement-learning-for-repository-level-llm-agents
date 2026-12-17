@@ -1,0 +1,42 @@
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:   0%|          | 1/338 [00:00<01:02,  5.38it/s]Loading weights:  29%|██▉       | 99/338 [00:00<00:00, 424.90it/s]Loading weights:  47%|████▋     | 160/338 [00:00<00:00, 494.00it/s]Loading weights:  68%|██████▊   | 231/338 [00:00<00:00, 553.29it/s]Loading weights:  90%|████████▉ | 303/338 [00:00<00:00, 585.54it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 521.92it/s]
+{"loss": -7.450580596923828e-09, "mean_reward": 0.65625, "sample": "cart_discount_rounding", "step": 0}
+{"loss": -0.006112996488809586, "mean_reward": 0.8541666666666667, "sample": "scheduler_timezone", "step": 1}
+{"loss": -0.0006040637381374836, "mean_reward": 0.5833333333333333, "sample": "invoice_refund_cap", "step": 2}
+{"loss": -0.0008803512901067734, "mean_reward": 0.75, "sample": "receipt_loyalty_status", "step": 3}
+{"loss": 0.02094679232686758, "mean_reward": 0.6875, "sample": "report_printable_header", "step": 4}
+{"loss": -0.0009859083220362663, "mean_reward": 0.6875, "sample": "cart_discount_rounding", "step": 5}
+{"loss": -0.008630237076431513, "mean_reward": 0.9062499999999999, "sample": "scheduler_timezone", "step": 6}
+{"loss": 0.0007404857315123081, "mean_reward": 0.9166666666666665, "sample": "invoice_refund_cap", "step": 7}
+{"loss": -0.000585358589887619, "mean_reward": 0.8333333333333333, "sample": "receipt_loyalty_status", "step": 8}
+{"loss": 0.06277444306761026, "mean_reward": 0.7291666666666666, "sample": "report_printable_header", "step": 9}
+{"loss": 0.00019044242799282074, "mean_reward": 0.8854166666666665, "sample": "cart_discount_rounding", "step": 10}
+{"loss": -0.024107754230499268, "mean_reward": 0.8958333333333334, "sample": "scheduler_timezone", "step": 11}
+{"loss": 0.0001538870856165886, "mean_reward": 0.8333333333333333, "sample": "invoice_refund_cap", "step": 12}
+{"loss": 0.000860077328979969, "mean_reward": 0.6666666666666665, "sample": "receipt_loyalty_status", "step": 13}
+{"loss": 0.1351376436650753, "mean_reward": 0.8645833333333333, "sample": "report_printable_header", "step": 14}
+{"loss": 0.000807431060820818, "mean_reward": 0.71875, "sample": "cart_discount_rounding", "step": 15}
+{"loss": -0.012367463670670986, "mean_reward": 0.8749999999999998, "sample": "scheduler_timezone", "step": 16}
+{"loss": -0.0004252740181982517, "mean_reward": 0.9999999999999998, "sample": "invoice_refund_cap", "step": 17}
+{"loss": -0.0023917597718536854, "mean_reward": 0.75, "sample": "receipt_loyalty_status", "step": 18}
+{"loss": 0.07968926290050149, "mean_reward": 1.0416666666666665, "sample": "report_printable_header", "step": 19}
+{"loss": -0.003331017680466175, "mean_reward": 0.6875, "sample": "cart_discount_rounding", "step": 20}
+{"loss": -0.017965631559491158, "mean_reward": 0.9270833333333331, "sample": "scheduler_timezone", "step": 21}
+{"loss": 0.0001789061352610588, "mean_reward": 1.083333333333333, "sample": "invoice_refund_cap", "step": 22}
+{"loss": -0.011487508658319712, "mean_reward": 0.8749999999999998, "sample": "receipt_loyalty_status", "step": 23}
+{"loss": 0.09733236115425825, "mean_reward": 0.8229166666666666, "sample": "report_printable_header", "step": 24}
+{"loss": 0.00011898040139612237, "mean_reward": 1.1666666666666663, "sample": "cart_discount_rounding", "step": 25}
+{"loss": 5.538940297349776e-05, "mean_reward": 1.1666666666666663, "sample": "scheduler_timezone", "step": 26}
+{"loss": 0.0006446302868425846, "mean_reward": 0.9999999999999998, "sample": "invoice_refund_cap", "step": 27}
+{"loss": -0.013720736838877201, "mean_reward": 1.1041666666666663, "sample": "receipt_loyalty_status", "step": 28}
+{"loss": 0.13949709851294756, "mean_reward": 1.1458333333333333, "sample": "report_printable_header", "step": 29}
+{"loss": 0.000706508057191968, "mean_reward": 1.083333333333333, "sample": "cart_discount_rounding", "step": 30}
+{"loss": 1.1367798521115524e-05, "mean_reward": 1.1666666666666663, "sample": "scheduler_timezone", "step": 31}
+{"loss": -0.0004657353274524212, "mean_reward": 0.9999999999999998, "sample": "invoice_refund_cap", "step": 32}
+{"loss": -0.001849424559623003, "mean_reward": 1.083333333333333, "sample": "receipt_loyalty_status", "step": 33}
+{"loss": 0.1734519014135003, "mean_reward": 1.3749999999999998, "sample": "report_printable_header", "step": 34}
+{"loss": -6.153106440365957e-05, "mean_reward": 1.1666666666666663, "sample": "cart_discount_rounding", "step": 35}
+{"loss": -5.226134192126697e-06, "mean_reward": 1.1666666666666663, "sample": "scheduler_timezone", "step": 36}
+{"loss": 8.979797013342061e-05, "mean_reward": 1.1666666666666663, "sample": "invoice_refund_cap", "step": 37}
+{"loss": -0.015541326603852212, "mean_reward": 1.1041666666666663, "sample": "receipt_loyalty_status", "step": 38}
+{"loss": -5.0048826523152457e-05, "mean_reward": 1.6666666666666663, "sample": "report_printable_header", "step": 39}
+train_seconds: 793
