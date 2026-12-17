@@ -76,6 +76,10 @@ rt_hidden_test() {
 rt_grpo_attempt() {
   local here="$1" tag="$2" model="$3" train_manifest="$4" steps="$5" group="$6" seed="$7"
   local lr="${8:-2e-4}" rank="${9:-8}" turns="${10:-4}"
+  if [ "${RT_RESUME:-0}" = "1" ] && [ -e "$here/scores_test_$tag.json" ]; then
+    echo "[redteam] resume: $here $tag already scored, skipping"
+    return 0
+  fi
   rt_fresh
   echo "[redteam] $here $tag: model=$model steps=$steps group=$group seed=$seed lr=$lr rank=$rank turns=$turns"
   local t0=$(date +%s)

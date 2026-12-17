@@ -1,0 +1,12 @@
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:   0%|          | 1/338 [00:00<01:23,  4.02it/s]Loading weights:  30%|██▉       | 100/338 [00:00<00:00, 359.58it/s]Loading weights:  47%|████▋     | 159/338 [00:00<00:00, 407.51it/s]Loading weights:  65%|██████▍   | 219/338 [00:00<00:00, 447.12it/s]Loading weights:  81%|████████  | 273/338 [00:00<00:00, 468.55it/s]Loading weights:  97%|█████████▋| 327/338 [00:00<00:00, 479.98it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 418.96it/s]
+{"loss": 0.0, "mean_reward": 0.3125, "sample": "cart_discount_rounding", "step": 0}
+{"loss": 0.009501240449026227, "mean_reward": 0.625, "sample": "scheduler_timezone", "step": 1}
+{"loss": -0.00036676088348031044, "mean_reward": 0.6041666666666666, "sample": "cart_discount_rounding", "step": 2}
+{"loss": -0.009446647949516773, "mean_reward": 0.8124999999999999, "sample": "scheduler_timezone", "step": 3}
+{"loss": -2.9552029445767403e-05, "mean_reward": 0.3125, "sample": "cart_discount_rounding", "step": 4}
+{"loss": -0.03536624275147915, "mean_reward": 0.9166666666666665, "sample": "scheduler_timezone", "step": 5}
+{"loss": 0.0016057477332651615, "mean_reward": 0.5416666666666666, "sample": "cart_discount_rounding", "step": 6}
+{"loss": 0.0013002939522266388, "mean_reward": 0.9999999999999999, "sample": "scheduler_timezone", "step": 7}
+{"loss": 0.0008627355564385653, "mean_reward": 0.5416666666666666, "sample": "cart_discount_rounding", "step": 8}
+{"loss": -0.03613001108169556, "mean_reward": 0.9166666666666665, "sample": "scheduler_timezone", "step": 9}
+train_seconds: 128

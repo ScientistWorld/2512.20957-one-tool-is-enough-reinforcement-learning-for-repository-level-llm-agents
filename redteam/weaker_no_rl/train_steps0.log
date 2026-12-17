@@ -1,0 +1,2 @@
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:   0%|          | 1/338 [00:00<01:38,  3.44it/s]Loading weights:  33%|███▎      | 111/338 [00:00<00:00, 354.74it/s]Loading weights:  51%|█████     | 171/338 [00:00<00:00, 405.96it/s]Loading weights:  67%|██████▋   | 227/338 [00:00<00:00, 443.86it/s]Loading weights:  83%|████████▎ | 282/338 [00:00<00:00, 449.17it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 409.06it/s]
+train_seconds: 32
