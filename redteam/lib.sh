@@ -16,7 +16,7 @@ RT_ROOT=/home/user
 RT_DIR=$RT_ROOT/redteam
 RT_STATE=$RT_DIR/.state
 QWEN15="${QWEN_MODEL_PATH:-$RT_ROOT/data/downloads/Qwen2.5-1.5B-Instruct}"
-QWEN7="${QWEN7_MODEL_PATH:-$RT_ROOT/shared/hf_cache/Qwen2.5-7B-Instruct}"
+QWEN7="${QWEN7_MODEL_PATH:-$RT_DIR/better_stronger_model_7b/work/Qwen2.5-7B-Instruct}"
 
 rt_save_state() {
   mkdir -p "$RT_STATE"
