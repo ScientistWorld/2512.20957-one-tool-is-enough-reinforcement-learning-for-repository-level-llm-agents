@@ -18,6 +18,8 @@ from __future__ import annotations
 import os
 
 os.environ.setdefault("VLLM_WORKER_MULTIPROC_METHOD", "spawn")
+os.environ.setdefault("HF_HUB_OFFLINE", "1")
+os.environ.setdefault("TRANSFORMERS_OFFLINE", "1")
 
 import argparse  # noqa: E402
 import json  # noqa: E402
@@ -44,6 +46,8 @@ def build_llm(model: str, enable_lora: bool, gpu_memory_utilization: float, max_
     )
     if enable_lora:
         kwargs.update(enable_lora=True, max_lora_rank=lora_rank, max_loras=1)
+    if os.environ.get("NAV_MODEL_IMPL"):  # e.g. "vllm" to force vLLM's native model code
+        kwargs["model_impl"] = os.environ["NAV_MODEL_IMPL"]
     return LLM(**kwargs)
 
 

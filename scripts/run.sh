@@ -8,7 +8,7 @@ echo "== $(date -Is) host $(hostname) nproc $(nproc)"
 nvidia-smi --query-gpu=index,name,memory.used,memory.total --format=csv || true
 python -c "import vllm, torch, transformers, peft; print('vllm', vllm.__version__, 'torch', torch.__version__, 'transformers', transformers.__version__, 'peft', peft.__version__, 'gpus', torch.cuda.device_count())"
 
-if [ "${RUN_MODE:-smoke}" = "smoke" ]; then
+if [ "${RUN_MODE:-full}" = "smoke" ]; then
   S=tmp/smoke; rm -rf "$S"; mkdir -p "$S"
   ( python -m baseline.heuristics --method bm25_closure --output $S/bm25_closure_predictions.jsonl --limit 40 > $S/bm25.log 2>&1; echo "bm25 rc=$?" >> $S/bm25.log ) &
   t0=$(date +%s)
@@ -60,9 +60,28 @@ infer() {  # infer OUT [args...]
   echo "== $(date -Is) $name done in $(( $(date +%s) - t0 ))s"
 }
 
+# 0. preflight: two tiny GRPO steps and adapter loading, so a broken setup fails in minutes
+preflight() {
+  rm -rf tmp/preflight
+  python -m method.train_grpo --model $MODEL --output-dir tmp/preflight --steps 2 --batch-prompts 2 --group-size 4 \
+    --filter-pool 8 --filter-samples 2 --save-every 1 \
+  && python -m method.infer --model $MODEL --adapter tmp/preflight/final --limit 8 --output tmp/preflight/check_predictions.jsonl
+}
+if [ -f tmp/preflight/impl ]; then export NAV_MODEL_IMPL=$(cat tmp/preflight/impl); fi
+if [ ! -f $CKPT/state.pt ] && [ ! -f tmp/preflight/ok ]; then
+  if ! preflight; then
+    echo "== preflight failed with the default model implementation; retrying with vLLM's native one"
+    export NAV_MODEL_IMPL=vllm
+    preflight
+    mkdir -p tmp/preflight; echo vllm > tmp/preflight/impl
+  fi
+  touch tmp/preflight/ok
+fi
+
 # 1. the paper's method
 infer outputs/reponavigator_training_free_predictions.jsonl
-python -m method.train_grpo --model $MODEL --output-dir $CKPT --steps $STEPS --max-hours ${GRPO_MAX_HOURS:-3.3}
+python -m method.train_grpo --model $MODEL --output-dir $CKPT --steps $STEPS --save-every $(( STEPS / 4 )) \
+  --max-hours ${GRPO_MAX_HOURS:-3.0}
 infer outputs/reponavigator_grpo_predictions.jsonl --adapter $CKPT/final
 
 # 2. variants of the reference, on the same issues
@@ -75,10 +94,9 @@ infer $RT/reference_rerun/reference_rerun_predictions.jsonl --adapter $CKPT/fina
 # 3. more RL (continues the same run past the reference's step count), if time remains
 if [ "${MORE_STEPS:-16}" -gt 0 ]; then
   if [ ! -d ${CKPT}_more ]; then cp -r $CKPT ${CKPT}_more; rm -rf ${CKPT}_more/final; fi
-  python -m method.train_grpo --model $MODEL --output-dir ${CKPT}_more --steps $(( STEPS + ${MORE_STEPS:-16} )) --max-hours ${MORE_MAX_HOURS:-0.9}
-  if [ -f ${CKPT}_more/state.pt ] && python -c "import torch,sys; sys.exit(0 if torch.load('${CKPT}_more/state.pt',weights_only=False)['step']>$STEPS else 1)"; then
-    infer $RT/better_more_training/better_more_training_predictions.jsonl --adapter ${CKPT}_more/final
-  fi
+  python -m method.train_grpo --model $MODEL --output-dir ${CKPT}_more --steps $(( STEPS + ${MORE_STEPS:-16} )) \
+    --save-every $(( STEPS / 4 )) --max-hours ${MORE_MAX_HOURS:-0.8} || echo "== more training not finished in this job"
+  [ -d ${CKPT}_more/final ] && infer $RT/better_more_training/better_more_training_predictions.jsonl --adapter ${CKPT}_more/final
 fi
 wait $CPU_PID || true
 cat logs/cpu_jobs.log

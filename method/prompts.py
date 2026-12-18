@@ -21,11 +21,6 @@ JUMP_TOOL = {
                     "type": "string",
                     "description": "The relevant path to the file where the symbol is referred.",
                 },
-                "index": {
-                    "type": "integer",
-                    "description": "Optional. Which occurrence of the symbol in the file to resolve (0-based), "
-                    "when the same name refers to different things.",
-                },
             },
             "required": ["symbol", "file_path"],
         },

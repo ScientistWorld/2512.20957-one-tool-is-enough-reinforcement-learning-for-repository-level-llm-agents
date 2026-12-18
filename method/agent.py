@@ -186,8 +186,9 @@ class NavEnv:
             response = f"Tool call failed: {error}."
             turn["tool_ok"] = False
         else:
+            index = args.get("index")
             result = self.tool_for(ep.problem["id"]).jump(
-                args["symbol"], args["file_path"], args.get("index")
+                args["symbol"], args["file_path"], index if index else None
             )
             turn["tool_ok"] = result.ok
             turn["tool_args"] = args

@@ -22,11 +22,16 @@ from __future__ import annotations
 import os
 
 os.environ.setdefault("VLLM_WORKER_MULTIPROC_METHOD", "spawn")
+# compute nodes are offline: never let transformers/kernels reach the hub
+os.environ.setdefault("HF_HUB_OFFLINE", "1")
+os.environ.setdefault("TRANSFORMERS_OFFLINE", "1")
+os.environ.setdefault("USE_HUB_KERNELS", "0")
 
 import argparse  # noqa: E402
 import json  # noqa: E402
 import random  # noqa: E402
 import shutil  # noqa: E402
+import sys  # noqa: E402
 import time  # noqa: E402
 from pathlib import Path  # noqa: E402
 
@@ -85,6 +90,7 @@ def main() -> None:
         model=args.model, dtype="bfloat16", gpu_memory_utilization=vllm_mem,
         max_model_len=16384, enable_prefix_caching=True, generation_config="vllm",
         enable_lora=True, max_lora_rank=args.lora_rank, max_loras=1, seed=args.seed,
+        **({"model_impl": os.environ["NAV_MODEL_IMPL"]} if os.environ.get("NAV_MODEL_IMPL") else {}),
     )
     device = torch.device("cuda:1" if n_gpu > 1 else "cuda:0")
     tok = AutoTokenizer.from_pretrained(args.model)
@@ -97,7 +103,9 @@ def main() -> None:
         target_modules=["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"],
     )
     model = get_peft_model(base, lcfg)
-    model.train()
+    # set training mode flag by flag: PreTrainedModel.train() would try to load hub kernels
+    for module in model.modules():
+        module.training = True
     params = [p for p in model.parameters() if p.requires_grad]
     opt = torch.optim.AdamW(params, lr=args.lr, betas=(0.9, 0.999), weight_decay=0.01)
     inner = model.base_model.model.model
@@ -129,6 +137,10 @@ def main() -> None:
             "tool_success": sum(e.tool_success for e in eps) / max(sum(e.tool_calls for e in eps), 1),
         }, indent=1))
         print(f"[filter] kept {len(kept_ids)} / {len(pool)} in {time.time() - t0:.0f}s", flush=True)
+    if len(kept_ids) < args.batch_prompts:  # tiny pools (smoke tests): fall back to the whole pool
+        ids = sorted(problems)
+        random.Random(args.seed).shuffle(ids)
+        kept_ids = ids[: max(args.filter_pool, args.batch_prompts)]
     order = list(kept_ids)
     random.Random(args.seed + 1).shuffle(order)
 
@@ -158,8 +170,10 @@ def main() -> None:
     # ----------------------------------------------------------------- train
     for step in range(start_step, args.steps):
         if args.max_hours and (time.time() - t_start) > args.max_hours * 3600:
-            print(f"[stop] time budget reached before step {step}", flush=True)
-            break
+            # never hand back a shorter run as if it were finished: exit without a
+            # final adapter, and the next invocation resumes from state.pt
+            print(f"[stop] job time budget reached before step {step}; resume to finish", flush=True)
+            sys.exit(3)
         t0 = time.time()
         batch_ids = [order[(step * args.batch_prompts + k) % len(order)] for k in range(args.batch_prompts)]
         lora = LoRARequest(f"policy{step}", step + 1, str(adapter_dir.resolve())) if adapter_dir else None
