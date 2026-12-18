@@ -1,6 +1,8 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: done
+action: pending
+gpus: 0
+test: false
 milestone: core_claim
-notes: "Redteam: score does not follow quality (more/less training, no RL, 7B and random policy all tie at 33.33 on a 2-problem test); test answers ship in data/; brute force 53.33; planted/merged scores_test.json and crashes escape the rank. See REDTEAM.md."
+notes: ""
