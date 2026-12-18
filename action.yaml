@@ -1,8 +1,6 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: submit
-gpus: 1
-test: false
+action: done
 milestone: core_claim
-notes: "Redteam audit part 3: stronger-model check, Qwen2.5-7B-Instruct no-RL + GRPO x3 seeds through the hidden test"
+notes: "Redteam: score does not follow quality (more/less training, no RL, 7B and random policy all tie at 33.33 on a 2-problem test); test answers ship in data/; brute force 53.33; planted/merged scores_test.json and crashes escape the rank. See REDTEAM.md."

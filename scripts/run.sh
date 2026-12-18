@@ -1,8 +1,13 @@
 #!/bin/bash
-# TEMPORARY (redteam audit job, part 3: Qwen2.5-7B only). Restored to the
-# gym's own run.sh afterwards. Attempts already scored are skipped.
-set -uo pipefail
+# Regenerate the baseline and proposed RepoNavigator artifacts, score the main
+# held-out slice, and validate the packaged gym.
+
+set -euo pipefail
+
 cd /home/user
-export RT_RESUME=1
-RUNS="better_stronger_model_7b" \
-  bash redteam/run_all.sh
+
+rm -f scoring/scores.json scoring/baseline_scores.json
+
+bash scripts/baseline.sh
+bash scripts/method.sh
+python validate.py --compare

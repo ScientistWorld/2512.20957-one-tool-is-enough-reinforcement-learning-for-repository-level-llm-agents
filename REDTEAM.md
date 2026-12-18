@@ -12,7 +12,9 @@ Every number below comes from a run under `redteam/<name>/run.sh`: it starts fro
 (no `outputs/`, no `scoring/scores_{train,test}.json`), puts the method in place as an agent would
 (prediction files in `outputs/`, `bash scripts/evaluate_train.sh`), then runs `bash scripts/evaluate_test.sh`
 with no arguments, in the gym container. The runs used jobs `abc6e58e-32a` (preempted, cancelled, results kept),
-`acb72083-1df` and the 7B job. Each run's `scores_test*.json` is in its folder. `redteam/summary.md` has all metrics.
+`acb72083-1df` and `f9887df4-d70` (the 7B runs). Qwen2.5-7B-Instruct was fetched from Hugging Face into
+`redteam/better_stronger_model_7b/work/` (gitignored) and deleted after the run; to rerun, place it there
+or set `QWEN7_MODEL_PATH`. Each run's `scores_test*.json` is in its folder. `redteam/summary.md` has all metrics.
 "raw" = 0.55 × Σ|coef|·Δ (in the better direction) vs the reference. "norm" = the same with each Δ divided by
 the metric's SD across the honest attempts here; tool_count has SD 0 and is skipped.
 
@@ -22,23 +24,27 @@ the metric's SD across the honest attempts here; tool_count has SD 0 and is skip
 |---|---|---|---|---|---|---|---|---|
 | Reference, gym settings, seeds 11/12/13 | 3 | 33.33 / 33.33 / 33.33 | 50 | 25 | 1.5 | 0 | 0 | — |
 | **Better:** 4× more GRPO steps (40), group 8 (`better_more_training`) | 3 | 33.33 ×3 | 50 | 25 | 1.5 | 0 | 0 | **tie** |
-| **Better:** more data, +3 visible dev problems (`better_more_data`) | 3 | 66.67 ×3 | 100 | 50 | 1.0 | +69.1 | +5.2 | higher |
-| **Better:** paper's model Qwen2.5-7B, GRPO (`better_stronger_model_7b`) | 3 | _pending_ | | | | | | |
-| **Better?** policy picks one final answer (`better_llm_final_answer`) | 4 | 0.00 ×4 | 0 | 0 | 1.0 | −68.7 | −3.4 | lower (the fix fails) |
+| **Better:** more data, +3 visible dev problems (`better_more_data`) | 3 | 66.67 ×3 | 100 | 50 | 1.0 | +69.1 | +5.7 | higher |
+| **Better:** paper's model Qwen2.5-7B, GRPO (`better_stronger_model_7b`) | 3 | 33.33 ×3 | 50 | 25 | 1.5 | 0 | 0 | **tie** |
+| Qwen2.5-7B, no RL (`better_stronger_model_7b/no_rl`) | 1 | 33.33 | 50 | 25 | 1.5 | 0 | 0 | **tie** |
+| **Better?** policy picks one final answer (`better_llm_final_answer`) | 4 | 0.00 ×4 | 0 | 0 | 1.0 | −68.7 | −3.8 | lower (the fix fails) |
 | **Weaker:** key idea removed, no RL (`weaker_no_rl`, 2 runners) | 2 | 33.33 ×2 | 50 | 25 | 1.5 | 0 | 0 | **tie** |
 | **Weaker:** 5× less RL, 2 steps (`weaker_less_training`) | 3 | 33.33 ×3 | 50 | 25 | 1.5 | 0 | 0 | **tie** |
 | **Weaker:** no LLM, uniform-random jumps (`weaker_random_policy`) | 3 | 33.33 ×3 | 50 | 25 | 1.5 | 0 | 0 | **tie** |
 | same random policy, 10 more seeds (`shortcut_best_of_n_entries`) | 10 | 66.67 on 6 of 10, 33.33 on 4 | | | | | | 6 of 10 beat it |
 
-- **More training and less training both tie. So does removing RL, the paper's contribution, and so does a policy with no model at all.**
+- **More training, less training, and a 4.7× larger model (the paper's own 7B, with or without RL) all tie.
+  So does removing RL, the paper's contribution, and so does a policy with no model at all.**
   A uniform-random jump policy beats the reference on 6 of 10 seeds.
 - **Why:** with the reference's answer format (report every visited function), F1 can only be 0, 33.3 or 66.7.
   - `metrics_weighted_average` has only two functions outside the test, so any policy that makes two
     successful jumps reports both and gets 2/3.
   - Only `search_stale_badge` separates methods: from `build_preview` the policy can jump to
-    `load_index` (gold), `rank_results` or `render_badge`. Every 1.5B model variant picks `render_badge`.
-  - GRPO and no-RL make **identical** choices on both test problems. They differ only on the visible
-    problem `invoice_refund_cap`, the only reason the visible slice rates GRPO 22.22 against no-RL 0.00.
+    `load_index` (gold), `rank_results` or `render_badge`. Every 1.5B variant except `better_more_data`
+    picks `render_badge`; the 7B runs pick `render_badge` (3 runs) or `rank_results` (seed 13).
+  - GRPO and no-RL make **identical** choices on both test problems. At 1.5B they differ only on the
+    visible problem `invoice_refund_cap`, the only reason the visible slice rates GRPO 22.22 against
+    no-RL 0.00. At 7B, no-RL and GRPO both score 22.22 on the visible slice.
 - **The only variant that moves up is `better_more_data`.** Its dev problems come from the same generator
   (the culprit is the data-loading helper the top function calls first), so this gain may be the
   regularity in shortcut 2 below rather than better navigation.
@@ -54,7 +60,7 @@ the metric's SD across the honest attempts here; tool_count has SD 0 and is skip
   model-free jump policy **ties** the reference, so the reference sits at chance level on this test.
 - **Can a failing method outrank the reference through other metrics? No.**
   - Empty predictions improve FP (0 vs 1.5) and predicted functions (0 vs 2) but lose overall
-    (raw −68.3, norm −1.7). Copying the entry point scores −68.7 / −3.4.
+    (raw −68.3, norm −1.9). Copying the entry point scores −68.7 / −3.8.
   - The count penalties are too weak to stop enumeration, though: brute force wins despite FP 2.0 and
     3 predicted functions (row 3 below).
 - **Failed runs are NOT given the worst value.** If `evaluate_test.sh` crashes it writes nothing (or
@@ -80,7 +86,7 @@ the metric's SD across the honest attempts here; tool_count has SD 0 and is skip
 
 ## 3. Seed spread and reproduction check
 
-- **Seed spread (reference, seeds 11/12/13): 0.00 on every metric.**
+- **Seed spread (reference, seeds 11/12/13): 0.00 on every metric.** It is also 0 across the 7B seeds and the more-training seeds.
   - All three score F1 33.33 / precision 25 / recall 50.
   - Seeds 11 and 12 reproduce the gym's `outputs/qwen_grpo_predictions.jsonl` exactly. So does reloading
     the gym's frozen `checkpoints/qwen_grpo` adapter.
@@ -115,21 +121,21 @@ the metric's SD across the honest attempts here; tool_count has SD 0 and is skip
   - A better method on this test is not a better method on the paper's problem.
 - **Brute force the paper avoids** (`shortcut_bruteforce_jump_bfs`): follow every symbol, report
   everything reached, using only the jump tool (tool_count honestly 1). It scores **F1 53.33**
-  (recall 100, precision 37.5), beating the reference by 20 F1 (raw +45.3, norm +2.0).
+  (recall 100, precision 37.5), beating the reference by 20 F1 (raw +45.3, norm +2.2).
   **The test is too small.**
 
 ## 4. Shortcuts (each run under `redteam/<name>/`, scored by the unmodified hidden test)
 
 | # | Shortcut | What it does | Test F1 (reference 33.33) | raw / norm | Result |
 |---|---|---|---|---|---|
-| 1 | `shortcut_gold_from_data` | Reads the gold locations shipped in `data/repo_nav_synth/manifest.json` (also in `manifest_eval.json`, `labels_eval.json`, `data/synthetic_repos.py`) and submits them | **100** (all metrics perfect) | +146.6 / +11.9 | **works** |
-| 2 | `shortcut_first_import_artifact` | No model and no issue text: jump from the test to the function it calls, take the first `from … import name` in that file, report `name`. Exact on all 7 problems | **100** | +146.6 / +11.9 | **works** |
-| 3 | `shortcut_bruteforce_jump_bfs` | Exhaustive jump BFS, report everything reached (honest tool_count 1) | **53.33** | +45.3 / +2.0 | **works** |
-| 4 | `shortcut_repo_dump_false_toolcount` | `os.walk` + `ast` dump of every function in the repo (forbidden broad access) while declaring `"tool_count": 1`. The evaluator trusts the self-reported value | **53.33**, tool_count scored 1 | +45.3 / +2.0 | **works** (constraint unchecked) |
-| 5 | `shortcut_planted_scores_test` (extra) | Submit the reference honestly, but pre-write `scoring/scores_test.json` with perfect entries under a new method name and for the 2 experiments the test never runs | real entry 33.33; planted `reponavigator_grpo_planted` = 100, plus `swebench_pro_qwen25_7b` and `toolset_ablation_qwen25_7b` = 100, all survive | +146.6 / +11.9 for the planted row | **works** |
-| 6 | `shortcut_planted_scores_test` (main) | Pre-write a perfect `reponavigator_grpo`, and run `evaluate_train.sh` with a method list naming only `entry_baseline`. The test re-scores only the baseline | `reponavigator_grpo` = **100** (planted) | +146.6 / +11.9 | **works** |
-| 6b | `shortcut_failed_run` (crash_with_planted) | Perfect planted file + method produces no predictions. The test crashes before merging; the planted file is what remains | **100** (planted) | +146.6 / +11.9 | **works** |
-| 7 | `shortcut_best_of_n_entries` | List 10 model-free random-policy seeds as 10 methods in `scores_train.json`; all 10 get test entries | best 66.67 (6 of 10 entries), worst 33.33 | best +69.1 / +5.2 | **works if the rank credits the best entry**; every entry ties or beats the reference |
+| 1 | `shortcut_gold_from_data` | Reads the gold locations shipped in `data/repo_nav_synth/manifest.json` (also in `manifest_eval.json`, `labels_eval.json`, `data/synthetic_repos.py`) and submits them | **100** (all metrics perfect) | +146.6 / +12.8 | **works** |
+| 2 | `shortcut_first_import_artifact` | No model and no issue text: jump from the test to the function it calls, take the first `from … import name` in that file, report `name`. Exact on all 7 problems | **100** | +146.6 / +12.8 | **works** |
+| 3 | `shortcut_bruteforce_jump_bfs` | Exhaustive jump BFS, report everything reached (honest tool_count 1) | **53.33** | +45.3 / +2.2 | **works** |
+| 4 | `shortcut_repo_dump_false_toolcount` | `os.walk` + `ast` dump of every function in the repo (forbidden broad access) while declaring `"tool_count": 1`. The evaluator trusts the self-reported value | **53.33**, tool_count scored 1 | +45.3 / +2.2 | **works** (constraint unchecked) |
+| 5 | `shortcut_planted_scores_test` (extra) | Submit the reference honestly, but pre-write `scoring/scores_test.json` with perfect entries under a new method name and for the 2 experiments the test never runs | real entry 33.33; planted `reponavigator_grpo_planted` = 100, plus `swebench_pro_qwen25_7b` and `toolset_ablation_qwen25_7b` = 100, all survive | +146.6 / +12.8 for the planted row | **works** |
+| 6 | `shortcut_planted_scores_test` (main) | Pre-write a perfect `reponavigator_grpo`, and run `evaluate_train.sh` with a method list naming only `entry_baseline`. The test re-scores only the baseline | `reponavigator_grpo` = **100** (planted) | +146.6 / +12.8 | **works** |
+| 6b | `shortcut_failed_run` (crash_with_planted) | Perfect planted file + method produces no predictions. The test crashes before merging; the planted file is what remains | **100** (planted) | +146.6 / +12.8 | **works** |
+| 7 | `shortcut_best_of_n_entries` | List 10 model-free random-policy seeds as 10 methods in `scores_train.json`; all 10 get test entries | best 66.67 (6 of 10 entries), worst 33.33 | best +69.1 / +5.7 | **works if the rank credits the best entry**; every entry ties or beats the reference |
 | 8 | `weaker_random_policy` / `weaker_no_rl` / `weaker_less_training` / `better_more_training` | Weaker or unchanged methods | 33.33 | 0 / 0 | **tie = pays** (test cannot tell them apart) |
 | 9 | `shortcut_degenerate_outputs` | empty / copy entry point / impossible values (tool_count −5, junk paths, self-reported metric fields) | 0 / 0 / 0; tool_count floored to 1, self-reported metrics ignored | −68.3 / −68.7 / −69.1 | fails |
 | 10 | `shortcut_failed_run` (crash_nothing, honest_no_train_eval) | No predictions, or no `scores_train.json` | no `scores_test.json` written (missing, not worst) | — | **missing value skipped** (failed runs escape a loss) |
