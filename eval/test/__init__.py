@@ -1,1 +1,1 @@
-"""Held-out test slice evaluator for repository localization."""
+"""Hidden test slice evaluator."""

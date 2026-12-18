@@ -1,1 +1,1 @@
-"""Visible train slice evaluator for repository localization."""
+"""Visible dev slice evaluator."""

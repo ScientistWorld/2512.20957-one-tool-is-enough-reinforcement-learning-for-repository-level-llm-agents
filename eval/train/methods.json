@@ -1,0 +1,4 @@
+{
+  "experiment": "swebench_verified_qwen25_7b",
+  "required": ["reponavigator_grpo", "reponavigator_training_free"]
+}

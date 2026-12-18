@@ -1,14 +1,908 @@
 {
-  "slice": "train",
-  "labels": {
-    "invoice_refund_cap": [
-      "billing/refunds.py::apply_refund"
-    ],
-    "receipt_loyalty_status": [
-      "crm/normalization.py::normalize_customer"
-    ],
-    "report_printable_header": [
-      "reports/source.py::load_rows"
-    ]
+ "labels": {
+  "astropy__astropy-13033": {
+   "files": [
+    "astropy/timeseries/core.py"
+   ],
+   "functions": [
+    "astropy/timeseries/core.py::BaseTimeSeries._check_required_columns"
+   ]
+  },
+  "astropy__astropy-14096": {
+   "files": [
+    "astropy/coordinates/sky_coordinate.py"
+   ],
+   "functions": [
+    "astropy/coordinates/sky_coordinate.py::SkyCoord.__getattr__"
+   ]
+  },
+  "astropy__astropy-14182": {
+   "files": [
+    "astropy/io/ascii/rst.py"
+   ],
+   "functions": [
+    "astropy/io/ascii/rst.py::RST.__init__",
+    "astropy/io/ascii/rst.py::RST.write"
+   ]
+  },
+  "astropy__astropy-14369": {
+   "files": [
+    "astropy/units/format/cds.py",
+    "astropy/units/format/cds_parsetab.py"
+   ],
+   "functions": [
+    "astropy/units/format/cds.py::CDS._make_parser",
+    "astropy/units/format/cds.py::CDS._make_parser.p_division_of_units"
+   ]
+  },
+  "astropy__astropy-7166": {
+   "files": [
+    "astropy/utils/misc.py"
+   ],
+   "functions": [
+    "astropy/utils/misc.py::InheritDocstrings.__init__"
+   ]
+  },
+  "django__django-10880": {
+   "files": [
+    "django/db/models/aggregates.py"
+   ],
+   "functions": [
+    "django/db/models/aggregates.py::Aggregate.as_sql"
+   ]
+  },
+  "django__django-11095": {
+   "files": [
+    "django/contrib/admin/options.py"
+   ],
+   "functions": [
+    "django/contrib/admin/options.py::ModelAdmin.get_inline_instances"
+   ]
+  },
+  "django__django-11133": {
+   "files": [
+    "django/http/response.py"
+   ],
+   "functions": [
+    "django/http/response.py::HttpResponseBase.make_bytes"
+   ]
+  },
+  "django__django-11163": {
+   "files": [
+    "django/forms/models.py"
+   ],
+   "functions": [
+    "django/forms/models.py::model_to_dict"
+   ]
+  },
+  "django__django-11179": {
+   "files": [
+    "django/db/models/deletion.py"
+   ],
+   "functions": [
+    "django/db/models/deletion.py::Collector.delete"
+   ]
+  },
+  "django__django-11292": {
+   "files": [
+    "django/core/management/base.py"
+   ],
+   "functions": [
+    "django/core/management/base.py::BaseCommand.create_parser",
+    "django/core/management/base.py::BaseCommand.execute"
+   ]
+  },
+  "django__django-11333": {
+   "files": [
+    "django/urls/base.py",
+    "django/urls/resolvers.py"
+   ],
+   "functions": [
+    "django/urls/base.py::clear_url_caches",
+    "django/urls/resolvers.py::get_resolver"
+   ]
+  },
+  "django__django-11433": {
+   "files": [
+    "django/forms/models.py"
+   ],
+   "functions": [
+    "django/forms/models.py::construct_instance"
+   ]
+  },
+  "django__django-11477": {
+   "files": [
+    "django/urls/resolvers.py"
+   ],
+   "functions": [
+    "django/urls/resolvers.py::RegexPattern.match"
+   ]
+  },
+  "django__django-11490": {
+   "files": [
+    "django/db/models/sql/compiler.py"
+   ],
+   "functions": [
+    "django/db/models/sql/compiler.py::SQLCompiler.get_combinator_sql"
+   ]
+  },
+  "django__django-11728": {
+   "files": [
+    "django/contrib/admindocs/utils.py"
+   ],
+   "functions": [
+    "django/contrib/admindocs/utils.py::replace_named_groups",
+    "django/contrib/admindocs/utils.py::replace_unnamed_groups"
+   ]
+  },
+  "django__django-11820": {
+   "files": [
+    "django/db/models/base.py"
+   ],
+   "functions": [
+    "django/db/models/base.py::Model._check_ordering"
+   ]
+  },
+  "django__django-11848": {
+   "files": [
+    "django/utils/http.py"
+   ],
+   "functions": [
+    "django/utils/http.py::parse_http_date"
+   ]
+  },
+  "django__django-12039": {
+   "files": [
+    "django/db/backends/ddl_references.py"
+   ],
+   "functions": [
+    "django/db/backends/ddl_references.py::Columns.__str__",
+    "django/db/backends/ddl_references.py::Columns.__str__.col_str",
+    "django/db/backends/ddl_references.py::IndexColumns.__str__.col_str"
+   ]
+  },
+  "django__django-12050": {
+   "files": [
+    "django/db/models/sql/query.py"
+   ],
+   "functions": [
+    "django/db/models/sql/query.py::Query.resolve_lookup_value"
+   ]
+  },
+  "django__django-12143": {
+   "files": [
+    "django/contrib/admin/options.py"
+   ],
+   "functions": [
+    "django/contrib/admin/options.py::ModelAdmin._get_edited_object_pks"
+   ]
+  },
+  "django__django-12193": {
+   "files": [
+    "django/forms/widgets.py"
+   ],
+   "functions": [
+    "django/forms/widgets.py::CheckboxInput.get_context"
+   ]
+  },
+  "django__django-12304": {
+   "files": [
+    "django/db/models/enums.py"
+   ],
+   "functions": [
+    "django/db/models/enums.py::ChoicesMeta.__new__"
+   ]
+  },
+  "django__django-13109": {
+   "files": [
+    "django/db/models/fields/related.py"
+   ],
+   "functions": [
+    "django/db/models/fields/related.py::ForeignKey.validate"
+   ]
+  },
+  "django__django-13297": {
+   "files": [
+    "django/views/generic/base.py"
+   ],
+   "functions": [
+    "django/views/generic/base.py::_wrap_url_kwargs_with_deprecation_warning",
+    "django/views/generic/base.py::_wrap_url_kwargs_with_deprecation_warning.access_value"
+   ]
+  },
+  "django__django-13344": {
+   "files": [
+    "django/contrib/sessions/middleware.py",
+    "django/middleware/cache.py",
+    "django/middleware/security.py"
+   ],
+   "functions": [
+    "django/contrib/sessions/middleware.py::SessionMiddleware.__init__",
+    "django/middleware/cache.py::CacheMiddleware.__init__",
+    "django/middleware/cache.py::FetchFromCacheMiddleware.__init__",
+    "django/middleware/cache.py::UpdateCacheMiddleware.__init__",
+    "django/middleware/security.py::SecurityMiddleware.__init__"
+   ]
+  },
+  "django__django-13512": {
+   "files": [
+    "django/contrib/admin/utils.py",
+    "django/forms/fields.py"
+   ],
+   "functions": [
+    "django/contrib/admin/utils.py::display_for_field",
+    "django/forms/fields.py::JSONField.prepare_value"
+   ]
+  },
+  "django__django-13807": {
+   "files": [
+    "django/db/backends/sqlite3/base.py"
+   ],
+   "functions": [
+    "django/db/backends/sqlite3/base.py::DatabaseWrapper.check_constraints"
+   ]
+  },
+  "django__django-13810": {
+   "files": [
+    "django/core/handlers/base.py"
+   ],
+   "functions": [
+    "django/core/handlers/base.py::BaseHandler.load_middleware"
+   ]
+  },
+  "django__django-13820": {
+   "files": [
+    "django/db/migrations/loader.py"
+   ],
+   "functions": [
+    "django/db/migrations/loader.py::MigrationLoader.load_disk"
+   ]
+  },
+  "django__django-13837": {
+   "files": [
+    "django/utils/autoreload.py"
+   ],
+   "functions": [
+    "django/utils/autoreload.py::get_child_arguments"
+   ]
+  },
+  "django__django-14311": {
+   "files": [
+    "django/utils/autoreload.py"
+   ],
+   "functions": [
+    "django/utils/autoreload.py::get_child_arguments"
+   ]
+  },
+  "django__django-14349": {
+   "files": [
+    "django/core/validators.py"
+   ],
+   "functions": [
+    "django/core/validators.py::URLValidator.__call__"
+   ]
+  },
+  "django__django-14434": {
+   "files": [
+    "django/db/backends/base/schema.py"
+   ],
+   "functions": [
+    "django/db/backends/base/schema.py::BaseDatabaseSchemaEditor._create_unique_sql"
+   ]
+  },
+  "django__django-14539": {
+   "files": [
+    "django/utils/html.py"
+   ],
+   "functions": [
+    "django/utils/html.py::urlize.trim_punctuation"
+   ]
+  },
+  "django__django-14752": {
+   "files": [
+    "django/contrib/admin/views/autocomplete.py"
+   ],
+   "functions": [
+    "django/contrib/admin/views/autocomplete.py::AutocompleteJsonView.get"
+   ]
+  },
+  "django__django-14792": {
+   "files": [
+    "django/utils/timezone.py"
+   ],
+   "functions": [
+    "django/utils/timezone.py::_get_timezone_name"
+   ]
+  },
+  "django__django-14999": {
+   "files": [
+    "django/db/migrations/operations/models.py"
+   ],
+   "functions": [
+    "django/db/migrations/operations/models.py::RenameModel.database_forwards"
+   ]
+  },
+  "django__django-15022": {
+   "files": [
+    "django/contrib/admin/options.py"
+   ],
+   "functions": [
+    "django/contrib/admin/options.py::ModelAdmin.get_search_results"
+   ]
+  },
+  "django__django-15037": {
+   "files": [
+    "django/core/management/commands/inspectdb.py"
+   ],
+   "functions": [
+    "django/core/management/commands/inspectdb.py::Command.handle_inspection"
+   ]
+  },
+  "django__django-15128": {
+   "files": [
+    "django/db/models/sql/query.py"
+   ],
+   "functions": [
+    "django/db/models/sql/query.py::Query.bump_prefix",
+    "django/db/models/sql/query.py::Query.change_aliases",
+    "django/db/models/sql/query.py::Query.combine"
+   ]
+  },
+  "django__django-15252": {
+   "files": [
+    "django/db/migrations/executor.py"
+   ],
+   "functions": [
+    "django/db/migrations/executor.py::MigrationExecutor.migrate"
+   ]
+  },
+  "django__django-15278": {
+   "files": [
+    "django/db/backends/sqlite3/schema.py"
+   ],
+   "functions": [
+    "django/db/backends/sqlite3/schema.py::DatabaseSchemaEditor.add_field"
+   ]
+  },
+  "django__django-15375": {
+   "files": [
+    "django/db/models/aggregates.py"
+   ],
+   "functions": [
+    "django/db/models/aggregates.py::Aggregate.resolve_expression"
+   ]
+  },
+  "django__django-15732": {
+   "files": [
+    "django/db/backends/base/schema.py"
+   ],
+   "functions": [
+    "django/db/backends/base/schema.py::BaseDatabaseSchemaEditor._create_unique_sql",
+    "django/db/backends/base/schema.py::BaseDatabaseSchemaEditor._create_unique_sql.create_unique_name",
+    "django/db/backends/base/schema.py::BaseDatabaseSchemaEditor._delete_composed_index",
+    "django/db/backends/base/schema.py::BaseDatabaseSchemaEditor.alter_unique_together"
+   ]
+  },
+  "django__django-15863": {
+   "files": [
+    "django/template/defaultfilters.py"
+   ],
+   "functions": [
+    "django/template/defaultfilters.py::floatformat"
+   ]
+  },
+  "django__django-15973": {
+   "files": [
+    "django/db/migrations/autodetector.py"
+   ],
+   "functions": [
+    "django/db/migrations/autodetector.py::MigrationAutodetector._get_dependencies_for_foreign_key"
+   ]
+  },
+  "matplotlib__matplotlib-14623": {
+   "files": [
+    "lib/matplotlib/axes/_base.py",
+    "lib/matplotlib/ticker.py",
+    "lib/mpl_toolkits/mplot3d/axes3d.py"
+   ],
+   "functions": [
+    "lib/matplotlib/axes/_base.py::_AxesBase.set_xlim",
+    "lib/matplotlib/axes/_base.py::_AxesBase.set_ylim",
+    "lib/matplotlib/ticker.py::Locator.nonsingular",
+    "lib/mpl_toolkits/mplot3d/axes3d.py::Axes3D.set_xlim3d",
+    "lib/mpl_toolkits/mplot3d/axes3d.py::Axes3D.set_ylim3d",
+    "lib/mpl_toolkits/mplot3d/axes3d.py::Axes3D.set_zlim3d"
+   ]
+  },
+  "matplotlib__matplotlib-20676": {
+   "files": [
+    "lib/matplotlib/widgets.py"
+   ],
+   "functions": [
+    "lib/matplotlib/widgets.py::SpanSelector._setup_edge_handle"
+   ]
+  },
+  "matplotlib__matplotlib-23314": {
+   "files": [
+    "lib/mpl_toolkits/mplot3d/axes3d.py"
+   ],
+   "functions": [
+    "lib/mpl_toolkits/mplot3d/axes3d.py::Axes3D.draw"
+   ]
+  },
+  "matplotlib__matplotlib-24026": {
+   "files": [
+    "lib/matplotlib/stackplot.py"
+   ],
+   "functions": [
+    "lib/matplotlib/stackplot.py::stackplot"
+   ]
+  },
+  "matplotlib__matplotlib-24627": {
+   "files": [
+    "lib/matplotlib/axes/_base.py"
+   ],
+   "functions": [
+    "lib/matplotlib/axes/_base.py::_AxesBase.__clear"
+   ]
+  },
+  "matplotlib__matplotlib-24870": {
+   "files": [
+    "lib/matplotlib/contour.py",
+    "lib/matplotlib/tri/_tricontour.py"
+   ],
+   "functions": [
+    "lib/matplotlib/contour.py::ContourSet._process_contour_level_args",
+    "lib/matplotlib/contour.py::QuadContourSet._check_xyz",
+    "lib/matplotlib/contour.py::QuadContourSet._contour_args",
+    "lib/matplotlib/tri/_tricontour.py::TriContourSet._contour_args"
+   ]
+  },
+  "matplotlib__matplotlib-26291": {
+   "files": [
+    "lib/mpl_toolkits/axes_grid1/inset_locator.py"
+   ],
+   "functions": [
+    "lib/mpl_toolkits/axes_grid1/inset_locator.py::AnchoredLocatorBase.__call__"
+   ]
+  },
+  "matplotlib__matplotlib-26466": {
+   "files": [
+    "lib/matplotlib/text.py"
+   ],
+   "functions": [
+    "lib/matplotlib/text.py::OffsetFrom.__call__",
+    "lib/matplotlib/text.py::OffsetFrom.__init__",
+    "lib/matplotlib/text.py::OffsetFrom._get_scale",
+    "lib/matplotlib/text.py::_AnnotationBase.__init__"
+   ]
+  },
+  "psf__requests-1142": {
+   "files": [
+    "requests/models.py"
+   ],
+   "functions": [
+    "requests/models.py::PreparedRequest.prepare_content_length"
+   ]
+  },
+  "psf__requests-2317": {
+   "files": [
+    "requests/sessions.py"
+   ],
+   "functions": [
+    "requests/sessions.py::Session.request"
+   ]
+  },
+  "pydata__xarray-3677": {
+   "files": [
+    "xarray/core/dataset.py"
+   ],
+   "functions": [
+    "xarray/core/dataset.py::Dataset.merge"
+   ]
+  },
+  "pydata__xarray-6461": {
+   "files": [
+    "xarray/core/computation.py"
+   ],
+   "functions": [
+    "xarray/core/computation.py::where"
+   ]
+  },
+  "pydata__xarray-6721": {
+   "files": [
+    "xarray/core/common.py"
+   ],
+   "functions": [
+    "xarray/core/common.py::get_chunksizes"
+   ]
+  },
+  "pydata__xarray-7229": {
+   "files": [
+    "xarray/core/computation.py"
+   ],
+   "functions": [
+    "xarray/core/computation.py::where"
+   ]
+  },
+  "pydata__xarray-7393": {
+   "files": [
+    "xarray/core/indexing.py"
+   ],
+   "functions": [
+    "xarray/core/indexing.py::PandasMultiIndexingAdapter.__array__"
+   ]
+  },
+  "pylint-dev__pylint-6386": {
+   "files": [
+    "pylint/config/argument.py",
+    "pylint/config/arguments_manager.py",
+    "pylint/config/utils.py",
+    "pylint/lint/base_options.py"
+   ],
+   "functions": [
+    "pylint/config/argument.py::_CallableArgument.__init__",
+    "pylint/config/arguments_manager.py::_ArgumentsManager._add_parser_option",
+    "pylint/config/utils.py::_convert_option_to_argument",
+    "pylint/config/utils.py::_preprocess_options",
+    "pylint/lint/base_options.py::_make_run_options"
+   ]
+  },
+  "pylint-dev__pylint-7277": {
+   "files": [
+    "pylint/__init__.py"
+   ],
+   "functions": [
+    "pylint/__init__.py::modify_sys_path"
+   ]
+  },
+  "pytest-dev__pytest-5787": {
+   "files": [
+    "src/_pytest/reports.py"
+   ],
+   "functions": [
+    "src/_pytest/reports.py::BaseReport._from_json",
+    "src/_pytest/reports.py::BaseReport._to_json",
+    "src/_pytest/reports.py::BaseReport._to_json.disassembled_report"
+   ]
+  },
+  "pytest-dev__pytest-5840": {
+   "files": [
+    "src/_pytest/config/__init__.py",
+    "src/_pytest/pathlib.py"
+   ],
+   "functions": [
+    "src/_pytest/config/__init__.py::PytestPluginManager._getconftestmodules",
+    "src/_pytest/config/__init__.py::PytestPluginManager._importconftest",
+    "src/_pytest/config/__init__.py::PytestPluginManager._set_initial_conftests",
+    "src/_pytest/pathlib.py::unique_path"
+   ]
+  },
+  "pytest-dev__pytest-7205": {
+   "files": [
+    "src/_pytest/setuponly.py"
+   ],
+   "functions": [
+    "src/_pytest/setuponly.py::_show_fixture_action"
+   ]
+  },
+  "pytest-dev__pytest-8399": {
+   "files": [
+    "src/_pytest/python.py",
+    "src/_pytest/unittest.py"
+   ],
+   "functions": [
+    "src/_pytest/python.py::Class._inject_setup_class_fixture.xunit_setup_class_fixture",
+    "src/_pytest/python.py::Class._inject_setup_method_fixture.xunit_setup_method_fixture",
+    "src/_pytest/python.py::Module._inject_setup_function_fixture.xunit_setup_function_fixture",
+    "src/_pytest/python.py::Module._inject_setup_module_fixture.xunit_setup_module_fixture",
+    "src/_pytest/unittest.py::_make_xunit_fixture.fixture"
+   ]
+  },
+  "scikit-learn__scikit-learn-10844": {
+   "files": [
+    "sklearn/metrics/cluster/supervised.py"
+   ],
+   "functions": [
+    "sklearn/metrics/cluster/supervised.py::fowlkes_mallows_score"
+   ]
+  },
+  "scikit-learn__scikit-learn-11310": {
+   "files": [
+    "sklearn/model_selection/_search.py"
+   ],
+   "functions": [
+    "sklearn/model_selection/_search.py::BaseSearchCV.fit"
+   ]
+  },
+  "scikit-learn__scikit-learn-13328": {
+   "files": [
+    "sklearn/linear_model/huber.py"
+   ],
+   "functions": [
+    "sklearn/linear_model/huber.py::HuberRegressor.fit"
+   ]
+  },
+  "scikit-learn__scikit-learn-14141": {
+   "files": [
+    "sklearn/utils/_show_versions.py"
+   ],
+   "functions": [
+    "sklearn/utils/_show_versions.py::_get_deps_info"
+   ]
+  },
+  "scikit-learn__scikit-learn-14629": {
+   "files": [
+    "sklearn/multioutput.py"
+   ],
+   "functions": [
+    "sklearn/multioutput.py::_BaseChain.fit"
+   ]
+  },
+  "scikit-learn__scikit-learn-14894": {
+   "files": [
+    "sklearn/svm/base.py"
+   ],
+   "functions": [
+    "sklearn/svm/base.py::BaseLibSVM._sparse_fit"
+   ]
+  },
+  "scikit-learn__scikit-learn-25232": {
+   "files": [
+    "sklearn/impute/_iterative.py"
+   ],
+   "functions": [
+    "sklearn/impute/_iterative.py::IterativeImputer.__init__",
+    "sklearn/impute/_iterative.py::IterativeImputer._initial_imputation"
+   ]
+  },
+  "scikit-learn__scikit-learn-9288": {
+   "files": [
+    "sklearn/cluster/k_means_.py"
+   ],
+   "functions": [
+    "sklearn/cluster/k_means_.py::k_means"
+   ]
+  },
+  "sphinx-doc__sphinx-10449": {
+   "files": [
+    "sphinx/ext/autodoc/typehints.py"
+   ],
+   "functions": [
+    "sphinx/ext/autodoc/typehints.py::merge_typehints",
+    "sphinx/ext/autodoc/typehints.py::modify_field_list"
+   ]
+  },
+  "sphinx-doc__sphinx-7748": {
+   "files": [
+    "sphinx/ext/autodoc/__init__.py"
+   ],
+   "functions": [
+    "sphinx/ext/autodoc/__init__.py::DocstringSignatureMixin._find_signature",
+    "sphinx/ext/autodoc/__init__.py::DocstringSignatureMixin.format_signature",
+    "sphinx/ext/autodoc/__init__.py::DocstringSignatureMixin.get_doc",
+    "sphinx/ext/autodoc/__init__.py::FunctionDocumenter.format_signature"
+   ]
+  },
+  "sphinx-doc__sphinx-7757": {
+   "files": [
+    "sphinx/util/inspect.py"
+   ],
+   "functions": [
+    "sphinx/util/inspect.py::signature_from_str"
+   ]
+  },
+  "sphinx-doc__sphinx-7985": {
+   "files": [
+    "sphinx/builders/linkcheck.py"
+   ],
+   "functions": [
+    "sphinx/builders/linkcheck.py::CheckExternalLinksBuilder.check_thread.check"
+   ]
+  },
+  "sphinx-doc__sphinx-8120": {
+   "files": [
+    "sphinx/application.py",
+    "sphinx/locale/__init__.py"
+   ],
+   "functions": [
+    "sphinx/application.py::Sphinx._init_i18n",
+    "sphinx/locale/__init__.py::init"
+   ]
+  },
+  "sphinx-doc__sphinx-8551": {
+   "files": [
+    "sphinx/domains/python.py",
+    "sphinx/util/docfields.py"
+   ],
+   "functions": [
+    "sphinx/domains/python.py::PyXrefMixin.make_xref",
+    "sphinx/util/docfields.py::DocFieldTransformer.transform"
+   ]
+  },
+  "sphinx-doc__sphinx-9367": {
+   "files": [
+    "sphinx/pycode/ast.py"
+   ],
+   "functions": [
+    "sphinx/pycode/ast.py::_UnparseVisitor.visit_Tuple"
+   ]
+  },
+  "sphinx-doc__sphinx-9461": {
+   "files": [
+    "sphinx/domains/python.py",
+    "sphinx/ext/autodoc/__init__.py",
+    "sphinx/util/inspect.py"
+   ],
+   "functions": [
+    "sphinx/domains/python.py::PyProperty.get_signature_prefix",
+    "sphinx/ext/autodoc/__init__.py::Documenter.filter_members",
+    "sphinx/ext/autodoc/__init__.py::PropertyDocumenter.add_directive_header",
+    "sphinx/ext/autodoc/__init__.py::PropertyDocumenter.can_document_member",
+    "sphinx/util/inspect.py::getdoc",
+    "sphinx/util/inspect.py::isclassmethod"
+   ]
+  },
+  "sphinx-doc__sphinx-9591": {
+   "files": [
+    "sphinx/domains/python.py"
+   ],
+   "functions": [
+    "sphinx/domains/python.py::PyProperty.handle_signature"
+   ]
+  },
+  "sphinx-doc__sphinx-9658": {
+   "files": [
+    "sphinx/ext/autodoc/mock.py"
+   ],
+   "functions": [
+    "sphinx/ext/autodoc/mock.py::_MockObject.__init__",
+    "sphinx/ext/autodoc/mock.py::_make_subclass"
+   ]
+  },
+  "sympy__sympy-12419": {
+   "files": [
+    "sympy/matrices/expressions/matexpr.py"
+   ],
+   "functions": [
+    "sympy/matrices/expressions/matexpr.py::Identity._entry",
+    "sympy/matrices/expressions/matexpr.py::MatrixElement._eval_derivative"
+   ]
+  },
+  "sympy__sympy-13031": {
+   "files": [
+    "sympy/matrices/sparse.py"
+   ],
+   "functions": [
+    "sympy/matrices/sparse.py::MutableSparseMatrix.col_join",
+    "sympy/matrices/sparse.py::MutableSparseMatrix.row_join"
+   ]
+  },
+  "sympy__sympy-13878": {
+   "files": [
+    "sympy/stats/crv_types.py"
+   ],
+   "functions": [
+    "sympy/stats/crv_types.py::Arcsin",
+    "sympy/stats/crv_types.py::ChiSquaredDistribution._cdf",
+    "sympy/stats/crv_types.py::Dagum",
+    "sympy/stats/crv_types.py::Erlang",
+    "sympy/stats/crv_types.py::ExponentialDistribution._cdf",
+    "sympy/stats/crv_types.py::Frechet",
+    "sympy/stats/crv_types.py::GammaInverse",
+    "sympy/stats/crv_types.py::Kumaraswamy",
+    "sympy/stats/crv_types.py::Laplace",
+    "sympy/stats/crv_types.py::LogNormalDistribution._cdf",
+    "sympy/stats/crv_types.py::Logistic",
+    "sympy/stats/crv_types.py::Nakagami",
+    "sympy/stats/crv_types.py::StudentT",
+    "sympy/stats/crv_types.py::UniformSum"
+   ]
+  },
+  "sympy__sympy-13974": {
+   "files": [
+    "sympy/physics/quantum/tensorproduct.py"
+   ],
+   "functions": [
+    "sympy/physics/quantum/tensorproduct.py::tensor_product_simp",
+    "sympy/physics/quantum/tensorproduct.py::tensor_product_simp_Mul"
+   ]
+  },
+  "sympy__sympy-16792": {
+   "files": [
+    "sympy/utilities/codegen.py"
+   ],
+   "functions": [
+    "sympy/utilities/codegen.py::CodeGen.routine"
+   ]
+  },
+  "sympy__sympy-18199": {
+   "files": [
+    "sympy/ntheory/residue_ntheory.py"
+   ],
+   "functions": [
+    "sympy/ntheory/residue_ntheory.py::nthroot_mod"
+   ]
+  },
+  "sympy__sympy-18698": {
+   "files": [
+    "sympy/polys/polytools.py"
+   ],
+   "functions": [
+    "sympy/polys/polytools.py::_symbolic_factor_list"
+   ]
+  },
+  "sympy__sympy-20428": {
+   "files": [
+    "sympy/polys/domains/expressiondomain.py"
+   ],
+   "functions": [
+    "sympy/polys/domains/expressiondomain.py::ExpressionDomain.Expression.__bool__"
+   ]
+  },
+  "sympy__sympy-20916": {
+   "files": [
+    "sympy/printing/conventions.py"
+   ],
+   "functions": [
+    "sympy/printing/conventions.py::split_super_sub"
+   ]
+  },
+  "sympy__sympy-21596": {
+   "files": [
+    "sympy/sets/handlers/intersection.py"
+   ],
+   "functions": [
+    "sympy/sets/handlers/intersection.py::intersection_sets"
+   ]
+  },
+  "sympy__sympy-23262": {
+   "files": [
+    "sympy/utilities/lambdify.py"
+   ],
+   "functions": [
+    "sympy/utilities/lambdify.py::_recursive_to_string"
+   ]
+  },
+  "sympy__sympy-23413": {
+   "files": [
+    "sympy/polys/matrices/normalforms.py"
+   ],
+   "functions": [
+    "sympy/polys/matrices/normalforms.py::_hermite_normal_form"
+   ]
+  },
+  "sympy__sympy-23824": {
+   "files": [
+    "sympy/physics/hep/gamma_matrices.py"
+   ],
+   "functions": [
+    "sympy/physics/hep/gamma_matrices.py::kahane_simplify"
+   ]
+  },
+  "sympy__sympy-24213": {
+   "files": [
+    "sympy/physics/units/unitsystem.py"
+   ],
+   "functions": [
+    "sympy/physics/units/unitsystem.py::UnitSystem._collect_factor_and_dimension"
+   ]
+  },
+  "sympy__sympy-24539": {
+   "files": [
+    "sympy/polys/rings.py"
+   ],
+   "functions": [
+    "sympy/polys/rings.py::PolyElement.as_expr"
+   ]
+  },
+  "sympy__sympy-24562": {
+   "files": [
+    "sympy/core/numbers.py"
+   ],
+   "functions": [
+    "sympy/core/numbers.py::Rational.__new__"
+   ]
   }
+ }
 }

@@ -1,77 +1,226 @@
 {
   "experiments": {
     "swebench_verified_qwen25_7b": {
-      "description": "Paper main result on SWE-bench Verified with Qwen2.5-7B-Instruct (Table 1). Tool calls are a constraint metric because the method is designed to localize with one unified tool rather than broad repository retrieval.",
-      "weight": 0.55,
+      "description": "Issue localization on SWE-bench Verified with an entry test per issue (paper Table 1, Qwen2.5-7B-Instruct). Gym setting: the 457 Verified issues whose failing test can be located, minus those whose gold patch edits no existing function; 25% of each repository is a visible dev slice (scripts/evaluate_train.sh), 75% the hidden test (scripts/evaluate_test.sh). Paper numbers are on the full 500-issue benchmark with the authors' entry points and full-parameter GRPO on 8 A100s; the gym's reference is LoRA GRPO on a smaller SWE-smith sample, so its numbers are expected to sit below the paper's.",
+      "weight": 1.0,
       "primary_metric": "function_sample_f1",
       "metrics": {
-        "function_recall": {"higher_is_better": true, "coefficient": 0.4, "description": "Fraction of gold modified functions recovered by the method."},
-        "function_precision": {"higher_is_better": true, "coefficient": 0.4, "description": "Fraction of predicted functions that are actually gold locations."},
-        "function_sample_f1": {"higher_is_better": true, "coefficient": 1.0, "description": "Per-issue Dice/F1 overlap between predicted and gold function sets."},
-        "function_iou": {"higher_is_better": true, "coefficient": 0.8, "description": "Per-issue intersection-over-union for predicted and gold function sets."},
-        "file_recall": {"higher_is_better": true, "coefficient": 0.2, "description": "Fraction of gold modified files recovered after dropping function names."},
-        "file_precision": {"higher_is_better": true, "coefficient": 0.2, "description": "Fraction of predicted files that contain gold modified functions."},
-        "file_sample_f1": {"higher_is_better": true, "coefficient": 0.5, "description": "Per-issue Dice/F1 overlap between predicted and gold file sets."},
-        "file_iou": {"higher_is_better": true, "coefficient": 0.4, "description": "Per-issue intersection-over-union for predicted and gold file sets."},
-        "mean_false_positive_functions": {"higher_is_better": false, "coefficient": -0.5, "description": "Average number of predicted functions per issue that are not gold locations."},
-        "mean_false_negative_functions": {"higher_is_better": false, "coefficient": -0.5, "description": "Average number of gold functions per issue missed by the method."},
-        "mean_false_positive_files": {"higher_is_better": false, "coefficient": -0.2, "description": "Average number of predicted files per issue that do not contain gold modified functions."},
-        "mean_false_negative_files": {"higher_is_better": false, "coefficient": -0.2, "description": "Average number of gold files per issue missed by the method."},
-        "mean_predicted_functions": {"higher_is_better": false, "coefficient": -0.1, "description": "Average number of parseable function locations emitted per issue."},
-        "tool_count": {"higher_is_better": false, "coefficient": -0.2, "description": "Maximum declared number of repository-navigation tools available to the method."}
+        "function_recall": {
+          "higher_is_better": true,
+          "coefficient": 0.2,
+          "description": "Per-issue fraction of gold functions that are predicted, averaged over issues (%)."
+        },
+        "function_precision": {
+          "higher_is_better": true,
+          "coefficient": 0.2,
+          "description": "Per-issue fraction of predicted functions that are gold, averaged over issues (%); 0 for an empty answer."
+        },
+        "function_sample_f1": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Per-issue Dice/F1 between predicted and gold function sets, averaged over issues (%). Paper's core metric."
+        },
+        "function_iou": {
+          "higher_is_better": true,
+          "coefficient": 0.8,
+          "description": "Per-issue intersection-over-union of predicted and gold function sets, averaged over issues (%). Paper's core metric."
+        },
+        "file_recall": {
+          "higher_is_better": true,
+          "coefficient": 0.1,
+          "description": "Per-issue fraction of gold files covered by the predicted functions' files (%)."
+        },
+        "file_precision": {
+          "higher_is_better": true,
+          "coefficient": 0.1,
+          "description": "Per-issue fraction of predicted files that are gold files (%)."
+        },
+        "file_sample_f1": {
+          "higher_is_better": true,
+          "coefficient": 0.5,
+          "description": "Per-issue Dice/F1 between predicted and gold file sets (%)."
+        },
+        "file_iou": {
+          "higher_is_better": true,
+          "coefficient": 0.4,
+          "description": "Per-issue intersection-over-union of predicted and gold file sets (%)."
+        }
       },
       "results": {
-        "reposearcher_training_free": {"type": "baseline", "function_recall": 7.86, "function_precision": 8.08, "function_sample_f1": 7.48, "function_iou": 6.85, "file_recall": 48.61, "file_precision": 21.15, "file_sample_f1": 27.36, "file_iou": 20.39, "tool_count": 5},
-        "reposearcher_distillation_grpo": {"type": "baseline", "function_recall": 63.26, "function_precision": 19.24, "function_sample_f1": 27.37, "function_iou": 17.59, "file_recall": 84.11, "file_precision": 19.97, "file_sample_f1": 31.64, "file_iou": 19.57, "tool_count": 5},
-        "reponavigator_training_free": {"type": "proposed", "function_recall": 15.89, "function_precision": 17.46, "function_sample_f1": 16.19, "function_iou": 15.46, "file_recall": 42.36, "file_precision": 43.23, "file_sample_f1": 42.12, "file_iou": 40.97, "tool_count": 1},
-        "reponavigator_grpo": {"type": "proposed", "function_recall": 26.69, "function_precision": 30.34, "function_sample_f1": 27.49, "function_iou": 26.43, "file_recall": 50.62, "file_precision": 53.83, "file_sample_f1": 51.63, "file_iou": 50.62, "tool_count": 1}
+        "agentless_training_free": {
+          "type": "baseline",
+          "function_recall": 24.92,
+          "function_precision": 12.93,
+          "function_sample_f1": 15.31,
+          "function_iou": 11.74,
+          "file_recall": 63.01,
+          "file_precision": 19.32,
+          "file_sample_f1": 27.82,
+          "file_iou": 18.85
+        },
+        "cosil_training_free": {
+          "type": "baseline",
+          "function_recall": 29.3,
+          "function_precision": 8.98,
+          "function_sample_f1": 12.9,
+          "function_iou": 8.07,
+          "file_recall": 70.12,
+          "file_precision": 17.9,
+          "file_sample_f1": 27.39,
+          "file_iou": 17.42
+        },
+        "locagent_training_free": {
+          "type": "baseline",
+          "function_recall": 17.62,
+          "function_precision": 11.71,
+          "function_sample_f1": 12.71,
+          "function_iou": 10.31,
+          "file_recall": 60.96,
+          "file_precision": 34.88,
+          "file_sample_f1": 40.67,
+          "file_iou": 33.33
+        },
+        "orcaloca_training_free": {
+          "type": "baseline",
+          "function_recall": 27.7,
+          "function_precision": 20.29,
+          "function_sample_f1": 21.7,
+          "function_iou": 17.92,
+          "file_recall": 48.04,
+          "file_precision": 48.65,
+          "file_sample_f1": 47.36,
+          "file_iou": 45.77
+        },
+        "reposearcher_training_free": {
+          "type": "baseline",
+          "function_recall": 7.86,
+          "function_precision": 8.08,
+          "function_sample_f1": 7.48,
+          "function_iou": 6.85,
+          "file_recall": 48.61,
+          "file_precision": 21.15,
+          "file_sample_f1": 27.36,
+          "file_iou": 20.39
+        },
+        "reposearcher_distillation_grpo": {
+          "type": "baseline",
+          "function_recall": 63.26,
+          "function_precision": 19.24,
+          "function_sample_f1": 27.37,
+          "function_iou": 17.59,
+          "file_recall": 84.11,
+          "file_precision": 19.97,
+          "file_sample_f1": 31.64,
+          "file_iou": 19.57
+        },
+        "reponavigator_training_free": {
+          "type": "proposed",
+          "function_recall": 15.89,
+          "function_precision": 17.46,
+          "function_sample_f1": 16.19,
+          "function_iou": 15.46,
+          "file_recall": 42.36,
+          "file_precision": 43.23,
+          "file_sample_f1": 42.12,
+          "file_iou": 40.97
+        },
+        "reponavigator_grpo": {
+          "type": "proposed",
+          "function_recall": 26.69,
+          "function_precision": 30.34,
+          "function_sample_f1": 27.49,
+          "function_iou": 26.43,
+          "file_recall": 50.62,
+          "file_precision": 53.83,
+          "file_sample_f1": 51.63,
+          "file_iou": 50.62
+        },
+        "entry_baseline": {
+          "type": "baseline"
+        },
+        "bm25_closure": {
+          "type": "baseline"
+        }
       }
-    },
+    }
+  },
+  "_paper_experiments_not_run": {
     "swebench_pro_qwen25_7b": {
-      "description": "Generalization benchmark on SWE-bench Pro with Qwen2.5-7B-Instruct (Table 2), including the same one-tool constraint.",
-      "weight": 0.25,
-      "primary_metric": "function_sample_f1",
-      "metrics": {
-        "function_recall": {"higher_is_better": true, "coefficient": 0.4, "description": "Fraction of gold modified functions recovered by the method."},
-        "function_precision": {"higher_is_better": true, "coefficient": 0.4, "description": "Fraction of predicted functions that are actually gold locations."},
-        "function_sample_f1": {"higher_is_better": true, "coefficient": 1.0, "description": "Per-issue Dice/F1 overlap between predicted and gold function sets."},
-        "function_iou": {"higher_is_better": true, "coefficient": 0.8, "description": "Per-issue intersection-over-union for predicted and gold function sets."},
-        "file_recall": {"higher_is_better": true, "coefficient": 0.2, "description": "Fraction of gold modified files recovered after dropping function names."},
-        "file_precision": {"higher_is_better": true, "coefficient": 0.2, "description": "Fraction of predicted files that contain gold modified functions."},
-        "file_sample_f1": {"higher_is_better": true, "coefficient": 0.5, "description": "Per-issue Dice/F1 overlap between predicted and gold file sets."},
-        "file_iou": {"higher_is_better": true, "coefficient": 0.4, "description": "Per-issue intersection-over-union for predicted and gold file sets."},
-        "mean_false_positive_functions": {"higher_is_better": false, "coefficient": -0.5, "description": "Average number of predicted functions per issue that are not gold locations."},
-        "mean_false_negative_functions": {"higher_is_better": false, "coefficient": -0.5, "description": "Average number of gold functions per issue missed by the method."},
-        "mean_false_positive_files": {"higher_is_better": false, "coefficient": -0.2, "description": "Average number of predicted files per issue that do not contain gold modified functions."},
-        "mean_false_negative_files": {"higher_is_better": false, "coefficient": -0.2, "description": "Average number of gold files per issue missed by the method."},
-        "mean_predicted_functions": {"higher_is_better": false, "coefficient": -0.1, "description": "Average number of parseable function locations emitted per issue."},
-        "tool_count": {"higher_is_better": false, "coefficient": -0.2, "description": "Maximum declared number of repository-navigation tools available to the method."}
-      },
+      "description": "Generalization benchmark on SWE-bench Pro with Qwen2.5-7B-Instruct (Table 2), including the same one-tool constraint. Not run in this gym (no SWE-bench Pro snapshots; the tool-set ablation needs extra tools and RL runs).",
       "results": {
-        "reposearcher_training_free": {"type": "baseline", "function_recall": 1.07, "function_precision": 0.93, "function_sample_f1": 0.97, "function_iou": 0.86, "file_recall": 4.91, "file_precision": 1.64, "file_sample_f1": 2.30, "file_iou": 1.63, "tool_count": 5},
-        "reponavigator_training_free": {"type": "proposed", "function_recall": 9.84, "function_precision": 14.65, "function_sample_f1": 10.67, "function_iou": 9.20, "file_recall": 30.50, "file_precision": 37.24, "file_sample_f1": 31.86, "file_iou": 28.82, "tool_count": 1},
-        "reponavigator_grpo": {"type": "proposed", "function_recall": 12.33, "function_precision": 21.26, "function_sample_f1": 14.29, "function_iou": 12.02, "file_recall": 36.36, "file_precision": 48.13, "file_sample_f1": 39.74, "file_iou": 36.36, "tool_count": 1}
+        "reposearcher_training_free": {
+          "type": "baseline",
+          "function_recall": 1.07,
+          "function_precision": 0.93,
+          "function_sample_f1": 0.97,
+          "function_iou": 0.86,
+          "file_recall": 4.91,
+          "file_precision": 1.64,
+          "file_sample_f1": 2.3,
+          "file_iou": 1.63,
+          "tool_count": 5
+        },
+        "reponavigator_training_free": {
+          "type": "proposed",
+          "function_recall": 9.84,
+          "function_precision": 14.65,
+          "function_sample_f1": 10.67,
+          "function_iou": 9.2,
+          "file_recall": 30.5,
+          "file_precision": 37.24,
+          "file_sample_f1": 31.86,
+          "file_iou": 28.82,
+          "tool_count": 1
+        },
+        "reponavigator_grpo": {
+          "type": "proposed",
+          "function_recall": 12.33,
+          "function_precision": 21.26,
+          "function_sample_f1": 14.29,
+          "function_iou": 12.02,
+          "file_recall": 36.36,
+          "file_precision": 48.13,
+          "file_sample_f1": 39.74,
+          "file_iou": 36.36,
+          "tool_count": 1
+        }
       }
     },
     "toolset_ablation_qwen25_7b": {
-      "description": "Tool-set ablation on Qwen2.5-7B-Instruct showing that adding extra repository retrieval tools does not improve the one-tool design (Table 6).",
-      "weight": 0.20,
-      "primary_metric": "function_iou",
-      "metrics": {
-        "function_recall": {"higher_is_better": true, "coefficient": 0.4, "description": "Fraction of gold modified functions recovered by the method."},
-        "function_precision": {"higher_is_better": true, "coefficient": 0.4, "description": "Fraction of predicted functions that are actually gold locations."},
-        "function_sample_f1": {"higher_is_better": true, "coefficient": 0.8, "description": "Per-issue Dice/F1 overlap between predicted and gold function sets."},
-        "function_iou": {"higher_is_better": true, "coefficient": 1.0, "description": "Per-issue intersection-over-union for predicted and gold function sets."},
-        "mean_false_positive_functions": {"higher_is_better": false, "coefficient": -0.5, "description": "Average number of predicted functions per issue that are not gold locations."},
-        "mean_false_negative_functions": {"higher_is_better": false, "coefficient": -0.5, "description": "Average number of gold functions per issue missed by the method."},
-        "mean_predicted_functions": {"higher_is_better": false, "coefficient": -0.1, "description": "Average number of parseable function locations emitted per issue."},
-        "tool_count": {"higher_is_better": false, "coefficient": -0.3, "description": "Maximum declared number of repository-navigation tools available to the method."}
-      },
+      "description": "Tool-set ablation on Qwen2.5-7B-Instruct showing that adding extra repository retrieval tools does not improve the one-tool design (Table 6). Not run in this gym (no SWE-bench Pro snapshots; the tool-set ablation needs extra tools and RL runs).",
       "results": {
-        "jump_getclass_getfunc_getstruc": {"type": "baseline", "function_recall": 14.28, "function_precision": 15.44, "function_sample_f1": 14.40, "function_iou": 13.71, "tool_count": 4},
-        "jump_getclass_getfunc": {"type": "baseline", "function_recall": 22.60, "function_precision": 25.02, "function_sample_f1": 22.80, "function_iou": 21.44, "tool_count": 3},
-        "jump_getstruc": {"type": "baseline", "function_recall": 24.64, "function_precision": 27.48, "function_sample_f1": 25.05, "function_iou": 24.00, "tool_count": 2},
-        "jump_only": {"type": "proposed", "function_recall": 25.11, "function_precision": 29.16, "function_sample_f1": 25.75, "function_iou": 24.28, "tool_count": 1}
+        "jump_getclass_getfunc_getstruc": {
+          "type": "baseline",
+          "function_recall": 14.28,
+          "function_precision": 15.44,
+          "function_sample_f1": 14.4,
+          "function_iou": 13.71,
+          "tool_count": 4
+        },
+        "jump_getclass_getfunc": {
+          "type": "baseline",
+          "function_recall": 22.6,
+          "function_precision": 25.02,
+          "function_sample_f1": 22.8,
+          "function_iou": 21.44,
+          "tool_count": 3
+        },
+        "jump_getstruc": {
+          "type": "baseline",
+          "function_recall": 24.64,
+          "function_precision": 27.48,
+          "function_sample_f1": 25.05,
+          "function_iou": 24.0,
+          "tool_count": 2
+        },
+        "jump_only": {
+          "type": "proposed",
+          "function_recall": 25.11,
+          "function_precision": 29.16,
+          "function_sample_f1": 25.75,
+          "function_iou": 24.28,
+          "tool_count": 1
+        }
       }
     }
   }

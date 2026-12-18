@@ -1,18 +1,7 @@
-"""Lightweight RepoNavigator implementation components."""
+"""RepoNavigator: an LLM issue-localization agent with a single `jump` tool, trained with GRPO.
 
-from .agent import AgentStep, RepoNavigatorAgent, parse_boxed_predictions, parse_tool_call
-from .grpo import Rollout, TrajectoryStep, compute_grpo_batch, dice_reward
-from .jump import JumpResult, PythonJumpTool
-
-__all__ = [
-    "AgentStep",
-    "JumpResult",
-    "PythonJumpTool",
-    "RepoNavigatorAgent",
-    "Rollout",
-    "TrajectoryStep",
-    "compute_grpo_batch",
-    "dice_reward",
-    "parse_boxed_predictions",
-    "parse_tool_call",
-]
+* ``prompts``     -- the paper's prompt and tool schema (Appendix G).
+* ``agent``       -- token-level reason/act/observe loop and batched vLLM rollouts.
+* ``train_grpo``  -- GRPO with Dice + tool-success reward (Sec. 3.5, Algorithm 1).
+* ``infer``       -- run the agent over a problem set and write predictions.
+"""
