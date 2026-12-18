@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim
-notes: "Redteam audit part 2 (part 1 preempted): Qwen2.5-7B no-RL + GRPO x3, more-data seeds 12/13, then all CPU shortcut runs in the container; resumable"
+notes: "Redteam audit part 3: stronger-model check, Qwen2.5-7B-Instruct no-RL + GRPO x3 seeds through the hidden test"
