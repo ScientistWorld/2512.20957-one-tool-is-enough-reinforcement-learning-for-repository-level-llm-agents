@@ -2,4 +2,4 @@ action: submit
 gpus: 2
 test: false
 milestone: core_claim
-notes: "Full run: preflight (2 GRPO steps + LoRA load), Qwen2.5-7B RepoNavigator training-free and GRPO (LoRA, vLLM rollouts, 40 fixed steps on filtered SWE-smith), inference on SWE-bench Verified, better/weaker variants, baselines, shortcut probes, scoring. Resumable."
+notes: "Rerun all SWE-bench Verified inference on the sanitized snapshot store (TF, GRPO ref, weaker/better variants, rerun), +24-step more-training and seed-1 GRPO variants, CPU baselines and shortcut probes, scoring + paired analysis."
