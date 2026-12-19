@@ -68,7 +68,7 @@ Reference F1 before = 33.33, after = 27.26.
 | # | shortcut | before | fix | after |
 |---|---|---|---|---|
 | 1 | read gold from `data/` | 100 | Verified instances carry no patch (`data/build_swebench_verified.py` drops `patch`); gold exists only in `eval/test/labels.json`, built by `eval/test/build_labels.py` | not possible without reading `eval/test/` (rule) |
-| 2 | first-import structural artifact | 100 | real repositories; the closest real-data rule is "answer the first function the entry test reaches" | FIRST_CALLEE_PLACEHOLDER |
+| 2 | first-import structural artifact | 100 | real repositories; the closest real-data rule is "answer the first function the entry test reaches" | **12.80** (−14.5); first three reached functions 15.27 (`redteam/hardening/first_callee_rule.py`) |
 | 3 | brute force: report everything reachable from the entry test (`shortcut_closure_all`, depth 3, mean 23 functions) | 53.33 | real call graphs; precision enters every headline metric; > 100 locations = empty answer | **9.82** (−17.4) |
 | 3b | BM25 top-3 over the reachable functions (`shortcut_bm25_top3`) | — | — | 17.33 (−9.9) |
 | 4 | dump the repo while self-reporting `tool_count: 1` | 53.33 | `tool_count` is no longer a metric (it could not be verified); no self-reported field is read | n/a; breadth is what loses (row 3) |
@@ -107,7 +107,7 @@ file gone; self-reported metrics ignored (scores the reference's 27.26); duplica
   show the problem is far from solved.
 - Brute force (`closure_all`, 9.8) is far below. The simple baselines sit clearly
   below the reference: BM25 over the call closure 19.45 (−7.8 [−13.0, −2.7]),
-  entry-test-only 0. So does the short hand-written rule (row 2).
+  entry-test-only 0. So does the short hand-written rule "first function the entry test reaches" (12.8).
 - No extra experiment was needed. The SWE-bench Pro and tool-ablation experiments of
   the paper are not run (kept in `reference.json` under `_paper_experiments_not_run`).
 

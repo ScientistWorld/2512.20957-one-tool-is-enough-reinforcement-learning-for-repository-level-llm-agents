@@ -1,5 +1,3 @@
-action: submit
-gpus: 2
-test: false
+action: done
 milestone: core_claim
-notes: "Resubmit: rerun all SWE-bench Verified inference on the sanitized store (TF, GRPO ref, variants, rerun), +24-step more-training and seed-1 GRPO variants, CPU baselines and shortcut probes, scoring + paired analysis. Trainer falls back to sharing GPU 0 if GPU 1 is occupied."
+notes: "Gym rebuilt on SWE-bench Verified (318 hidden / 102 dev issues, entry tests) with SWE-smith training and the paper's 7B ReAct jump agent + GRPO; reference F1 27.26 (paper 27.49) vs training-free 19.33; history leak closed by sanitizing snapshots; better/weaker variants rank correctly; see HARDENING.md."
