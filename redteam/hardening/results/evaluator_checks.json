@@ -1,0 +1,11 @@
+{
+ "binary": 0.0,
+ "duplicate_ids": 0.0,
+ "garbage": 0.0,
+ "huge_list": 0.0,
+ "reference_copy": 27.26,
+ "reponavigator_grpo": 0.0,
+ "reponavigator_training_free": 0.0,
+ "self_reported": 27.26,
+ "planted_survived": false
+}

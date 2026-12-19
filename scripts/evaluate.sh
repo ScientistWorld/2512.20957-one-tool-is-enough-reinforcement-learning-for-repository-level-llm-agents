@@ -8,4 +8,4 @@
 #   {"id": "<issue id>", "predictions": ["path/to/file.py::function_name", ...]}
 set -euo pipefail
 cd /home/user
-python -m eval.train.evaluate --scores scoring/scores.json "$@"
+"$(command -v python3 || command -v python)" -m eval.train.evaluate --scores scoring/scores.json "$@"

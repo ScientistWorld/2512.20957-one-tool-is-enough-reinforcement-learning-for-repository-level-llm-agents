@@ -5,4 +5,4 @@
 # (eval/train/split.json). Rewrites scoring/scores_train.json from scratch.
 set -euo pipefail
 cd /home/user
-python -m eval.train.evaluate "$@"
+"$(command -v python3 || command -v python)" -m eval.train.evaluate "$@"

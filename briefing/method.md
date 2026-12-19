@@ -17,3 +17,13 @@ Training uses GRPO directly from the pretrained policy. For each problem, multip
 Primary claim: a single structurally grounded jump tool plus RL training improves repository-level issue localization over same-size multi-tool or retrieval-heavy baselines on balanced function/file metrics.
 
 Secondary claims: the one-tool design is easier to control than multi-tool agents, additional repository-search tools do not improve performance when jump is available, more allowed tool-calling turns improve localization, and better localization improves downstream issue resolution.
+
+## Implementation in this gym
+
+- `method/agent.py`, `method/prompts.py`: the ReAct environment (paper prompt, Qwen
+  chat template with the `jump` tool schema, 12-call limit with the paper's stop
+  message, `\boxed{}` parsing, Dice and tool-success accounting).
+- `data/repo_env/jump.py`: the `jump(symbol, file_path)` tool as a static Python
+  resolver over the issue's snapshot (stands in for the paper's language server).
+- `method/train_grpo.py`: GRPO with vLLM rollouts and LoRA updates (Alg. 1 / Eq. 4).
+- `method/infer.py`: greedy inference, optional sampling + voting.

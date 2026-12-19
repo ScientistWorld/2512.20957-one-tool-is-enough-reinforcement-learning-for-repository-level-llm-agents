@@ -17,4 +17,12 @@ The paper studies issue localization: finding the files and functions that shoul
 
 ## Reproduction Status
 
-This workspace reaches `core_claim` on a scaled benchmark. The implemented method includes a one-tool jump navigation loop with Dice/tool-success rewards, a training-free Qwen policy, and a Qwen LoRA GRPO runner that updates the LLM policy with group-relative advantages on a tracked Python issue-localization benchmark. The active score key mirrors the paper's Qwen2.5-7B SWE-bench Verified table for comparison, but the packaged run uses Qwen2.5-1.5B-Instruct to fit the available compute. The Qwen GRPO run preserves `tool_count = 1` and reaches function sample-F1 26.67 on the held-out split, above both the training-free Qwen score of 13.33 and the trivial entry-point smoke baseline.
+`core_claim` on the paper's own benchmark. The gym evaluates on 420 SWE-bench Verified
+issues (318 hidden test, 102 visible dev) with an entry test per issue, trains on
+SWE-smith tasks from 38 other repositories, and uses Qwen2.5-7B-Instruct. The paper's
+agent (ReAct loop with the single `jump` tool, paper prompt, 12 calls, `\boxed{}`
+answer) trained with GRPO (Dice + tool-success reward, group-mean advantage, clip
+0.2/0.8, zero-score filtering; LoRA, 40 steps) scores function sample-F1 27.26 / IoU
+25.66 / file F1 50.50 on the hidden test (paper: 27.49 / 26.43 / 51.63), against 19.33
+for the same agent without RL (paper: 16.19). See `HARDENING.md` for variants, noise
+and shortcuts.

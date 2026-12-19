@@ -147,7 +147,6 @@ def main() -> None:
         results[name], per_issue[name] = score_method(preds, labels, ids)
 
     data = {
-        "slice": SLICE,
         "experiments": {
             cfg["experiment"]: {"slice": SLICE, "n_issues": len(ids), "results": results},
         },

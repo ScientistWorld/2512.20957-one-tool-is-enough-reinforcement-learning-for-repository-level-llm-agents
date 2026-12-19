@@ -1,28 +1,31 @@
-# Design Notes
+# Design Notes (final gym)
+
+## Data and answers
+- Evaluation inputs: `data/downloads/swebench_verified/instances.jsonl` (issue text,
+  entry test file + function, repository, creation date; no patch, no hints).
+- Gold: `eval/test/labels.json` (hidden test) and `eval/train/labels.json` (dev), built
+  once by `eval/test/build_labels.py` from the public dataset's gold patches (changed
+  lines mapped onto enclosing existing functions in the base snapshot).
+- Snapshots: one SQLite store (`data/downloads/repo_store.sqlite`) of every `.py` file
+  at each issue's base commit (with its test patch applied so the entry test exists),
+  and at each SWE-smith task's buggy state. `eval/test/sanitize_store.py` then reverts,
+  in every Verified snapshot, the gold patches of earlier issues of the same
+  repository, so no snapshot reveals another issue's fix.
+
+## Scoring
+- `eval/test/evaluate.py` and `eval/train/evaluate.py` are self-contained copies
+  (no shared code). Each reads only `id` and `predictions` from
+  `outputs/*_predictions.jsonl`, scores every file plus the methods in its
+  `methods.json` (missing → 0), deletes and rewrites its scores file, and never
+  imports `method/`.
+- An issue without a line, unreadable, or with > 100 locations is an empty answer (0).
+- Locations compare on (path, function's own name), the paper's `file::func_name`
+  answer format.
 
 ## Checked
-
-- Read `scripts/evaluate_train.sh` and `scripts/evaluate_test.sh` side by side. The train script invokes `eval.train.evaluate` and writes `scoring/scores_train.json`; the test script invokes `eval.test.evaluate` and writes `scoring/scores_test.json`.
-- Checked for hardcoded method defaults in the split scripts. Both scripts enumerate prediction artifacts by default and only restrict to a method when `--method-name` is explicitly supplied.
-- Checked cross-slice imports with `rg`. There are no imports from `eval/train` into `eval/test` or the reverse; both slices only use neutral helpers under top-level `eval/`.
-- Checked that `scoring/scores_train.json` and `scoring/scores_test.json` do not exist.
-- Ran `bash -n scripts/evaluate_train.sh` and `bash -n scripts/evaluate_test.sh`.
-
-## Changed
-
-- Switched both split scripts from the gold-bearing eval manifest to `data/repo_nav_synth/manifest_eval_public.json`.
-- Added slice-local label files: `eval/train/labels.json` contains only visible train labels, and `eval/test/labels.json` contains only held-out test labels.
-- Updated train/test split metadata to point at the public manifest.
-- Added stricter triangulation metrics to both split evaluators:
-  - `function_exact_match`
-  - `file_exact_match`
-  - `empty_prediction_rate`
-  - `overprediction_rate`
-  - `mean_predicted_functions`
-- Added required `description` fields to `scoring/reference.json` metric entries and added the new metric definitions there. Paper-reported result values under `results.<method_name>` were left unchanged.
-
-## Remaining Concerns
-
-- The underlying dataset still includes `data/repo_nav_synth/labels_eval.json`, which contains all eval labels. That is a real leakage risk for the held-out test slice, but `data/` was outside the edit scope for this iteration. A packaging pass should relocate or hide all-label eval files from future agents while still making them available to the final test runner.
-- The eval set is only five synthetic issues split 3 train / 2 test. The added exact-match and prediction-shape metrics improve shortcut detection, but the small held-out slice can still be noisy.
-- `tool_count` is read from method prediction artifacts, so it remains a self-reported constraint unless future method runners emit auditable trajectory metadata.
+- `python validate.py` passes (import separation, train/test independence, no
+  `shared/` references, no hardcoded methods).
+- `redteam/hardening/evaluator_checks.py`: planted files, self-reported metrics,
+  duplicate ids, huge lists, garbage and binary files.
+- All 787 dev/test gold functions are byte-identical before and after sanitizing; no
+  sanitized file stops parsing.

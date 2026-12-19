@@ -44,7 +44,7 @@ def parse_args():
     p = argparse.ArgumentParser()
     p.add_argument("--model", required=True)
     p.add_argument("--output-dir", required=True)
-    p.add_argument("--steps", type=int, default=48)
+    p.add_argument("--steps", type=int, default=40)
     p.add_argument("--batch-prompts", type=int, default=8)
     p.add_argument("--group-size", type=int, default=8)
     p.add_argument("--mini-batches", type=int, default=2)
@@ -60,10 +60,10 @@ def parse_args():
     p.add_argument("--tool-reward", type=int, default=1, help="1: Dice + tool success (paper); 0: Dice only")
     p.add_argument("--filter-pool", type=int, default=640)
     p.add_argument("--filter-samples", type=int, default=4)
-    p.add_argument("--save-every", type=int, default=8)
+    p.add_argument("--save-every", type=int, default=10)
     p.add_argument("--seed", type=int, default=0)
     p.add_argument("--vllm-mem", type=float, default=0.0, help="0 = auto")
-    p.add_argument("--max-hours", type=float, default=0.0, help="stop cleanly after this many hours (0 = no limit)")
+    p.add_argument("--max-hours", type=float, default=0.0, help="job-budget guard: exit (rc 3, no final adapter) after this many hours so the next job resumes; 0 = no limit")
     return p.parse_args()
 
 

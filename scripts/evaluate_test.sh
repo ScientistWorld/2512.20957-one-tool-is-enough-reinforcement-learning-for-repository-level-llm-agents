@@ -5,4 +5,4 @@
 # run), on the hidden test issues. Rewrites scoring/scores_test.json from scratch.
 set -euo pipefail
 cd /home/user
-python -m eval.test.evaluate "$@"
+"$(command -v python3 || command -v python)" -m eval.test.evaluate "$@"
