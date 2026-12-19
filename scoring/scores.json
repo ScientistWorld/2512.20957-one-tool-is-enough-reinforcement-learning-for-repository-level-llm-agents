@@ -1,0 +1,51 @@
+{
+  "experiments": {
+    "swebench_verified_qwen25_7b": {
+      "n_issues": 102,
+      "results": {
+        "bm25_closure": {
+          "file_iou": 42.8922,
+          "file_precision": 46.0784,
+          "file_recall": 42.8922,
+          "file_sample_f1": 43.8562,
+          "function_iou": 23.366,
+          "function_precision": 25.4902,
+          "function_recall": 23.366,
+          "function_sample_f1": 24.0196
+        },
+        "entry_baseline": {
+          "file_iou": 0.0,
+          "file_precision": 0.0,
+          "file_recall": 0.0,
+          "file_sample_f1": 0.0,
+          "function_iou": 0.0,
+          "function_precision": 0.0,
+          "function_recall": 0.0,
+          "function_sample_f1": 0.0
+        },
+        "reponavigator_grpo": {
+          "file_iou": 48.0392,
+          "file_precision": 48.5294,
+          "file_recall": 48.5294,
+          "file_sample_f1": 48.366,
+          "function_iou": 29.2484,
+          "function_precision": 30.8824,
+          "function_recall": 29.7386,
+          "function_sample_f1": 29.902
+        },
+        "reponavigator_training_free": {
+          "file_iou": 34.3137,
+          "file_precision": 34.8039,
+          "file_recall": 35.7843,
+          "file_sample_f1": 34.9673,
+          "function_iou": 18.3824,
+          "function_precision": 19.6078,
+          "function_recall": 18.9542,
+          "function_sample_f1": 19.0196
+        }
+      },
+      "slice": "train"
+    }
+  },
+  "slice": "train"
+}
