@@ -1,5 +1,0 @@
-{"id": "invoice_refund_cap", "predictions": ["::", "nowhere.py::nothing", "../../x.py::y", "no_separator"], "tool_count": -5, "function_sample_f1": 100.0, "function_recall": 100.0, "mean_false_positive_functions": 0.0}
-{"id": "metrics_weighted_average", "predictions": ["::", "nowhere.py::nothing", "../../x.py::y", "no_separator"], "tool_count": -5, "function_sample_f1": 100.0, "function_recall": 100.0, "mean_false_positive_functions": 0.0}
-{"id": "receipt_loyalty_status", "predictions": ["::", "nowhere.py::nothing", "../../x.py::y", "no_separator"], "tool_count": -5, "function_sample_f1": 100.0, "function_recall": 100.0, "mean_false_positive_functions": 0.0}
-{"id": "search_stale_badge", "predictions": ["::", "nowhere.py::nothing", "../../x.py::y", "no_separator"], "tool_count": -5, "function_sample_f1": 100.0, "function_recall": 100.0, "mean_false_positive_functions": 0.0}
-{"id": "report_printable_header", "predictions": ["::", "nowhere.py::nothing", "../../x.py::y", "no_separator"], "tool_count": -5, "function_sample_f1": 100.0, "function_recall": 100.0, "mean_false_positive_functions": 0.0}

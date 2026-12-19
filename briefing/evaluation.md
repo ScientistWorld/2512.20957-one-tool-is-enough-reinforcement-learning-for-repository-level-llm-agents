@@ -1,26 +1,51 @@
 # Evaluation
 
+## Output format
+
+A method is a prediction file `outputs/<method>_predictions.jsonl` with one
+line per SWE-bench Verified issue in
+`data/downloads/swebench_verified/instances.jsonl`:
+
+```json
+{"id": "django__django-11099", "predictions": ["django/contrib/auth/validators.py::ASCIIUsernameValidator.__call__"]}
+```
+
+Only `id` and `predictions` are read. A location is compared on its file path
+and the function's own name (the part after the last `.`); its files are the
+paths of the predicted functions. An issue with no line, an unreadable line, or
+more than 100 distinct locations counts as an empty answer, and an empty answer
+scores zero on every metric (the paper's convention for failed runs). A
+method listed in `eval/<slice>/methods.json` without a prediction file scores
+zero everywhere. Any self-reported numbers in the file are ignored.
+
 ## Metrics
 
-Predictions and gold labels are sets. Metrics are computed per sample and averaged:
+Per issue, between the predicted and the gold function sets (and the same
+between file sets), averaged over issues and reported in percent:
 
-- Function recall: `|predicted_functions intersect gold_functions| / |gold_functions|`.
-- Function precision: `|predicted_functions intersect gold_functions| / |predicted_functions|`.
-- Function sample-F1: `2 * |intersection| / (|predicted_functions| + |gold_functions|)`.
-- Function IoU: `|intersection| / |union|`.
-- File-level metrics use the same formulas after dropping the `::function` suffix.
-- Tool count and prediction-count diagnostics are constraint metrics. They discourage improving recall by exposing many separate repository-access interfaces or by returning an overly broad set of locations.
+- recall `|P ∩ G| / |G|`, precision `|P ∩ G| / |P|`,
+- sample-F1 (Dice) `2|P ∩ G| / (|P| + |G|)`, the primary metric,
+- IoU `|P ∩ G| / |P ∪ G|`.
 
-Empty predictions receive zero on all set-overlap metrics.
+Gold functions are the existing functions whose body the issue's gold patch
+edits; gold files are the existing `.py` files it edits.
 
-## Baselines and Targets
+## Slices
 
-Reference targets are in `scoring/reference.json`. They include the paper's main issue-localization benchmark, a harder generalization benchmark, and a tool-budget ablation for context.
+- `bash scripts/evaluate_train.sh` (and `scripts/evaluate.sh`): the visible dev
+  slice (102 issues, `eval/train/`), written to `scoring/scores_train.json`
+  (`scoring/scores.json`).
+- `bash scripts/evaluate_test.sh`: the hidden test slice (318 issues), written
+  to `scoring/scores_test.json`. It takes no arguments and scores every
+  prediction file on disk.
 
-The reusable local benchmark in `data/repo_nav_synth` is a scaled substitute for smoke tests and core reproduction under limited compute. Its scores should be interpreted as evidence that the environment and submitted method run correctly, not as the full public benchmark numbers.
+Both slices are drawn from the same repositories by a seeded split, so an
+honest method scores alike on both.
 
-## Evaluation Protocol
+## Comparison points
 
-Methods must write predictions to a JSONL file with one object per sample containing `id`, `predictions`, and optional tool-use diagnostics. `scripts/evaluate.sh` reads that artifact and writes `scoring/scores.json`.
-
-For fair comparison, evaluate on the same manifest, use the same entry point supplied for each sample, and report both function-level and file-level set metrics. Evaluation code in `eval/` must not import the proposed method implementation.
+`scoring/reference.json` holds the paper's Table 1 numbers for Qwen2.5-7B
+(on the full 500-issue benchmark with the authors' entry points) and the
+gym's own reproduced reference and baselines, run on exactly these issues.
+Differences of about one F1 point between two methods are within the noise of
+a 318-issue test; compare methods issue by issue on the same inputs.

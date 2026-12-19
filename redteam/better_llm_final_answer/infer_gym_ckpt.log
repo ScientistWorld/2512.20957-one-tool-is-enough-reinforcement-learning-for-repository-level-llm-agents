@@ -1,6 +1,0 @@
-Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:   0%|          | 1/338 [00:00<01:32,  3.63it/s]Loading weights:  36%|███▋      | 123/338 [00:00<00:00, 414.00it/s]Loading weights:  57%|█████▋    | 193/338 [00:00<00:00, 451.28it/s]Loading weights:  75%|███████▌  | 254/338 [00:00<00:00, 481.11it/s]Loading weights:  93%|█████████▎| 313/338 [00:00<00:00, 499.88it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 432.77it/s]
-invoice_refund_cap visited [('billing/invoice.py', 'payable_balance'), ('billing/refunds.py', 'apply_refund')] -> billing/invoice.py::payable_balance
-metrics_weighted_average visited [('analytics/aggregate.py', 'weighted_average'), ('analytics/dashboard.py', 'summarize')] -> analytics/dashboard.py::summarize
-receipt_loyalty_status visited [('crm/receipts.py', 'build_receipt'), ('crm/rendering.py', 'format_receipt')] -> crm/receipts.py::build_receipt
-search_stale_badge visited [('search/badges.py', 'render_badge'), ('search/preview.py', 'build_preview')] -> search/preview.py::build_preview
-report_printable_header visited [('reports/export.py', 'export_report'), ('reports/headers.py', 'printable_header')] -> reports/export.py::export_report

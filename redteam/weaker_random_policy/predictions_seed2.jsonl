@@ -1,5 +1,0 @@
-{"id": "invoice_refund_cap", "predictions": ["billing/currency.py::normalize_cents", "billing/invoice.py::payable_balance"], "symbols": ["payable_balance", "total", "normalize_cents", "value"], "tool_count": 1}
-{"id": "metrics_weighted_average", "predictions": ["analytics/aggregate.py::weighted_average", "analytics/dashboard.py::summarize"], "symbols": ["rows", "summarize", "weighted_average", "sum"], "tool_count": 1}
-{"id": "receipt_loyalty_status", "predictions": ["crm/labels.py::loyalty_label", "crm/receipts.py::build_receipt"], "symbols": ["customer", "build_receipt", "loyalty_label", "get"], "tool_count": 1}
-{"id": "search_stale_badge", "predictions": ["search/preview.py::build_preview", "search/rank.py::rank_results"], "symbols": ["build_preview", "query", "rank_results", "item"], "tool_count": 1}
-{"id": "report_printable_header", "predictions": ["reports/export.py::export_report", "reports/source.py::load_rows"], "symbols": ["export_report", "rows", "load_rows"], "tool_count": 1}

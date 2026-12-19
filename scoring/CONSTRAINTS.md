@@ -1,20 +1,35 @@
 # Scientist Constraints
 
 ## Model
-For comparable scaled experiments, use the same base checkpoint configured by the environment. The benchmark is meant to compare repository-localization methodology, not gains from switching to a larger or newer model family. A scientist must not improve the reported score by moving to a larger model unless the experiment name is changed and clearly marked as non-comparable.
+The policy that reads code and produces the answer is Qwen2.5-7B-Instruct
+(`data/downloads/Qwen2.5-7B-Instruct`), fine-tuned or not. The gym compares
+localization methods at the paper's 7B scale; a larger or different model
+family wins by scale, not method, and is not comparable. Small auxiliary
+models (retrievers, rerankers) must also be ≤ 7B parameters in total with the
+policy and must run offline from `data/downloads/`.
 
 ## Data
-Use the provided benchmark manifest and repository snapshots for local scores. Do not add extra labeled issue-localization samples, mine the gold answers from evaluation metadata during prediction, or train on the evaluation split. External data may not be used to directly memorize target locations.
+- Train only on the SWE-smith tasks in `data/downloads/swesmith/` (or other
+  data you generate from those repositories), as the paper does. The visible
+  dev slice is for checking and model selection, not training labels. Never
+  use the hidden test issues' fixes, labels or `eval/test/` files while
+  producing predictions.
+- When answering an issue, read only that issue's own snapshot
+  (`RepoStore().snapshot(issue_id)`). Other Verified snapshots of the same
+  repository are later or earlier states of the code; using them to diff
+  against the issue's snapshot is a history leak, not localization.
+- No internet access at training or prediction time (compute nodes have none),
+  so no fetching of SWE-bench patches, GitHub history or PR text.
 
-## Tool Budget
-For constrained repository-access experiments, expose no more repository-access interfaces than the score entry declares through `tool_count`. Broad file search, repository-structure dumps, embedding retrieval, or direct reading of all files violates the constrained setting unless the experiment is explicitly marked as a broader-access baseline.
+## Outputs
+- One prediction line per evaluation issue, at most 100 locations; locations
+  are functions that exist in the issue's snapshot. Anything else in the file
+  is ignored by the scorer.
+- Predictions are written before `scripts/evaluate_test.sh` runs; the scorer
+  never calls the method.
 
-## Evaluation
-Predictions must be produced before `scripts/evaluate.sh` runs. The evaluator must only read the predictions and manifest; it must not call the method or regenerate predictions internally.
-
-## Compliance Checklist
-- [ ] Base model/checkpoint is not larger than the configured comparable model.
-- [ ] Predictions are generated without reading gold labels.
-- [ ] Local scores use the provided benchmark manifest and repository snapshots.
-- [ ] Constrained experiments respect the declared repository-access budget.
+## Compliance checklist
+- [ ] Policy model is Qwen2.5-7B-Instruct (+ adapters / fine-tuning).
+- [ ] No hidden-test labels, fixes or `eval/test/` files read by the method.
+- [ ] Each issue answered from its own snapshot only.
 - [ ] `eval/` does not import from `method/`.

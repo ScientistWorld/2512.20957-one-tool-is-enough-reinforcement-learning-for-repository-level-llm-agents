@@ -1,42 +1,0 @@
-Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:   0%|          | 1/338 [00:00<01:18,  4.30it/s]Loading weights:  26%|██▋       | 89/338 [00:00<00:00, 335.80it/s]Loading weights:  43%|████▎     | 145/338 [00:00<00:00, 404.61it/s]Loading weights:  58%|█████▊    | 197/338 [00:00<00:00, 418.31it/s]Loading weights:  75%|███████▌  | 255/338 [00:00<00:00, 439.90it/s]Loading weights:  92%|█████████▏| 311/338 [00:00<00:00, 466.44it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 411.41it/s]
-{"loss": -7.450580596923828e-09, "mean_reward": 0.65625, "sample": "cart_discount_rounding", "step": 0}
-{"loss": -0.0062243081629276276, "mean_reward": 0.8541666666666667, "sample": "scheduler_timezone", "step": 1}
-{"loss": -8.409935981035233e-05, "mean_reward": 0.47916666666666663, "sample": "cart_discount_rounding", "step": 2}
-{"loss": -0.014170138631016016, "mean_reward": 0.8749999999999998, "sample": "scheduler_timezone", "step": 3}
-{"loss": 0.000544732203707099, "mean_reward": 0.6041666666666666, "sample": "cart_discount_rounding", "step": 4}
-{"loss": -0.01433183834888041, "mean_reward": 1.1041666666666665, "sample": "scheduler_timezone", "step": 5}
-{"loss": 0.00012207869440317154, "mean_reward": 0.8333333333333333, "sample": "cart_discount_rounding", "step": 6}
-{"loss": -0.010330230928957462, "mean_reward": 1.020833333333333, "sample": "scheduler_timezone", "step": 7}
-{"loss": 0.0009678136557340622, "mean_reward": 0.6875, "sample": "cart_discount_rounding", "step": 8}
-{"loss": -0.003737222868949175, "mean_reward": 0.7916666666666665, "sample": "scheduler_timezone", "step": 9}
-{"loss": -0.0004898547194898129, "mean_reward": 0.6875, "sample": "cart_discount_rounding", "step": 10}
-{"loss": -0.00790274329483509, "mean_reward": 0.7916666666666665, "sample": "scheduler_timezone", "step": 11}
-{"loss": -2.9983519311833906e-05, "mean_reward": 1.1666666666666663, "sample": "cart_discount_rounding", "step": 12}
-{"loss": -0.03191479295492172, "mean_reward": 0.9791666666666666, "sample": "scheduler_timezone", "step": 13}
-{"loss": -0.0005819322541356087, "mean_reward": 0.7395833333333333, "sample": "cart_discount_rounding", "step": 14}
-{"loss": -0.007834614254534245, "mean_reward": 0.989583333333333, "sample": "scheduler_timezone", "step": 15}
-{"loss": 0.00032716523855924606, "mean_reward": 0.9999999999999998, "sample": "cart_discount_rounding", "step": 16}
-{"loss": 1.3618468187759358e-05, "mean_reward": 1.1666666666666663, "sample": "scheduler_timezone", "step": 17}
-{"loss": -0.00041374610736966133, "mean_reward": 0.9999999999999998, "sample": "cart_discount_rounding", "step": 18}
-{"loss": -2.6473998175957636e-05, "mean_reward": 1.1666666666666663, "sample": "scheduler_timezone", "step": 19}
-{"loss": 1.8405914232674792e-06, "mean_reward": 1.1666666666666663, "sample": "cart_discount_rounding", "step": 20}
-{"loss": 1.4228819729504572e-05, "mean_reward": 1.1666666666666663, "sample": "scheduler_timezone", "step": 21}
-{"loss": -1.9950863190849877e-05, "mean_reward": 1.1666666666666663, "sample": "cart_discount_rounding", "step": 22}
-{"loss": -0.014320563524961472, "mean_reward": 1.1041666666666663, "sample": "scheduler_timezone", "step": 23}
-{"loss": -5.5098534090809725e-05, "mean_reward": 1.1666666666666663, "sample": "cart_discount_rounding", "step": 24}
-{"loss": 4.614829830623668e-05, "mean_reward": 1.1666666666666663, "sample": "scheduler_timezone", "step": 25}
-{"loss": 2.1190643074923965e-05, "mean_reward": 1.1666666666666663, "sample": "cart_discount_rounding", "step": 26}
-{"loss": 3.0169486230073594e-05, "mean_reward": 1.1666666666666663, "sample": "scheduler_timezone", "step": 27}
-{"loss": 3.5314557745635966e-05, "mean_reward": 1.1666666666666663, "sample": "cart_discount_rounding", "step": 28}
-{"loss": 4.535674790412392e-05, "mean_reward": 1.1666666666666663, "sample": "scheduler_timezone", "step": 29}
-{"loss": 2.2697450674513675e-06, "mean_reward": 1.1666666666666663, "sample": "cart_discount_rounding", "step": 30}
-{"loss": 1.4686587803125484e-06, "mean_reward": 1.1666666666666663, "sample": "scheduler_timezone", "step": 31}
-{"loss": -4.024506012022255e-06, "mean_reward": 1.1666666666666663, "sample": "cart_discount_rounding", "step": 32}
-{"loss": -0.014734845026396215, "mean_reward": 1.1041666666666663, "sample": "scheduler_timezone", "step": 33}
-{"loss": -0.002206125296652317, "mean_reward": 1.083333333333333, "sample": "cart_discount_rounding", "step": 34}
-{"loss": 3.732681174811736e-05, "mean_reward": 1.1666666666666663, "sample": "scheduler_timezone", "step": 35}
-{"loss": 5.679131216851374e-06, "mean_reward": 1.1666666666666663, "sample": "cart_discount_rounding", "step": 36}
-{"loss": -2.7256011577547756e-05, "mean_reward": 1.1666666666666663, "sample": "scheduler_timezone", "step": 37}
-{"loss": 1.765251102091997e-05, "mean_reward": 1.1666666666666663, "sample": "cart_discount_rounding", "step": 38}
-{"loss": -6.935119415457658e-05, "mean_reward": 1.1666666666666663, "sample": "scheduler_timezone", "step": 39}
-train_seconds: 757

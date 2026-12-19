@@ -1,5 +1,0 @@
-{"id": "invoice_refund_cap", "predictions": ["tests/test_invoice.py::test_refund_is_capped"], "tool_count": 1}
-{"id": "metrics_weighted_average", "predictions": ["tests/test_metrics.py::test_weighted_average"], "tool_count": 1}
-{"id": "receipt_loyalty_status", "predictions": ["tests/test_receipt.py::test_premium_receipt_label"], "tool_count": 1}
-{"id": "search_stale_badge", "predictions": ["tests/test_search.py::test_badge_refreshes"], "tool_count": 1}
-{"id": "report_printable_header", "predictions": ["tests/test_reports.py::test_printable_header"], "tool_count": 1}

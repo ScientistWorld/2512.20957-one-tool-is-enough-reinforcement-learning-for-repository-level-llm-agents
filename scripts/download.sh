@@ -11,6 +11,7 @@
 # Outputs (all under data/downloads/, gitignored):
 #   Qwen2.5-7B-Instruct/              base model (Hugging Face)
 #   repo_store.sqlite                 Python-file snapshots of every problem's repository
+#                                     (Verified snapshots carry no later fix; see eval/test/sanitize_store.py)
 #   swebench_verified/instances.jsonl SWE-bench Verified issues with entry tests (inputs only)
 #   swesmith/instances.jsonl          SWE-smith training problems with gold locations
 set -euo pipefail
@@ -38,3 +39,6 @@ fi
 python3 data/build_swebench_verified.py
 # SWE-smith training problems (paper's training source), repositories disjoint from SWE-bench Verified
 python3 data/build_swesmith.py --per-repo 45
+# Revert, in every Verified snapshot, the fixes of earlier issues of the same repository, so that no
+# snapshot reveals another issue's answer (fetches the gold patches into memory; idempotent)
+python3 -m eval.test.sanitize_store

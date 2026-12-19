@@ -127,6 +127,8 @@ def main() -> None:
     parser.add_argument("--scores", default=str(ROOT / "scoring" / "scores_test.json"))
     parser.add_argument("--per-issue", default=None, help="optional path for per-issue scores (analysis only)")
     args = parser.parse_args()
+    # a scores file left over from before (or planted) never survives a failed run
+    Path(args.scores).unlink(missing_ok=True)
 
     cfg = json.loads((HERE / "methods.json").read_text())
     split = json.loads((HERE / "split.json").read_text())

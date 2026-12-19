@@ -1,4 +1,0 @@
-Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:   0%|          | 1/338 [00:00<01:21,  4.13it/s]Loading weights:  29%|██▉       | 99/338 [00:00<00:00, 359.43it/s]Loading weights:  46%|████▌     | 154/338 [00:00<00:00, 408.24it/s]Loading weights:  61%|██████    | 207/338 [00:00<00:00, 444.68it/s]Loading weights:  77%|███████▋  | 260/338 [00:00<00:00, 455.14it/s]Loading weights:  93%|█████████▎| 315/338 [00:00<00:00, 473.25it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 420.15it/s]
-{"loss": 0.0, "mean_reward": 0.3125, "sample": "cart_discount_rounding", "step": 0}
-{"loss": 0.009501240449026227, "mean_reward": 0.625, "sample": "scheduler_timezone", "step": 1}
-train_seconds: 52
