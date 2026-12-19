@@ -7,14 +7,14 @@ MODEL=data/downloads/Qwen2.5-7B-Instruct
 echo "== $(date -Is) host $(hostname) nproc $(nproc)"
 nvidia-smi --query-gpu=index,name,memory.used,memory.total --format=csv || true
 python -c "import vllm, torch, transformers, peft; print('vllm', vllm.__version__, 'torch', torch.__version__, 'transformers', transformers.__version__, 'peft', peft.__version__, 'gpus', torch.cuda.device_count())"
-# The policy runs on the first visible GPU and the trainer on the second. If another tenant's process
-# holds them, wait a while for it to finish instead of crashing inside vLLM.
-for i in $(seq 1 30); do
-  BUSY=$(nvidia-smi --query-gpu=index,memory.used --format=csv,noheader,nounits | awk -F', ' '$1<2 && $2>2000' | wc -l)
+# vLLM runs on the first visible GPU (the trainer uses the second if it is free, else shares the
+# first). If another tenant's process holds the first GPU, wait a while instead of crashing in vLLM.
+for i in $(seq 1 20); do
+  BUSY=$(nvidia-smi --query-gpu=index,memory.used --format=csv,noheader,nounits | awk -F', ' '$1==0 && $2>2000' | wc -l)
   [ "$BUSY" -eq 0 ] && break
-  echo "== $(date -Is) GPU 0/1 busy with another process; waiting ($i/30)"; sleep 60
+  echo "== $(date -Is) GPU 0 busy with another process; waiting ($i/20)"; sleep 60
 done
-[ "$BUSY" -eq 0 ] || { nvidia-smi; echo "GPU 0/1 still occupied by another process"; exit 1; }
+[ "$BUSY" -eq 0 ] || { nvidia-smi; echo "GPU 0 still occupied by another process"; exit 1; }
 
 if [ "${RUN_MODE:-full}" = "smoke" ]; then
   S=tmp/smoke; rm -rf "$S"; mkdir -p "$S"

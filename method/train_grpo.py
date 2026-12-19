@@ -84,15 +84,23 @@ def main() -> None:
     rng = random.Random(args.seed)
     torch.manual_seed(args.seed)
 
+    # rollouts (vLLM) on the first GPU; the trainer on the second one if it is there and free,
+    # otherwise next to vLLM on the first (shared nodes sometimes hand out a GPU that is in use)
     n_gpu = torch.cuda.device_count()
-    vllm_mem = args.vllm_mem or (0.85 if n_gpu > 1 else 0.40)
+    split = False
+    if n_gpu > 1:
+        free, total = torch.cuda.mem_get_info(1)
+        split = free > 0.8 * total
+        if not split:
+            print(f"[device] cuda:1 has only {free / 2**30:.1f} GiB free; training next to vLLM on cuda:0", flush=True)
+    vllm_mem = args.vllm_mem or (0.85 if split else 0.40)
     llm = LLM(
         model=args.model, dtype="bfloat16", gpu_memory_utilization=vllm_mem,
         max_model_len=16384, enable_prefix_caching=True, generation_config="vllm",
         enable_lora=True, max_lora_rank=args.lora_rank, max_loras=1, seed=args.seed,
         **({"model_impl": os.environ["NAV_MODEL_IMPL"]} if os.environ.get("NAV_MODEL_IMPL") else {}),
     )
-    device = torch.device("cuda:1" if n_gpu > 1 else "cuda:0")
+    device = torch.device("cuda:1" if split else "cuda:0")
     tok = AutoTokenizer.from_pretrained(args.model)
     base = AutoModelForCausalLM.from_pretrained(args.model, dtype=torch.bfloat16, attn_implementation="sdpa").to(device)
     base.config.use_cache = False
