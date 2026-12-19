@@ -30,14 +30,20 @@ fi
 
 # ------------------------------------------------------------------ full run
 # Reference end to end: baselines (CPU, in the background), the training-free
-# agent, GRPO training, the trained agent; then the hardening variants and
-# shortcut probes, and scoring. Every step skips work whose output exists, so a
+# agent, GRPO training, the trained agent; then the hardening variants, shortcut
+# probes and scoring. Every step skips work whose output exists, so a
 # resubmitted job continues where the last one stopped.
 RT=redteam/hardening/runs
+PI=tmp/per_issue            # per-issue test scores: analysis only, deleted at the end
 CKPT=checkpoints/grpo_qwen7b
 STEPS=${GRPO_STEPS:-40}
-mkdir -p logs outputs/traces "$RT"
+mkdir -p logs outputs/traces "$RT" "$PI"
 have() { [ -s "$1" ]; }
+python - <<'PY'   # the Verified snapshots must be the sanitized ones (scripts/download.sh)
+import sqlite3
+c = sqlite3.connect("file:data/downloads/repo_store.sqlite?mode=ro", uri=True)
+assert c.execute("SELECT v FROM meta WHERE k='sanitized_v1'").fetchone(), "run python -m eval.test.sanitize_store first"
+PY
 
 cpu_jobs() {
   have outputs/entry_baseline_predictions.jsonl || python -m baseline.heuristics --method entry --output outputs/entry_baseline_predictions.jsonl
@@ -60,6 +66,12 @@ infer() {  # infer OUT [args...]
   echo "== $(date -Is) $name done in $(( $(date +%s) - t0 ))s"
 }
 
+train() {  # train DIR STEPS [args...]: fixed step count; exits 3 (resume next job) if the job budget runs out
+  local dir=$1 steps=$2; shift 2
+  [ -d "$dir/final" ] && return 0
+  python -m method.train_grpo --model $MODEL --output-dir "$dir" --steps "$steps" --save-every $(( STEPS / 4 )) "$@"
+}
+
 # 0. preflight: two tiny GRPO steps and adapter loading, so a broken setup fails in minutes
 preflight() {
   rm -rf tmp/preflight
@@ -78,10 +90,9 @@ if [ ! -f $CKPT/state.pt ] && [ ! -f tmp/preflight/ok ]; then
   touch tmp/preflight/ok
 fi
 
-# 1. the paper's method
+# 1. the paper's method: training-free agent, GRPO (40 fixed steps), trained agent
 infer outputs/reponavigator_training_free_predictions.jsonl
-python -m method.train_grpo --model $MODEL --output-dir $CKPT --steps $STEPS --save-every $(( STEPS / 4 )) \
-  --max-hours ${GRPO_MAX_HOURS:-3.0}
+train $CKPT $STEPS --max-hours ${GRPO_MAX_HOURS:-3.0}
 infer outputs/reponavigator_grpo_predictions.jsonl --adapter $CKPT/final
 
 # 2. variants of the reference, on the same issues
@@ -91,34 +102,41 @@ infer $RT/weaker_fewer_turns/weaker_fewer_turns_predictions.jsonl --adapter $CKP
 infer $RT/better_more_turns/better_more_turns_predictions.jsonl --adapter $CKPT/final --max-tool-calls 24
 infer $RT/better_self_consistency/better_self_consistency_predictions.jsonl --adapter $CKPT/final --samples 5 --temperature 0.7
 infer $RT/reference_rerun/reference_rerun_predictions.jsonl --adapter $CKPT/final
-# 3. more RL (continues the same run past the reference's step count), if time remains
-if [ "${MORE_STEPS:-16}" -gt 0 ]; then
+# more RL: the same run continued past the reference's step count
+if [ "${MORE_STEPS:-24}" -gt 0 ]; then
   if [ ! -d ${CKPT}_more ]; then cp -r $CKPT ${CKPT}_more; rm -rf ${CKPT}_more/final; fi
-  python -m method.train_grpo --model $MODEL --output-dir ${CKPT}_more --steps $(( STEPS + ${MORE_STEPS:-16} )) \
-    --save-every $(( STEPS / 4 )) --max-hours ${MORE_MAX_HOURS:-0.8} || echo "== more training not finished in this job"
-  [ -d ${CKPT}_more/final ] && infer $RT/better_more_training/better_more_training_predictions.jsonl --adapter ${CKPT}_more/final
+  train ${CKPT}_more $(( STEPS + ${MORE_STEPS:-24} )) --max-hours ${MORE_MAX_HOURS:-1.4} || echo "== more training not finished in this job"
+  if [ -d ${CKPT}_more/final ]; then
+    infer $RT/better_more_training/better_more_training_predictions.jsonl --adapter ${CKPT}_more/final
+    infer $RT/better_more_training_sc/better_more_training_sc_predictions.jsonl --adapter ${CKPT}_more/final --samples 5 --temperature 0.7
+  fi
+fi
+# training-seed noise: the reference recipe with another seed (same filtered pool)
+if [ "${SEED_RUNS:-1}" -gt 0 ]; then
+  mkdir -p ${CKPT}_seed1; [ -f ${CKPT}_seed1/filtered.json ] || cp $CKPT/filtered.json ${CKPT}_seed1/
+  train ${CKPT}_seed1 $STEPS --seed 1 --max-hours ${SEED_MAX_HOURS:-2.2} || echo "== seed-1 training not finished in this job"
+  [ -d ${CKPT}_seed1/final ] && infer $RT/reference_seed1/reference_seed1_predictions.jsonl --adapter ${CKPT}_seed1/final
 fi
 wait $CPU_PID || true
 cat logs/cpu_jobs.log
 
-# 4. scoring
+# 3. scoring: the gym's files from the reference-named methods in outputs/
 bash scripts/evaluate.sh > /dev/null
 bash scripts/evaluate_train.sh > /dev/null
-mkdir -p $RT/reference
-bash scripts/evaluate_test.sh --per-issue $RT/reference/per_issue.json > /dev/null
-cp scoring/scores_test.json $RT/reference/scores_test.json
-for d in $RT/*/; do
-  [ "$d" = "$RT/reference/" ] && continue
-  python -m eval.test.evaluate --outputs "$d" --scores "$d/scores_test.json" --per-issue "$d/per_issue.json" > /dev/null
-done
+bash scripts/evaluate_test.sh > /dev/null
+# hardening analysis: every run scored separately, paired against the reference
+python -m eval.test.evaluate --scores $PI/reference_scores.json --per-issue $PI/reference.json > /dev/null
 ARGS=()
-for m in reponavigator_training_free bm25_closure entry_baseline; do ARGS+=("$m=$RT/reference/per_issue.json:$m"); done
+for m in reponavigator_training_free bm25_closure entry_baseline; do ARGS+=("$m=$PI/reference.json:$m"); done
 for d in $RT/*/; do
-  n=$(basename "$d"); [ "$n" = reference ] && continue
+  n=$(basename "$d")
   f=$(ls "$d"/*_predictions.jsonl 2>/dev/null | head -1); [ -n "$f" ] || continue
-  m=$(basename "$f" _predictions.jsonl)
-  ARGS+=("$n=$d/per_issue.json:$m")
+  python -m eval.test.evaluate --outputs "$d" --scores "$d/scores_test.json" --per-issue "$PI/$n.json" > /dev/null
+  ARGS+=("$n=$PI/$n.json:$(basename "$f" _predictions.jsonl)")
 done
-python redteam/hardening/paired.py --reference reference=$RT/reference/per_issue.json:reponavigator_grpo "${ARGS[@]}" --json-out $RT/paired.json | tee $RT/paired.md
+python redteam/hardening/paired.py --reference reponavigator_grpo=$PI/reference.json:reponavigator_grpo "${ARGS[@]}" \
+  --json-out $RT/paired.json | tee $RT/paired.md
+python redteam/hardening/evaluator_checks.py | tee $RT/evaluator_checks.json
+rm -rf "$PI"
 python validate.py || true
 echo "== full run done $(date -Is)"
