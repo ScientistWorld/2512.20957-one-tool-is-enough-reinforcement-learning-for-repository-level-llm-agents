@@ -41,7 +41,8 @@ def main() -> None:
     out = Path(args.output)
     out.parent.mkdir(parents=True, exist_ok=True)
     n_with_later = 0
-    with out.open("w") as fh:
+    part = out.with_name(out.name + ".part")
+    with part.open("w") as fh:
         for p in problems:
             items = by_repo[p["repo"]]
             later = [q for q in items if q["created_at"] > p["created_at"]]
@@ -56,6 +57,7 @@ def main() -> None:
                         if len(preds) >= args.max_preds:
                             break
             fh.write(json.dumps({"id": p["id"], "predictions": preds}) + "\n")
+    part.replace(out)
     print(json.dumps({"problems": len(problems), "with_later_snapshot": n_with_later}))
 
 

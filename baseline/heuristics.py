@@ -115,7 +115,8 @@ def main() -> None:
     out.parent.mkdir(parents=True, exist_ok=True)
     t0 = time.time()
     sizes = []
-    with out.open("w", encoding="utf-8") as fh:
+    part = out.with_name(out.name + ".part")  # renamed when complete, so a killed run leaves no partial file
+    with part.open("w", encoding="utf-8") as fh:
         for prob in problems:
             if args.method == "entry":
                 preds = [f"{prob['entry_file']}::{prob['entry_function']}"]
@@ -131,6 +132,7 @@ def main() -> None:
                     ranked = sorted(range(len(reach)), key=lambda i: -scores[i])
                     preds = [f"{reach[i][0]}::{reach[i][1]}" for i in ranked[: args.top_k]]
             fh.write(json.dumps({"id": prob["id"], "predictions": preds}) + "\n")
+    part.replace(out)
     info = {"method": args.method, "problems": len(problems), "seconds": round(time.time() - t0, 1)}
     if sizes:
         info["mean_closure"] = sum(sizes) / len(sizes)
