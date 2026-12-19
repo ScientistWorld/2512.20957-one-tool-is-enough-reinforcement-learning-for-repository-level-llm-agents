@@ -2,4 +2,4 @@ action: submit
 gpus: 2
 test: false
 milestone: core_claim
-notes: "Rerun all SWE-bench Verified inference on the sanitized snapshot store (TF, GRPO ref, weaker/better variants, rerun), +24-step more-training and seed-1 GRPO variants, CPU baselines and shortcut probes, scoring + paired analysis."
+notes: "Resubmit: rerun all SWE-bench Verified inference on the sanitized store (TF, GRPO ref, variants, rerun), +24-step more-training and seed-1 GRPO variants, CPU baselines and shortcut probes, scoring + paired analysis. Trainer falls back to sharing GPU 0 if GPU 1 is occupied."
