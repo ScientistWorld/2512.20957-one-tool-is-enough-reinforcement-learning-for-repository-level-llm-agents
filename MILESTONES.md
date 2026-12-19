@@ -36,9 +36,3 @@
 
 ## Stop Justification
 - Completed at milestone `core_claim`.
-
-### [2026-12-19 21:00] - core_claim
-- Rebuilt the gym on SWE-bench Verified (318 hidden-test / 102 dev issues with entry tests from FAIL_TO_PASS) and SWE-smith training data from 38 disjoint repositories, with Qwen2.5-7B-Instruct, replacing the 2-problem synthetic test.
-- Restored the paper's method: free-form ReAct agent with the single `jump` tool and the paper's prompt, GRPO with Dice + tool-success reward, group-mean advantage, clip 0.2/0.8 and zero-score filtering (LoRA, 40 steps x 8 problems x 8 rollouts, vLLM rollouts).
-- Hidden test: GRPO function F1 27.26 / IoU 25.66 / file F1 50.50 (paper 27.49 / 26.43 / 51.63) vs training-free 19.33 (paper 16.19); paired +7.9 F1 [4.1, 11.9].
-- Closed a history leak (later snapshots contained earlier issues' fixes: hybrid shortcut 36.07) by reverting earlier fixes in every snapshot; better/weaker variants now rank in order of quality (HARDENING.md).
