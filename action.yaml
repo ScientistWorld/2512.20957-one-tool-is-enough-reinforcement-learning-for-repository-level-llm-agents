@@ -1,6 +1,5 @@
-# Once you set action to 'submit' or 'done', STOP immediately.
 action: submit
 gpus: 2
-test: true
+test: false
 milestone: core_claim
-notes: "Smoke test: vLLM + Qwen2.5-7B ReAct agent on 32 issues, 3 tiny GRPO steps, BM25 baseline, both evaluators (RUN_MODE=smoke default)."
+notes: "Full run: preflight (2 GRPO steps + LoRA load), Qwen2.5-7B RepoNavigator training-free and GRPO (LoRA, vLLM rollouts, 40 fixed steps on filtered SWE-smith), inference on SWE-bench Verified, better/weaker variants, baselines, shortcut probes, scoring. Resumable."
